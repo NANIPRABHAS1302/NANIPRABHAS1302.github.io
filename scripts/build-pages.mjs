@@ -174,7 +174,7 @@ for (const pub of profile.publications) {
       ${metricsTable}
 
       <h2>BibTeX Citation</h2>
-      <pre class="bib">@inproceedings{reddy2026_${esc(pub.slug.replace(/-/g, "_"))},
+      <pre class="bib" tabindex="0" aria-label="BibTeX citation">@inproceedings{reddy2026_${esc(pub.slug.replace(/-/g, "_"))},
   title     = {${esc(pub.title)}},
   author    = {${esc((pub.coAuthors || [profile.name]).join(" and "))}},
   booktitle = {${esc(pub.venue)}},

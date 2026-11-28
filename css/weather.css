@@ -5,10 +5,12 @@
 
 .weather-hero-slot {
   margin-top: 1.45rem;
+  min-height: 356px;
 }
 
 .oneui-weather {
   position: relative;
+  min-height: 356px;
   border-radius: 16px;
   overflow: hidden;
   background: #0d1117;
@@ -371,9 +373,16 @@
 
 .weather-hourly-scroll {
   overflow-x: auto;
+  min-height: 152px;
   padding-bottom: 0.35rem;
   scrollbar-width: thin;
   scrollbar-color: rgba(239, 68, 68, 0.5) rgba(13, 17, 23, 0.4);
+}
+
+.weather-hourly-scroll:focus-visible {
+  outline: 2px solid #f87171;
+  outline-offset: 2px;
+  border-radius: 8px;
 }
 
 .weather-hourly-canvas-wrap {
@@ -448,7 +457,9 @@
 .weather-skeleton {
   display: none;
   flex-direction: column;
+  justify-content: space-between;
   gap: 0.9rem;
+  min-height: 356px;
   padding: 1.25rem 1.35rem;
   position: relative;
   z-index: 2;

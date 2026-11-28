@@ -166,7 +166,7 @@ export function initGitHubSidebar(data) {
       </div>
 
       <div class="sidebar-identity">
-        <img src="assets/sukuna-full.jpg" alt="Nani GitHub Avatar" class="sidebar-avatar" width="44" height="44" />
+        <img src="assets/sukuna-full.jpg" alt="Nani GitHub Avatar" class="sidebar-avatar" width="44" height="44" decoding="async" />
         <div class="sidebar-id-copy">
           <span class="sidebar-name">Nani · ${username}</span>
           <span class="sidebar-role">AI/ML · Full-Stack · Researcher</span>

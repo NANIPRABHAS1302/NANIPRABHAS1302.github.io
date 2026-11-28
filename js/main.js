@@ -246,7 +246,7 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
     grid.innerHTML = list
       .map(
         (proj) => `
-        <article class="card project-card" data-project-id="${escapeHtml(proj.id)}" data-top-pick="${proj.featuredTop3 ? "true" : "false"}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(proj.title)}">
+        <article class="card project-card" data-project-id="${escapeHtml(proj.id)}" data-top-pick="${proj.featuredTop3 ? "true" : "false"}">
           <div class="project-cover cover-${escapeHtml(proj.accent || "blue")}">
             <span class="project-cover-badge">${escapeHtml(proj.badge)}</span>
             <div class="project-cover-cats">

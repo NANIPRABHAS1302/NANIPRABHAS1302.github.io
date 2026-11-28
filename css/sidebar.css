@@ -251,6 +251,7 @@
   display: flex;
   align-items: center;
   gap: 0.7rem;
+  min-height: 60px;
   padding: 0.65rem 0.7rem;
   border-radius: 12px;
   background: #161b22;
@@ -306,10 +307,12 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.45rem;
+  min-height: 118px;
 }
 
 .sidebar-stat-box {
   padding: 0.48rem 0.6rem;
+  min-height: 54px;
   border-radius: 10px;
   background: #161b22;
   border: 1px solid #21262d;

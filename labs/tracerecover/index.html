@@ -54,7 +54,7 @@
       <div class="trace-picker" id="lab-trace-picker" role="tablist" aria-label="Select sanitized execution trace"></div>
       <p id="lab-task-prompt" style="font-size:0.9rem;color:#E2E8F0;margin:0 0 1rem;"></p>
 
-      <div class="pipeline-steps" id="lab-steps-row" role="list" aria-label="Pipeline stages"></div>
+      <div class="pipeline-steps" id="lab-steps-row" role="group" aria-label="Pipeline stages"></div>
 
       <div class="lab-stage-box" aria-live="polite">
         <div class="lab-stage-head">
@@ -62,7 +62,7 @@
           <span id="lab-stage-module" class="lab-mod"></span>
         </div>
         <p id="lab-stage-detail" style="margin:0;color:#CBD5E1;font-size:0.92rem;"></p>
-        <pre id="lab-stage-payload" class="lab-payload"></pre>
+        <pre id="lab-stage-payload" class="lab-payload" tabindex="0" aria-label="Stage JSON payload"></pre>
 
         <div class="lab-controls">
           <button type="button" id="lab-prev" class="btn btn-outline btn-sm">&larr; Previous</button>

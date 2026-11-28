@@ -486,7 +486,7 @@ export function initWeatherWidget(containerId = "oneui-weather-root") {
               48-hour forecast
             </button>
           </div>
-          <div class="weather-hourly-scroll">
+          <div class="weather-hourly-scroll" tabindex="0" aria-label="Hourly weather forecast">
             <div class="weather-hourly-canvas-wrap" id="weather-hourly-wrap"></div>
           </div>
         </div>
