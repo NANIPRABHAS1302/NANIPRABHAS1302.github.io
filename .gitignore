@@ -1,0 +1,5 @@
+# Local GitHub Profile repo staging files (kept out of GitHub Pages site)
+PROFILE_README.md
+github-profile-ready/
+.DS_Store
+Thumbs.db

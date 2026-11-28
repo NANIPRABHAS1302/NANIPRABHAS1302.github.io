@@ -101,6 +101,7 @@
 
       <ul class="nav-links" id="desktop-nav">
         <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#metrics" class="nav-link">Metrics</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#domains" class="nav-link">Domains</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
@@ -162,6 +163,7 @@
       </div>
       <ul class="drawer-links">
         <li><a href="#about" class="drawer-link">About</a></li>
+        <li><a href="#metrics" class="drawer-link">GitHub Metrics</a></li>
         <li><a href="#skills" class="drawer-link">Skills</a></li>
         <li><a href="#domains" class="drawer-link">Domains of Work</a></li>
         <li><a href="#projects" class="drawer-link">Projects</a></li>
@@ -294,6 +296,109 @@
 
         <div id="stats-grid" class="stats-grid" aria-label="Career statistics"></div>
       </div>
+    </section>
+
+    <!-- 2.5 Live GitHub Engineering Metrics (lowlighter/metrics inspired 3-column dark dashboard) -->
+    <section id="metrics" class="section container reveal">
+      <div class="section-header section-header-row">
+        <div>
+          <span class="section-kicker">Developer Telemetry</span>
+          <h2 class="section-title">GitHub Engineering Metrics</h2>
+          <p class="section-subtitle">Live repository activity, language distribution, and mastered technologies pulled from GitHub for <code>@NANIPRABHAS1302</code>.</p>
+        </div>
+        <a href="https://github.com/NANIPRABHAS1302" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <span>View GitHub Profile</span>
+        </a>
+      </div>
+
+      <article class="metrics-shell" aria-label="Live GitHub metrics dashboard">
+        <div class="metrics-col metrics-col-profile">
+          <div class="metrics-avatar-frame">
+            <img
+              src="assets/sukuna-full.jpg"
+              alt="Sukuna developer profile artwork"
+              class="metrics-avatar-img"
+              width="128"
+              height="128"
+              loading="lazy"
+            />
+          </div>
+          <div class="metrics-handle-block">
+            <h3 id="gh-display-name">Nani</h3>
+            <p class="metrics-handle">@NANIPRABHAS1302</p>
+            <p id="gh-bio" class="metrics-bio">AI/ML Engineer · Full-Stack Developer · MARL Researcher</p>
+          </div>
+          <ul class="metrics-meta-list" id="gh-meta-list">
+            <li><span>Public Repositories</span><strong id="gh-repos">--</strong></li>
+            <li><span>GitHub Followers</span><strong id="gh-followers">--</strong></li>
+            <li><span>Total Stars</span><strong id="gh-stars">--</strong></li>
+            <li><span>Active Since</span><strong id="gh-joined">--</strong></li>
+          </ul>
+          <a href="https://github.com/NANIPRABHAS1302" target="_blank" rel="noopener noreferrer" class="metrics-profile-link">
+            github.com/NANIPRABHAS1302 ↗
+          </a>
+        </div>
+
+        <div class="metrics-col metrics-col-activity">
+          <div class="metrics-panel">
+            <div class="metrics-panel-head">
+              <h4>Most Used Languages</h4>
+              <span class="metrics-live-tag" id="gh-sync-status">Live GitHub API</span>
+            </div>
+            <div class="lang-stacked-bar" id="gh-lang-bar" aria-label="Language distribution bar"></div>
+            <div class="lang-legend" id="gh-lang-legend"></div>
+          </div>
+
+          <div class="metrics-panel">
+            <div class="metrics-panel-head">
+              <h4>Recent Repository Activity</h4>
+              <span class="metrics-sub-tag">Latest Pushes</span>
+            </div>
+            <div class="recent-repos-list" id="gh-recent-repos"></div>
+          </div>
+
+          <div class="metrics-panel">
+            <div class="metrics-panel-head">
+              <h4>Mastered Technologies &amp; Topics</h4>
+            </div>
+            <div class="mastered-topics-grid" id="gh-mastered-topics"></div>
+          </div>
+        </div>
+
+        <div class="metrics-col metrics-col-visuals">
+          <div class="metrics-panel">
+            <div class="metrics-panel-head">
+              <h4>Contribution Streak</h4>
+              <span class="metrics-sub-tag">Real-Time</span>
+            </div>
+            <div class="metrics-card-img-wrap">
+              <img
+                src="https://streak-stats.demolab.com/?user=NANIPRABHAS1302&background=0d1117&ring=EF4444&fire=EF4444&currStreakLabel=EF4444&sideLabels=C9D1D9&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=8B949E&stroke=30363d&border=21262d"
+                alt="NANIPRABHAS1302 GitHub Contribution Streak"
+                class="metrics-embed-img"
+                loading="lazy"
+                data-hide-on-error
+              />
+            </div>
+          </div>
+
+          <div class="metrics-panel">
+            <div class="metrics-panel-head">
+              <h4>Contribution Activity Graph</h4>
+              <span class="metrics-sub-tag">30-Day Trend</span>
+            </div>
+            <div class="metrics-card-img-wrap">
+              <img
+                src="https://github-readme-activity-graph.vercel.app/graph?username=NANIPRABHAS1302&bg_color=0d1117&color=EF4444&line=DC2626&point_color=FCA5A5&area=true&area_color=DC2626&title_color=F8FAFC&hide_border=true"
+                alt="NANIPRABHAS1302 GitHub Contribution Activity Graph"
+                class="metrics-embed-img"
+                loading="lazy"
+                data-hide-on-error
+              />
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- 3. Technical Skills -->

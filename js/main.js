@@ -1042,6 +1042,177 @@
   }
 
   /* --------------------------------------------------------------------------
+     9.5 Live GitHub Engineering Metrics (lowlighter/metrics inspired section)
+     -------------------------------------------------------------------------- */
+  async function setupGitHubMetrics() {
+    const cfg = DATA.profile.githubMetrics;
+    if (!cfg) return;
+
+    const LANG_COLORS = {
+      Python: "#3572A5",
+      JavaScript: "#f1e05a",
+      TypeScript: "#3178c6",
+      HTML: "#e34c26",
+      CSS: "#563d7c",
+      "Jupyter Notebook": "#DA5B0B",
+      Java: "#b07219",
+      "C++": "#f34b7d",
+      C: "#555555",
+      Shell: "#89e051"
+    };
+
+    const topicsEl = document.getElementById("gh-mastered-topics");
+    if (topicsEl && Array.isArray(cfg.masteredTopics)) {
+      topicsEl.innerHTML = cfg.masteredTopics
+        .map((topic) => `<span class="topic-chip">${escapeHtml(topic)}</span>`)
+        .join("");
+    }
+
+    /* Hide third-party SVG metric cards cleanly if network/service is unavailable */
+    document.querySelectorAll("[data-hide-on-error]").forEach((img) => {
+      img.addEventListener("error", () => {
+        const panel = img.closest(".metrics-panel");
+        if (panel) panel.style.display = "none";
+      });
+    });
+
+    const renderLanguages = (langs) => {
+      const barEl = document.getElementById("gh-lang-bar");
+      const legendEl = document.getElementById("gh-lang-legend");
+      if (!barEl || !legendEl || !langs.length) return;
+
+      barEl.innerHTML = langs
+        .map(
+          (l) =>
+            `<span class="lang-segment" style="width:${l.pct}%;background:${l.color};" title="${escapeHtml(l.name)} ${l.pct}%"></span>`
+        )
+        .join("");
+
+      legendEl.innerHTML = langs
+        .map(
+          (l) => `
+          <div class="lang-item">
+            <span class="lang-item-left">
+              <span class="lang-dot" style="background:${l.color};"></span>
+              <span>${escapeHtml(l.name)}</span>
+            </span>
+            <span class="lang-pct">${l.pct}%</span>
+          </div>`
+        )
+        .join("");
+    };
+
+    const renderRecentRepos = (repos) => {
+      const listEl = document.getElementById("gh-recent-repos");
+      if (!listEl || !repos.length) return;
+      listEl.innerHTML = repos
+        .slice(0, 4)
+        .map((repo) => {
+          const color = LANG_COLORS[repo.language] || "#8b949e";
+          return `
+            <a class="recent-repo-row" href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer">
+              <span class="recent-repo-name">${escapeHtml(repo.name)}</span>
+              <span class="recent-repo-meta">
+                ${repo.language ? `<span class="lang-dot" style="background:${color};"></span><span>${escapeHtml(repo.language)}</span>` : ""}
+                ${typeof repo.stars === "number" && repo.stars > 0 ? `<span>★ ${repo.stars}</span>` : ""}
+              </span>
+            </a>`;
+        })
+        .join("");
+    };
+
+    const applyFallback = () => {
+      const syncEl = document.getElementById("gh-sync-status");
+      if (syncEl) syncEl.textContent = "Cached Snapshot";
+      const reposEl = document.getElementById("gh-repos");
+      const followersEl = document.getElementById("gh-followers");
+      const starsEl = document.getElementById("gh-stars");
+      const joinedEl = document.getElementById("gh-joined");
+      if (reposEl && reposEl.textContent === "--") reposEl.textContent = "6+";
+      if (followersEl && followersEl.textContent === "--") followersEl.textContent = "Active";
+      if (starsEl && starsEl.textContent === "--") starsEl.textContent = "—";
+      if (joinedEl && joinedEl.textContent === "--") joinedEl.textContent = "GitHub";
+      renderLanguages(cfg.fallbackLanguages);
+      renderRecentRepos(cfg.fallbackRepos);
+    };
+
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 5000) : null;
+
+    try {
+      const [userRes, reposRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${encodeURIComponent(cfg.username)}`, {
+          signal: controller ? controller.signal : undefined
+        }),
+        fetch(`https://api.github.com/users/${encodeURIComponent(cfg.username)}/repos?per_page=100&sort=pushed`, {
+          signal: controller ? controller.signal : undefined
+        })
+      ]);
+      if (timeoutId) clearTimeout(timeoutId);
+      if (!userRes.ok || !reposRes.ok) throw new Error("GitHub API unavailable");
+
+      const user = await userRes.json();
+      const repos = await reposRes.json();
+      const ownRepos = Array.isArray(repos) ? repos.filter((r) => !r.fork) : [];
+      const totalStars = ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+
+      const nameEl = document.getElementById("gh-display-name");
+      const bioEl = document.getElementById("gh-bio");
+      const reposEl = document.getElementById("gh-repos");
+      const followersEl = document.getElementById("gh-followers");
+      const starsEl = document.getElementById("gh-stars");
+      const joinedEl = document.getElementById("gh-joined");
+
+      if (nameEl && user.name) nameEl.textContent = user.name;
+      if (bioEl && user.bio) bioEl.textContent = user.bio;
+      if (reposEl) reposEl.textContent = String(user.public_repos ?? ownRepos.length);
+      if (followersEl) followersEl.textContent = String(user.followers ?? 0);
+      if (starsEl) starsEl.textContent = String(totalStars);
+      if (joinedEl && user.created_at) {
+        const year = new Date(user.created_at).getFullYear();
+        joinedEl.textContent = Number.isFinite(year) ? String(year) : "GitHub";
+      }
+
+      const langCounts = {};
+      ownRepos.forEach((r) => {
+        if (!r.language) return;
+        langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+      });
+      const totalLangRepos = Object.values(langCounts).reduce((a, b) => a + b, 0);
+
+      if (totalLangRepos > 0) {
+        const computedLangs = Object.entries(langCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6)
+          .map(([name, count]) => ({
+            name,
+            pct: Math.max(1, Math.round((count / totalLangRepos) * 100)),
+            color: LANG_COLORS[name] || "#8b949e"
+          }));
+        renderLanguages(computedLangs);
+      } else {
+        renderLanguages(cfg.fallbackLanguages);
+      }
+
+      if (ownRepos.length > 0) {
+        renderRecentRepos(
+          ownRepos.slice(0, 4).map((r) => ({
+            name: r.name,
+            language: r.language || "",
+            stars: r.stargazers_count || 0,
+            url: r.html_url
+          }))
+        );
+      } else {
+        renderRecentRepos(cfg.fallbackRepos);
+      }
+    } catch (_) {
+      if (timeoutId) clearTimeout(timeoutId);
+      applyFallback();
+    }
+  }
+
+  /* --------------------------------------------------------------------------
      10. Initialization
      -------------------------------------------------------------------------- */
   function init() {
@@ -1068,6 +1239,7 @@
     setupHeroParticles();
     setupScrollEffects();
     setupVisitorCounter();
+    setupGitHubMetrics();
 
     const loader = document.getElementById("page-loader");
     if (loader) {

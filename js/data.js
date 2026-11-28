@@ -32,6 +32,27 @@ window.PORTFOLIO_DATA = {
       key: "visits",
       upUrl: "https://api.counterapi.dev/v1/naniprabhas1302-portfolio/visits/up",
       getUrl: "https://api.counterapi.dev/v1/naniprabhas1302-portfolio/visits"
+    },
+    githubMetrics: {
+      username: "NANIPRABHAS1302",
+      masteredTopics: [
+        "Python", "JavaScript", "SQL", "PyTorch", "TensorFlow", "LightGBM",
+        "MARL / PPO", "ReAct Agents", "OpenCV", "Grad-CAM", "React.js",
+        "Node.js", "Express.js", "FastAPI", "Flask", "MongoDB", "SQLite",
+        "NetworkX", "Leaflet.js", "SUMO", "AWS", "Google Cloud", "Git", "Linux"
+      ],
+      fallbackRepos: [
+        { name: "TraceRecover", language: "Python", url: "https://github.com/NANIPRABHAS1302/TraceRecover" },
+        { name: "superr-selector-s2", language: "Python", url: "https://github.com/NANIPRABHAS1302/superr-selector-s2" },
+        { name: "medical-equipment-failure", language: "Python", url: "https://github.com/NANIPRABHAS1302/medical-equipment-failure" },
+        { name: "NANIPRABHAS1302.github.io", language: "JavaScript", url: "https://github.com/NANIPRABHAS1302/NANIPRABHAS1302.github.io" }
+      ],
+      fallbackLanguages: [
+        { name: "Python", pct: 64, color: "#3572A5" },
+        { name: "JavaScript", pct: 20, color: "#f1e05a" },
+        { name: "HTML", pct: 9, color: "#e34c26" },
+        { name: "CSS", pct: 7, color: "#563d7c" }
+      ]
     }
   },
 
