@@ -398,6 +398,80 @@
             </div>
           </div>
         </div>
+
+        <!-- Full-Width Interactive Daily Contributions & 30-Day Commit Visualizer -->
+        <div class="contrib-visualizer" id="contrib-visualizer" aria-label="Interactive daily contributions and commit visualizer">
+          <div class="contrib-header">
+            <div>
+              <h4 class="contrib-title">Daily Contributions &amp; Commit Visualizer</h4>
+              <p class="contrib-subtitle">Hover or focus any day for exact commit counts; click a square to inspect.</p>
+            </div>
+            <span class="metrics-live-tag" id="contrib-sync-status">Loading live commits...</span>
+          </div>
+
+          <div class="contrib-summary-row" aria-label="Contribution summary metrics">
+            <div class="contrib-kpi">
+              <span class="contrib-kpi-label">Total Contributions (Last Year)</span>
+              <strong class="contrib-kpi-value" id="contrib-total">--</strong>
+            </div>
+            <div class="contrib-kpi">
+              <span class="contrib-kpi-label">Highest in a Day</span>
+              <strong class="contrib-kpi-value" id="contrib-best-day">--</strong>
+              <small class="contrib-kpi-sub" id="contrib-best-day-date">&nbsp;</small>
+            </div>
+            <div class="contrib-kpi">
+              <span class="contrib-kpi-label">Current Streak</span>
+              <strong class="contrib-kpi-value" id="contrib-current-streak">--</strong>
+            </div>
+            <div class="contrib-kpi">
+              <span class="contrib-kpi-label">Best Streak</span>
+              <strong class="contrib-kpi-value" id="contrib-best-streak">--</strong>
+            </div>
+          </div>
+
+          <div class="heatmap-stage" id="heatmap-stage">
+            <div class="contrib-tooltip" id="contrib-tooltip" role="tooltip" aria-hidden="true"></div>
+            <div class="heatmap-scroll">
+              <div class="heatmap-months" id="contrib-months" aria-hidden="true"></div>
+              <div class="heatmap-body">
+                <div class="heatmap-weekdays" aria-hidden="true">
+                  <span></span>
+                  <span>Mon</span>
+                  <span></span>
+                  <span>Wed</span>
+                  <span></span>
+                  <span>Fri</span>
+                  <span></span>
+                </div>
+                <div class="heatmap-grid" id="contrib-heatmap" role="grid" aria-label="52-week GitHub contribution heatmap"></div>
+              </div>
+            </div>
+
+            <div class="heatmap-footer">
+              <div class="contrib-readout" id="contrib-selected-readout" aria-live="polite">
+                Click any square above to inspect that day's commit activity.
+              </div>
+              <div class="heatmap-legend" aria-label="Contribution intensity legend">
+                <span>Less</span>
+                <span class="legend-swatch level-0" aria-hidden="true"></span>
+                <span class="legend-swatch level-1" aria-hidden="true"></span>
+                <span class="legend-swatch level-2" aria-hidden="true"></span>
+                <span class="legend-swatch level-3" aria-hidden="true"></span>
+                <span class="legend-swatch level-4" aria-hidden="true"></span>
+                <span>More</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="commit-bars-block">
+            <div class="metrics-panel-head">
+              <h4>Last 30 Days — Daily Commit Volume</h4>
+              <span class="metrics-sub-tag" id="contrib-30d-total">30-Day Breakdown</span>
+            </div>
+            <div class="commit-bars-chart" id="contrib-bar-chart" role="list" aria-label="Last 30 days daily commit bar chart"></div>
+            <div class="commit-bars-axis" id="contrib-bar-axis" aria-hidden="true"></div>
+          </div>
+        </div>
       </article>
     </section>
 

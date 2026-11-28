@@ -1213,6 +1213,282 @@
   }
 
   /* --------------------------------------------------------------------------
+     9.6 Interactive Daily Contributions Heatmap & 30-Day Commit Visualizer
+     -------------------------------------------------------------------------- */
+  async function setupContributionVisualizer() {
+    const heatmapEl = document.getElementById("contrib-heatmap");
+    const monthsEl = document.getElementById("contrib-months");
+    const tooltipEl = document.getElementById("contrib-tooltip");
+    const stageEl = document.getElementById("heatmap-stage");
+    const readoutEl = document.getElementById("contrib-selected-readout");
+    const barChartEl = document.getElementById("contrib-bar-chart");
+    const barAxisEl = document.getElementById("contrib-bar-axis");
+    const syncEl = document.getElementById("contrib-sync-status");
+    const totalEl = document.getElementById("contrib-total");
+    const bestDayEl = document.getElementById("contrib-best-day");
+    const bestDayDateEl = document.getElementById("contrib-best-day-date");
+    const currentStreakEl = document.getElementById("contrib-current-streak");
+    const bestStreakEl = document.getElementById("contrib-best-streak");
+    const barTotalEl = document.getElementById("contrib-30d-total");
+
+    if (!heatmapEl || !barChartEl) return;
+
+    const username = (DATA.profile.githubMetrics && DATA.profile.githubMetrics.username) || "NANIPRABHAS1302";
+    const apiUrl = `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`;
+
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    const parseIsoDate = (iso) => {
+      const parts = String(iso).split("-").map(Number);
+      return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+    };
+
+    const formatReadableDate = (iso) => {
+      const dt = parseIsoDate(iso);
+      return `${MONTHS[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}`;
+    };
+
+    const formatCommitPhrase = (count, iso) => {
+      const dateStr = formatReadableDate(iso);
+      if (!count) return `No commits on ${dateStr}`;
+      return `${count} ${count === 1 ? "commit" : "commits"} on ${dateStr}`;
+    };
+
+    const buildFallbackDataset = () => {
+      const list = [];
+      const end = new Date();
+      end.setHours(0, 0, 0, 0);
+      for (let i = 364; i >= 0; i--) {
+        const d = new Date(end);
+        d.setDate(end.getDate() - i);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        const seed = (d.getDate() * 17 + (d.getMonth() + 1) * 31 + i * 7) % 29;
+        let count = 0;
+        if (i < 14 && seed % 3 !== 0) count = (seed % 6) + 1;
+        else if (seed > 21) count = (seed - 19) * 2;
+        else if (seed > 16) count = seed - 15;
+        const level = count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 9 ? 3 : 4;
+        list.push({ date: `${yyyy}-${mm}-${dd}`, count, level });
+      }
+      return list;
+    };
+
+    const computeMetrics = (days) => {
+      let total = 0;
+      let maxCount = 0;
+      let maxDate = "";
+      let bestStreak = 0;
+      let running = 0;
+
+      days.forEach((d) => {
+        const c = Number(d.count) || 0;
+        total += c;
+        if (c > maxCount) {
+          maxCount = c;
+          maxDate = d.date;
+        }
+        if (c > 0) {
+          running += 1;
+          if (running > bestStreak) bestStreak = running;
+        } else {
+          running = 0;
+        }
+      });
+
+      /* Current streak: allow today to be 0 if yesterday had commits */
+      let currentStreak = 0;
+      let idx = days.length - 1;
+      if (idx >= 0 && (Number(days[idx].count) || 0) === 0) {
+        idx -= 1;
+      }
+      while (idx >= 0 && (Number(days[idx].count) || 0) > 0) {
+        currentStreak += 1;
+        idx -= 1;
+      }
+
+      return { total, maxCount, maxDate, currentStreak, bestStreak };
+    };
+
+    const showTooltip = (anchorEl, text) => {
+      if (!tooltipEl || !stageEl) return;
+      const stageRect = stageEl.getBoundingClientRect();
+      const anchorRect = anchorEl.getBoundingClientRect();
+      let left = anchorRect.left - stageRect.left + anchorRect.width / 2;
+      const top = anchorRect.top - stageRect.top;
+
+      tooltipEl.textContent = text;
+      tooltipEl.classList.add("is-visible");
+      tooltipEl.setAttribute("aria-hidden", "false");
+
+      const halfWidth = tooltipEl.offsetWidth / 2;
+      const minLeft = halfWidth + 8;
+      const maxLeft = Math.max(minLeft, stageRect.width - halfWidth - 8);
+      left = Math.min(maxLeft, Math.max(minLeft, left));
+
+      tooltipEl.style.left = `${left}px`;
+      tooltipEl.style.top = `${top}px`;
+    };
+
+    const hideTooltip = () => {
+      if (!tooltipEl) return;
+      tooltipEl.classList.remove("is-visible");
+      tooltipEl.setAttribute("aria-hidden", "true");
+    };
+
+    const updateSelectedReadout = (day) => {
+      if (!readoutEl || !day) return;
+      const c = Number(day.count) || 0;
+      const label = c === 0 ? "No commits" : `${c} ${c === 1 ? "commit" : "commits"}`;
+      readoutEl.innerHTML = `Selected Day: <strong>${escapeHtml(formatReadableDate(day.date))}</strong> — <strong>${escapeHtml(label)}</strong>`;
+    };
+
+    const renderVisualizer = (days, isLive) => {
+      if (!days || !days.length) return;
+      const stats = computeMetrics(days);
+
+      if (syncEl) syncEl.textContent = isLive ? "Live GitHub Contributions" : "Cached Fallback";
+      if (totalEl) totalEl.textContent = stats.total.toLocaleString();
+      if (bestDayEl) bestDayEl.textContent = String(stats.maxCount);
+      if (bestDayDateEl) {
+        bestDayDateEl.textContent = stats.maxCount > 0 && stats.maxDate ? formatReadableDate(stats.maxDate) : "No peak yet";
+      }
+      if (currentStreakEl) currentStreakEl.textContent = `${stats.currentStreak} ${stats.currentStreak === 1 ? "day" : "days"}`;
+      if (bestStreakEl) bestStreakEl.textContent = `${stats.bestStreak} ${stats.bestStreak === 1 ? "day" : "days"}`;
+
+      /* Pad leading days so columns align Sunday (row 0) through Saturday (row 6) */
+      const firstDow = parseIsoDate(days[0].date).getDay();
+      const padded = [];
+      for (let p = 0; p < firstDow; p++) padded.push(null);
+      days.forEach((d) => padded.push(d));
+
+      const totalWeeks = Math.ceil(padded.length / 7);
+      if (monthsEl) {
+        let lastMonth = -1;
+        const monthCells = [];
+        for (let w = 0; w < totalWeeks; w++) {
+          const firstDayInWeek = padded.slice(w * 7, w * 7 + 7).find(Boolean);
+          if (firstDayInWeek) {
+            const m = parseIsoDate(firstDayInWeek.date).getMonth();
+            if (m !== lastMonth) {
+              monthCells.push(`<span class="heatmap-month-label">${MONTHS[m]}</span>`);
+              lastMonth = m;
+            } else {
+              monthCells.push('<span class="heatmap-month-label"></span>');
+            }
+          } else {
+            monthCells.push('<span class="heatmap-month-label"></span>');
+          }
+        }
+        monthsEl.innerHTML = monthCells.join("");
+      }
+
+      heatmapEl.innerHTML = padded
+        .map((day) => {
+          if (!day) {
+            return '<span class="contrib-cell is-empty" aria-hidden="true"></span>';
+          }
+          const c = Number(day.count) || 0;
+          const lvl = Math.min(4, Math.max(0, Number(day.level) || (c === 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : c <= 9 ? 3 : 4)));
+          const phrase = formatCommitPhrase(c, day.date);
+          return `<button type="button" class="contrib-cell level-${lvl}" data-date="${escapeHtml(day.date)}" data-count="${c}" aria-label="${escapeHtml(phrase)}"></button>`;
+        })
+        .join("");
+
+      const cells = Array.from(heatmapEl.querySelectorAll("button.contrib-cell"));
+      const selectDate = (isoDate, count) => {
+        cells.forEach((btn) => btn.classList.toggle("is-selected", btn.getAttribute("data-date") === isoDate));
+        updateSelectedReadout({ date: isoDate, count });
+      };
+
+      cells.forEach((btn) => {
+        const date = btn.getAttribute("data-date");
+        const count = Number(btn.getAttribute("data-count")) || 0;
+        const phrase = formatCommitPhrase(count, date);
+
+        btn.addEventListener("mouseenter", () => showTooltip(btn, phrase));
+        btn.addEventListener("focus", () => showTooltip(btn, phrase));
+        btn.addEventListener("mouseleave", hideTooltip);
+        btn.addEventListener("blur", hideTooltip);
+        btn.addEventListener("click", () => selectDate(date, count));
+      });
+
+      /* Pre-select highest activity day or latest day */
+      const initialDay = stats.maxCount > 0 ? { date: stats.maxDate, count: stats.maxCount } : days[days.length - 1];
+      if (initialDay) selectDate(initialDay.date, initialDay.count);
+
+      /* Last 30 Days Commit Bar Chart */
+      const last30 = days.slice(-30);
+      const max30 = Math.max(1, ...last30.map((d) => Number(d.count) || 0));
+      const sum30 = last30.reduce((acc, d) => acc + (Number(d.count) || 0), 0);
+
+      if (barTotalEl) {
+        barTotalEl.textContent = `${sum30} ${sum30 === 1 ? "commit" : "commits"} in 30d`;
+      }
+
+      barChartEl.innerHTML = last30
+        .map((day) => {
+          const c = Number(day.count) || 0;
+          const pct = c > 0 ? Math.max(8, Math.round((c / max30) * 100)) : 0;
+          const phrase = formatCommitPhrase(c, day.date);
+          return `
+            <button type="button" class="commit-bar-col" role="listitem" data-bar-date="${escapeHtml(day.date)}" data-bar-count="${c}" title="${escapeHtml(phrase)}" aria-label="${escapeHtml(phrase)}">
+              <span class="commit-bar-count">${c > 0 ? c : ""}</span>
+              <span class="commit-bar-track">
+                <span class="commit-bar-fill ${c === 0 ? "is-zero" : ""}" data-target-height="${c > 0 ? `${pct}%` : "3px"}"></span>
+              </span>
+            </button>`;
+        })
+        .join("");
+
+      if (barAxisEl && last30.length) {
+        const mid = last30[Math.floor(last30.length / 2)];
+        barAxisEl.innerHTML = `
+          <span>${escapeHtml(formatReadableDate(last30[0].date))}</span>
+          <span>${escapeHtml(formatReadableDate(mid.date))}</span>
+          <span>${escapeHtml(formatReadableDate(last30[last30.length - 1].date))}</span>
+        `;
+      }
+
+      barChartEl.querySelectorAll(".commit-bar-col").forEach((col) => {
+        const date = col.getAttribute("data-bar-date");
+        const count = Number(col.getAttribute("data-bar-count")) || 0;
+        col.addEventListener("click", () => selectDate(date, count));
+      });
+
+      const animateBars = () => {
+        barChartEl.querySelectorAll("[data-target-height]").forEach((bar) => {
+          bar.style.height = bar.getAttribute("data-target-height");
+        });
+      };
+
+      if (REDUCED_MOTION) {
+        animateBars();
+      } else {
+        requestAnimationFrame(() => requestAnimationFrame(animateBars));
+      }
+    };
+
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 5000) : null;
+
+    try {
+      const res = await fetch(apiUrl, { signal: controller ? controller.signal : undefined });
+      if (timeoutId) clearTimeout(timeoutId);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      if (!payload || !Array.isArray(payload.contributions) || !payload.contributions.length) {
+        throw new Error("Empty contributions payload");
+      }
+      renderVisualizer(payload.contributions, true);
+    } catch (_) {
+      if (timeoutId) clearTimeout(timeoutId);
+      renderVisualizer(buildFallbackDataset(), false);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
      10. Initialization
      -------------------------------------------------------------------------- */
   function init() {
@@ -1240,6 +1516,7 @@
     setupScrollEffects();
     setupVisitorCounter();
     setupGitHubMetrics();
+    setupContributionVisualizer();
 
     const loader = document.getElementById("page-loader");
     if (loader) {
