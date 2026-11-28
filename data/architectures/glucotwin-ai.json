@@ -1,18 +1,98 @@
 {
   "id": "glucotwin-ai",
-  "title": "GlucoTwin AI — Predictive Glucose Digital Twin",
-  "subtitle": "Multi-horizon 60-min & 120-min CGM glucose trajectory forecasting",
+  "title": "GlucoTwin AI — Predictive Glucose Digital Twin Architecture",
+  "subtitle": "Shanghai T2DM CGM Forecasting (112,462 readings) · LightGBM Twin Engine · 60/120-Min Horizon Alerts",
+  "lanes": [
+    { "id": "client", "title": "Client & Ingestion", "accent": "#38BDF8" },
+    { "id": "features", "title": "Feature Engineering", "accent": "#818CF8" },
+    { "id": "compute", "title": "Predictive Twin Engine", "accent": "#F59E0B" },
+    { "id": "output", "title": "Forecast & Safety Alerts", "accent": "#10B981" }
+  ],
   "nodes": [
-    { "id": "cgm_data", "label": "CGM Time-Series Data", "type": "data", "layer": 0, "description": "Continuous Glucose Monitoring (CGM) sequential blood-glucose measurements.", "tech": "Pandas · CSV", "module": "cgm_loader.py" },
-    { "id": "feat_eng", "label": "Temporal Feature Engineering", "type": "process", "layer": 1, "description": "Builds rolling glucose velocity, acceleration, lag windows, and circadian time indicators.", "tech": "Pandas · NumPy", "module": "features.py" },
-    { "id": "lgbm_pt", "label": "LightGBM / PyTorch Ensemble", "type": "process", "layer": 2, "description": "Trains and compares gradient-boosted trees and neural sequence models over temporal windows.", "tech": "LightGBM · PyTorch", "module": "train_models.py" },
-    { "id": "forecast", "label": "60 / 120-Min Forecast", "type": "decision", "layer": 3, "description": "Predicts forward 60-minute and 120-minute glycemic trajectories and horizon drift.", "tech": "Multi-Horizon", "module": "forecaster.py" },
-    { "id": "twin_ui", "label": "Streamlit Digital Twin UI", "type": "output", "layer": 4, "description": "Interactive patient digital-twin simulator visualizing predicted trajectories and thresholds.", "tech": "Streamlit", "module": "app.py" }
+    {
+      "id": "streamlit_ui",
+      "lane": "client",
+      "layer": 0,
+      "type": "start",
+      "label": "Streamlit Digital Twin UI",
+      "tech": "Streamlit · Plotly",
+      "metric": "Patient Twin Controls",
+      "module": "app.py",
+      "description": "Interactive patient digital-twin control panel selecting CGM history window, horizon (60/120m), and clinical thresholds.",
+      "io": "Patient ID & horizon → Inference request",
+      "fallback": "Loads bundled sample CGM trace when no file uploaded"
+    },
+    {
+      "id": "shanghai_ingest",
+      "lane": "client",
+      "layer": 0,
+      "type": "data",
+      "label": "Shanghai T2DM Ingestion",
+      "tech": "Pandas · CGM ETL",
+      "metric": "112,462 CGM Readings",
+      "module": "cgm_loader.py",
+      "description": "Parses, resamples, and cleans 112,462 Continuous Glucose Monitoring readings from Shanghai T2DM patient cohorts.",
+      "io": "Raw CGM CSV/Excel → Uniform 15-min series",
+      "fallback": "Interpolates short sensor dropouts (<30 min) and flags long gaps"
+    },
+    {
+      "id": "feature_store",
+      "lane": "features",
+      "layer": 1,
+      "type": "process",
+      "label": "Rolling Glycemic Feature Store",
+      "tech": "Pandas · NumPy",
+      "metric": "Lags · Velocity · Circadian",
+      "module": "features.py",
+      "description": "Computes multi-lag glucose values, rate-of-change velocity, rolling volatility, and circadian time encodings.",
+      "io": "Cleaned CGM series → Feature matrix (X)",
+      "fallback": "Masks cold-start horizon rows until minimum lag window fills"
+    },
+    {
+      "id": "lgbm_engine",
+      "lane": "compute",
+      "layer": 2,
+      "type": "decision",
+      "label": "LightGBM Predictive Twin Engine",
+      "tech": "LightGBM · PyTorch",
+      "metric": "60m & 120m Horizons",
+      "module": "train_models.py",
+      "description": "Executes multi-horizon LightGBM gradient-boosted regressors (benchmarked alongside PyTorch sequence models).",
+      "io": "Feature matrix → Multi-horizon mg/dL forecasts",
+      "fallback": "Falls back to baseline persistence trend if model artifact missing"
+    },
+    {
+      "id": "forecast_curve",
+      "lane": "output",
+      "layer": 3,
+      "type": "output",
+      "label": "Glucose Forecast Curve",
+      "tech": "Plotly · Streamlit",
+      "metric": "60 / 120-Min Trajectory",
+      "module": "visualizer.py",
+      "description": "Renders interactive predicted glucose trajectories against euglycemic target bands (70–180 mg/dL).",
+      "io": "Forecast vector → Interactive trajectory chart",
+      "fallback": "Displays tabular forecast values if chart canvas fails"
+    },
+    {
+      "id": "glycemic_alert",
+      "lane": "output",
+      "layer": 3,
+      "type": "error",
+      "label": "Hypo / Hyperglycemia Crimson Alert",
+      "tech": "Threshold Guard",
+      "metric": "<70 or >180 mg/dL",
+      "module": "alerts.py",
+      "description": "Fires proactive crimson excursion alerts whenever predicted 60/120-min glucose breaches hypo- or hyperglycemia bounds.",
+      "io": "Forecast bounds → Excursion risk alert",
+      "fallback": "Explicit non-clinical decision-support prototype disclaimer"
+    }
   ],
   "edges": [
-    { "from": "cgm_data", "to": "feat_eng", "label": "CGM stream" },
-    { "from": "feat_eng", "to": "lgbm_pt", "label": "lag windows" },
-    { "from": "lgbm_pt", "to": "forecast", "label": "predictions" },
-    { "from": "forecast", "to": "twin_ui", "label": "60/120m curves" }
+    { "from": "streamlit_ui", "to": "feature_store", "label": "Horizon Cfg", "kind": "data" },
+    { "from": "shanghai_ingest", "to": "feature_store", "label": "112,462 Rows", "kind": "data" },
+    { "from": "feature_store", "to": "lgbm_engine", "label": "Feature Tensor", "kind": "data" },
+    { "from": "lgbm_engine", "to": "forecast_curve", "label": "60/120m Curve", "kind": "output" },
+    { "from": "lgbm_engine", "to": "glycemic_alert", "label": "Threshold Breach", "kind": "alert" }
   ]
 }

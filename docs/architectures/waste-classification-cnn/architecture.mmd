@@ -1,21 +1,37 @@
 flowchart LR
-  trashnet[("TrashNet (2,527 Images)")]
-  split_aug["Stratified Split & Augmentation"]
-  models["CNN / MobileNetV2 / EfficientNet-B0"]
-  eval{"Evaluation (79.90% Acc · 79.73% F1)"}
-  gradcam[("Grad-CAM Explainability")]
-  trashnet -->|6 classes| split_aug
-  split_aug -->|70:15:15| models
-  models -->|test metrics| eval
-  eval -->|EfficientNet-B0| gradcam
+  subgraph ingest["Dataset & Ingestion"]
+    waste_input[("Waste Image Input (TrashNet)<br/>[TrashNet · OpenCV]<br/>2,527 · 224x224x3 RGB")]
+  end
+  subgraph prep["Preprocess & Split"]
+    norm_aug["Normalization & Augmentation<br/>[Keras · Stratified 70:15:15]<br/>Class-Weighted Batches"]
+  end
+  subgraph benchmark["Parallel Model Benchmark"]
+    baseline_cnn["Baseline CNN<br/>[TensorFlow · Keras]<br/>From-Scratch Control"]
+    mobilenet_v2["MobileNetV2 Transfer<br/>[MobileNetV2 · Edge]<br/>Low-Latency Backbone"]
+    efficientnet_b0{"EfficientNet-B0 (Best)<br/>[EfficientNet-B0]<br/>79.90% Acc · 79.73% F1"}
+  end
+  subgraph explain["Explainability & Output"]
+    gradcam["Grad-CAM Explainability Heatmap<br/>[Grad-CAM · OpenCV]<br/>Spatial Saliency Map"]
+    circular_out[("Circular Economy Waste Output<br/>[6-Class Routing · SACSCJ]<br/>Recyclable Sort Decision")]
+  end
+  waste_input -->|"224x224x3 RGB"| norm_aug
+  norm_aug -->|"Tensor"| baseline_cnn
+  norm_aug -->|"Tensor"| mobilenet_v2
+  norm_aug -->|"Tensor"| efficientnet_b0
+  efficientnet_b0 -.->|"Grad-CAM"| gradcam
+  efficientnet_b0 -->|"79.90% Acc"| circular_out
+  mobilenet_v2 -->|"Edge Bench"| circular_out
+  baseline_cnn -->|"Control"| circular_out
+  classDef data fill:#3B1F06,stroke:#F59E0B,color:#F8FAFC;
+  classDef process fill:#13203A,stroke:#38BDF8,color:#F8FAFC;
+  classDef decision fill:#1E1B4B,stroke:#818CF8,color:#F8FAFC;
+  classDef error fill:#3F0A0A,stroke:#FF2A2A,color:#F8FAFC;
+  classDef output fill:#042F2E,stroke:#10B981,color:#F8FAFC;
   classDef start fill:#064E3B,stroke:#10B981,color:#F8FAFC;
-  classDef process fill:#172554,stroke:#3B82F6,color:#F8FAFC;
-  classDef decision fill:#1E1B4B,stroke:#6366F1,color:#F8FAFC;
-  classDef data fill:#451A03,stroke:#F59E0B,color:#F8FAFC;
-  classDef error fill:#450A0A,stroke:#EF4444,color:#F8FAFC;
-  classDef output fill:#042F2E,stroke:#14B8A6,color:#F8FAFC;
-  class trashnet data;
-  class split_aug process;
-  class models process;
-  class eval decision;
-  class gradcam output;
+  class waste_input data;
+  class norm_aug process;
+  class baseline_cnn process;
+  class mobilenet_v2 process;
+  class efficientnet_b0 decision;
+  class gradcam error;
+  class circular_out output;

@@ -1,0 +1,114 @@
+{
+  "id": "waste-cnn",
+  "title": "Explainable Waste Classification CNN (SACSCJ 2026)",
+  "subtitle": "TrashNet (2,527 Images · 224x224x3) · Parallel CNN Benchmark · EfficientNet-B0 79.90% Acc + Grad-CAM",
+  "lanes": [
+    { "id": "ingest", "title": "Dataset & Ingestion", "accent": "#38BDF8" },
+    { "id": "prep", "title": "Preprocess & Split", "accent": "#818CF8" },
+    { "id": "benchmark", "title": "Parallel Model Benchmark", "accent": "#F59E0B" },
+    { "id": "explain", "title": "Explainability & Output", "accent": "#10B981" }
+  ],
+  "nodes": [
+    {
+      "id": "waste_input",
+      "lane": "ingest",
+      "layer": 0,
+      "type": "data",
+      "label": "Waste Image Input (TrashNet)",
+      "tech": "TrashNet · OpenCV",
+      "metric": "2,527 · 224x224x3 RGB",
+      "module": "dataset.py",
+      "description": "Loads 2,527 labelled TrashNet images across 6 recyclable waste classes (cardboard, glass, metal, paper, plastic, trash).",
+      "io": "Raw JPG images → 224x224x3 RGB tensors",
+      "fallback": "Skips corrupted image files with integrity log warning"
+    },
+    {
+      "id": "norm_aug",
+      "lane": "prep",
+      "layer": 1,
+      "type": "process",
+      "label": "Normalization & Augmentation",
+      "tech": "Keras · Stratified 70:15:15",
+      "metric": "Class-Weighted Batches",
+      "module": "preprocess.py",
+      "description": "Applies stratified 70:15:15 train/val/test split, pixel normalization, geometric augmentations, and inverse-frequency class weights.",
+      "io": "RGB tensors → Balanced augmented batches",
+      "fallback": "Deterministic seed ensures reproducible fold splits"
+    },
+    {
+      "id": "baseline_cnn",
+      "lane": "benchmark",
+      "layer": 2,
+      "type": "process",
+      "label": "Baseline CNN",
+      "tech": "TensorFlow · Keras",
+      "metric": "From-Scratch Control",
+      "module": "models/baseline_cnn.py",
+      "description": "Custom lightweight convolutional network establishing a non-pretrained accuracy baseline.",
+      "io": "224x224x3 Tensor → 6-class softmax logits",
+      "fallback": "EarlyStopping restores best validation weights"
+    },
+    {
+      "id": "mobilenet_v2",
+      "lane": "benchmark",
+      "layer": 2,
+      "type": "process",
+      "label": "MobileNetV2 Transfer",
+      "tech": "MobileNetV2 · Edge",
+      "metric": "Low-Latency Backbone",
+      "module": "models/mobilenetv2.py",
+      "description": "Inverted-residual depthwise separable transfer-learning backbone benchmarked for edge latency.",
+      "io": "224x224x3 Tensor → 6-class softmax logits",
+      "fallback": "Two-phase frozen-then-fine-tune prevents catastrophic forgetting"
+    },
+    {
+      "id": "efficientnet_b0",
+      "lane": "benchmark",
+      "layer": 2,
+      "type": "decision",
+      "label": "EfficientNet-B0 (Best)",
+      "tech": "EfficientNet-B0",
+      "metric": "79.90% Acc · 79.73% F1",
+      "module": "models/efficientnet_b0.py",
+      "description": "Compound-scaled backbone achieving top 79.90% test accuracy and 79.73% weighted F1-score.",
+      "io": "224x224x3 Tensor → Top model logits + conv maps",
+      "fallback": "Class-weighted loss mitigates minority trash-class collapse"
+    },
+    {
+      "id": "gradcam",
+      "lane": "explain",
+      "layer": 3,
+      "type": "error",
+      "label": "Grad-CAM Explainability Heatmap",
+      "tech": "Grad-CAM · OpenCV",
+      "metric": "Spatial Saliency Map",
+      "module": "gradcam.py",
+      "description": "Backpropagates target class gradients into final conv feature maps to audit visual focus regions and misclassifications.",
+      "io": "Conv feature maps + gradients → RGB heatmap overlay",
+      "fallback": "Flags low-confidence or background-focused predictions"
+    },
+    {
+      "id": "circular_out",
+      "lane": "explain",
+      "layer": 3,
+      "type": "output",
+      "label": "Circular Economy Waste Output",
+      "tech": "6-Class Routing · SACSCJ",
+      "metric": "Recyclable Sort Decision",
+      "module": "evaluate.py",
+      "description": "Outputs calibrated waste category probabilities and confusion-matrix metrics supporting edge circular-economy sorting.",
+      "io": "Calibrated logits → Automated sorting label + report",
+      "fallback": "Routes uncertain items (<threshold) to manual inspection bin"
+    }
+  ],
+  "edges": [
+    { "from": "waste_input", "to": "norm_aug", "label": "224x224x3 RGB", "kind": "data" },
+    { "from": "norm_aug", "to": "baseline_cnn", "label": "Tensor", "kind": "data" },
+    { "from": "norm_aug", "to": "mobilenet_v2", "label": "Tensor", "kind": "data" },
+    { "from": "norm_aug", "to": "efficientnet_b0", "label": "Tensor", "kind": "data" },
+    { "from": "efficientnet_b0", "to": "gradcam", "label": "Grad-CAM", "kind": "alert" },
+    { "from": "efficientnet_b0", "to": "circular_out", "label": "79.90% Acc", "kind": "output" },
+    { "from": "mobilenet_v2", "to": "circular_out", "label": "Edge Bench", "kind": "output" },
+    { "from": "baseline_cnn", "to": "circular_out", "label": "Control", "kind": "data" }
+  ]
+}
