@@ -23,8 +23,8 @@
   --brand-soft: rgba(10, 102, 194, 0.1);
   --brand-soft-border: rgba(10, 102, 194, 0.24);
 
-  --success: #059669;
-  --success-soft: rgba(5, 150, 105, 0.12);
+  --success: #065f46;
+  --success-soft: rgba(6, 95, 70, 0.12);
   --danger: #dc2626;
   --warning: #d97706;
 
@@ -735,6 +735,7 @@ textarea {
   position: relative;
   width: 136px;
   height: 136px;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   border: 5px solid var(--bg-surface);
   background: linear-gradient(135deg, #0a66c2, #4f46e5);
@@ -835,6 +836,7 @@ textarea {
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.2;
+  min-height: 1.2em;
 }
 
 .verified-chip {
@@ -860,6 +862,7 @@ textarea {
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--text-primary);
+  min-height: 1.65em;
 }
 
 .hero-typing-line {
@@ -869,8 +872,10 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  align-content: flex-start;
   gap: 0.35rem;
-  min-height: 1.6rem;
+  min-height: 1.75rem;
+  contain: layout style;
 }
 
 .typing-role {
@@ -923,6 +928,8 @@ textarea {
   flex-direction: column;
   gap: 0.2rem;
   min-width: 240px;
+  min-height: 92px;
+  contain: layout style;
 }
 
 .availability-label {
@@ -930,7 +937,11 @@ textarea {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--success);
+  color: #065f46;
+}
+
+[data-theme="dark"] .availability-label {
+  color: #34d399;
 }
 
 .availability-card strong {
@@ -1004,6 +1015,8 @@ textarea {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  min-height: 220px;
+  contain: layout;
 }
 
 .stat-card {
@@ -1827,6 +1840,7 @@ textarea {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
+  contain: layout;
 }
 
 .skill-category-card {
@@ -2006,6 +2020,7 @@ textarea {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
   perspective: 1100px;
+  contain: layout;
 }
 
 .project-card {
@@ -2906,6 +2921,11 @@ textarea {
   .avatar-wrapper {
     width: 108px;
     height: 108px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .hero-typing-line {
+    min-height: 3.1rem;
   }
 
   .avatar-monogram {

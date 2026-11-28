@@ -5,12 +5,13 @@
 
 .weather-hero-slot {
   margin-top: 1.45rem;
-  min-height: 356px;
+  min-height: 360px;
+  contain: layout style;
 }
 
 .oneui-weather {
   position: relative;
-  min-height: 356px;
+  min-height: 360px;
   border-radius: 16px;
   overflow: hidden;
   background: #0d1117;
@@ -486,6 +487,12 @@
 }
 
 @media (max-width: 640px) {
+  .weather-hero-slot,
+  .oneui-weather,
+  .weather-skeleton {
+    min-height: 410px;
+  }
+
   .weather-inner {
     padding: 1rem;
   }
