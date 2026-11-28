@@ -167,6 +167,7 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: "tracerecover",
+      architecturePath: "data/architectures/tracerecover.json",
       title: "TraceRecover",
       tagline: "Evidence-grounded, self-healing & uncertainty-aware reliability framework for tool-augmented LLM agents.",
       categories: ["AI-ML", "Research"],
@@ -187,6 +188,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "superr-selector-s2",
+      architecturePath: "data/architectures/superr-selector-s2.json",
       title: "SupeRR Selector Season 2",
       tagline: "Bayesian pressure-impact cricket analytics engine evaluating 193,988 validated IPL & T20I deliveries.",
       categories: ["AI-ML", "Hackathons"],
@@ -207,6 +209,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "medical-equipment-failure",
+      architecturePath: "data/architectures/medical-equipment-failure.json",
       title: "Medical Equipment Failure Predictor",
       tagline: "Explainable AI decision-support prototype (SHAP + Isolation Forest) with Flask APIs & live JS dashboard.",
       categories: ["AI-ML", "Web", "Hackathons"],
@@ -227,6 +230,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "urbanshield-ai",
+      architecturePath: "data/architectures/urbanshield-ai.json",
       title: "UrbanShield AI",
       tagline: "Predictive urban safety & risk-aware safe-routing platform for Bengaluru.",
       categories: ["AI-ML", "Web", "Hackathons"],
@@ -247,6 +251,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "glucotwin-ai",
+      architecturePath: "data/architectures/glucotwin-ai.json",
       title: "GlucoTwin AI",
       tagline: "Predictive glucose digital twin prototype forecasting 60 & 120-min horizons.",
       categories: ["AI-ML", "Research"],
@@ -267,6 +272,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "waste-classification-cnn",
+      architecturePath: "data/architectures/waste-classification-cnn.json",
       title: "Explainable Waste Classification CNN",
       tagline: "Benchmarking Baseline CNN vs MobileNetV2 vs EfficientNet-B0 with Grad-CAM on TrashNet.",
       categories: ["AI-ML", "Research"],

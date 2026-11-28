@@ -4,6 +4,7 @@
  */
 import { initWeatherWidget } from "./weather.js";
 import { initGitHubSidebar } from "./sidebar.js";
+import { renderArchitectureDiagram, destroyArchitectureDiagram } from "./architecture.js";
 
 const DATA = window.PORTFOLIO_DATA;
 
@@ -849,6 +850,16 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
     document.getElementById("modal-approach").textContent = project.approach;
     document.getElementById("modal-architecture").textContent = project.architecture;
 
+    const diagramSlot = document.getElementById("modal-architecture-diagram");
+    if (diagramSlot) {
+      if (project.architecturePath) {
+        renderArchitectureDiagram(diagramSlot, project.architecturePath);
+      } else {
+        destroyArchitectureDiagram();
+        diagramSlot.innerHTML = "";
+      }
+    }
+
     document.getElementById("modal-tools").innerHTML = project.tools
       .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
       .join("");
@@ -886,6 +897,7 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
   function closeProjectModal() {
     const modal = document.getElementById("project-modal");
     if (!modal || !modal.classList.contains("is-open")) return;
+    destroyArchitectureDiagram();
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";

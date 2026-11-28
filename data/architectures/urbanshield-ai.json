@@ -1,0 +1,18 @@
+{
+  "id": "urbanshield-ai",
+  "title": "UrbanShield AI — Risk-Aware Safe Routing for Bengaluru",
+  "subtitle": "Explainable MCDA risk scoring + Dijkstra Safest/Fastest/Balanced routing (15/15 tests passing)",
+  "nodes": [
+    { "id": "map_data", "label": "Bengaluru Map & Incident Data", "type": "data", "layer": 0, "description": "Integrates crime density, nighttime lighting, crowd levels, traffic, danger zones, and emergency POIs.", "tech": "SQLite · SQLAlchemy", "module": "models.py" },
+    { "id": "mcda", "label": "MCDA Risk Engine", "type": "decision", "layer": 1, "description": "Explainable Multi-Criteria Decision Analysis scoring each road edge with transparent factor weights.", "tech": "Python · MCDA", "module": "risk_engine.py" },
+    { "id": "dijkstra", "label": "Dijkstra Routing Engine", "type": "process", "layer": 2, "description": "Computes Safest, Balanced, and Fastest paths across Bengaluru NetworkX road graphs.", "tech": "NetworkX · Dijkstra", "module": "router.py" },
+    { "id": "fastapi", "label": "FastAPI Backend + JWT", "type": "process", "layer": 3, "description": "REST API with JWT/Bcrypt auth, incident reporting, geofencing, and route-deviation detection.", "tech": "FastAPI · JWT", "module": "main.py" },
+    { "id": "react_ui", "label": "React + Leaflet.js UI", "type": "output", "layer": 4, "description": "Interactive map interface displaying risk heat layers, route alternatives, and safety alerts.", "tech": "React · Leaflet.js", "module": "src/App.jsx" }
+  ],
+  "edges": [
+    { "from": "map_data", "to": "mcda", "label": "risk layers" },
+    { "from": "mcda", "to": "dijkstra", "label": "edge weights" },
+    { "from": "dijkstra", "to": "fastapi", "label": "3 routes" },
+    { "from": "fastapi", "to": "react_ui", "label": "GeoJSON + alerts" }
+  ]
+}

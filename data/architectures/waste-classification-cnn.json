@@ -1,0 +1,18 @@
+{
+  "id": "waste-classification-cnn",
+  "title": "Explainable Waste Classification CNN (SACSCJ 2026)",
+  "subtitle": "2,527 TrashNet images -> EfficientNet-B0 79.90% test accuracy & 79.73% weighted F1 + Grad-CAM",
+  "nodes": [
+    { "id": "trashnet", "label": "TrashNet (2,527 Images)", "type": "data", "layer": 0, "description": "Six-class recyclable waste image dataset (cardboard, glass, metal, paper, plastic, trash).", "tech": "OpenCV · TensorFlow", "module": "dataset.py" },
+    { "id": "split_aug", "label": "Stratified Split & Augmentation", "type": "process", "layer": 1, "description": "Stratified 70:15:15 train/val/test split with class-weighted loss and geometric augmentations.", "tech": "Keras · Stratified", "module": "preprocess.py" },
+    { "id": "models", "label": "CNN / MobileNetV2 / EfficientNet-B0", "type": "process", "layer": 2, "description": "Controlled architectural benchmark comparing lightweight CNNs for edge deployment.", "tech": "TensorFlow · Keras", "module": "benchmark.py" },
+    { "id": "eval", "label": "Evaluation (79.90% Acc · 79.73% F1)", "type": "decision", "layer": 3, "description": "Selects EfficientNet-B0 balancing accuracy, weighted F1, and inference efficiency.", "tech": "Scikit-learn", "module": "evaluate.py" },
+    { "id": "gradcam", "label": "Grad-CAM Explainability", "type": "output", "layer": 4, "description": "Generates spatial saliency overlays verifying model attention across waste classes.", "tech": "Grad-CAM · OpenCV", "module": "gradcam.py" }
+  ],
+  "edges": [
+    { "from": "trashnet", "to": "split_aug", "label": "6 classes" },
+    { "from": "split_aug", "to": "models", "label": "70:15:15" },
+    { "from": "models", "to": "eval", "label": "test metrics" },
+    { "from": "eval", "to": "gradcam", "label": "EfficientNet-B0" }
+  ]
+}

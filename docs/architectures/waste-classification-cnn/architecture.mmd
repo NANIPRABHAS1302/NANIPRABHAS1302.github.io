@@ -1,0 +1,21 @@
+flowchart LR
+  trashnet[("TrashNet (2,527 Images)")]
+  split_aug["Stratified Split & Augmentation"]
+  models["CNN / MobileNetV2 / EfficientNet-B0"]
+  eval{"Evaluation (79.90% Acc · 79.73% F1)"}
+  gradcam[("Grad-CAM Explainability")]
+  trashnet -->|6 classes| split_aug
+  split_aug -->|70:15:15| models
+  models -->|test metrics| eval
+  eval -->|EfficientNet-B0| gradcam
+  classDef start fill:#064E3B,stroke:#10B981,color:#F8FAFC;
+  classDef process fill:#172554,stroke:#3B82F6,color:#F8FAFC;
+  classDef decision fill:#1E1B4B,stroke:#6366F1,color:#F8FAFC;
+  classDef data fill:#451A03,stroke:#F59E0B,color:#F8FAFC;
+  classDef error fill:#450A0A,stroke:#EF4444,color:#F8FAFC;
+  classDef output fill:#042F2E,stroke:#14B8A6,color:#F8FAFC;
+  class trashnet data;
+  class split_aug process;
+  class models process;
+  class eval decision;
+  class gradcam output;

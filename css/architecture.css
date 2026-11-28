@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Phase 3: Interactive Animated Architecture Diagram Renderer
+   ========================================================================== */
+
+.modal-dialog {
+  width: min(100%, 920px);
+}
+
+.arch-widget {
+  margin-top: 0.65rem;
+  border-radius: 14px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  overflow: hidden;
+  color: #e6edf3;
+}
+
+.arch-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.6rem 0.85rem;
+  background: #161b22;
+  border-bottom: 1px solid #21262d;
+}
+
+.arch-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.arch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.arch-btn:hover,
+.arch-btn.is-active {
+  border-color: #ef4444;
+  background: rgba(220, 38, 38, 0.2);
+  color: #ffffff;
+}
+
+.arch-btn:focus-visible {
+  outline: 2px solid #f87171;
+  outline-offset: 2px;
+}
+
+.arch-speed-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.71rem;
+  color: #8b949e;
+}
+
+.arch-speed-slider {
+  width: 78px;
+  accent-color: #ef4444;
+  cursor: pointer;
+}
+
+.arch-viewport {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.07), transparent 48%),
+    #0d1117;
+  cursor: grab;
+  touch-action: none;
+}
+
+.arch-viewport:active {
+  cursor: grabbing;
+}
+
+.arch-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+}
+
+/* Flowing Dashed Edges */
+.arch-edge-base {
+  fill: none;
+  stroke: #30363d;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.2s ease, stroke 0.2s ease;
+}
+
+.arch-edge-flow {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-width: 2.2;
+  stroke-dasharray: 7 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: archEdgeFlow 1.6s linear infinite;
+  transition: opacity 0.2s ease;
+}
+
+.arch-edge-flow.is-error {
+  stroke: #ef4444;
+}
+
+.arch-edge-flow.is-feedback {
+  stroke: #f59e0b;
+}
+
+.arch-widget.is-paused .arch-edge-flow {
+  animation-play-state: paused;
+}
+
+@keyframes archEdgeFlow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+.arch-edge-label {
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 10px;
+  fill: #94a3b8;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.arch-packet {
+  fill: #38bdf8;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.9));
+  pointer-events: none;
+}
+
+.arch-packet.is-error {
+  fill: #f87171;
+  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.95));
+}
+
+/* Interactive Nodes */
+.arch-node {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.arch-node-shape {
+  stroke-width: 2;
+  transition: filter 0.2s ease, stroke-width 0.2s ease, transform 0.2s ease;
+}
+
+.arch-node:hover .arch-node-shape,
+.arch-node:focus-visible .arch-node-shape {
+  stroke-width: 3;
+  filter: drop-shadow(0 0 12px rgba(248, 113, 113, 0.65));
+}
+
+.arch-node.is-pulsing .arch-node-shape {
+  stroke-width: 3.2;
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.85));
+}
+
+.arch-node.is-dimmed,
+.arch-edge-group.is-dimmed {
+  opacity: 0.2;
+}
+
+.arch-node-label {
+  font-family: "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: #f8fafc;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.arch-node-tech {
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 9.5px;
+  fill: #cbd5e1;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* Node Popover */
+.arch-popover {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(22, 27, 34, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  pointer-events: none;
+}
+
+.arch-popover.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.arch-pop-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.arch-pop-meta {
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.71rem;
+  color: #fca5a5;
+}
+
+.arch-pop-desc {
+  width: 100%;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+/* Legend Bar */
+.arch-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.52rem 0.85rem;
+  background: #161b22;
+  border-top: 1px solid #21262d;
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.68rem;
+  color: #8b949e;
+}
+
+.arch-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.arch-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.arch-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-edge-flow {
+    animation: none !important;
+  }
+}
