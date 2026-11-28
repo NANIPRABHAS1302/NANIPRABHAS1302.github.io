@@ -1,0 +1,134 @@
+{
+  "name": "Pyadhindi Lakshmi Narasimha Reddy",
+  "shortName": "Nani",
+  "initials": "NR",
+  "headline": "AI/ML Engineer | Full-Stack Developer | Researcher",
+  "summary": "B.Tech Computer Science & Engineering (AI & ML) candidate at CHRIST (Deemed to be University), Bengaluru (Expected April 2027), focused on reliable tool-augmented LLM agents (TraceRecover), decentralized Multi-Agent Reinforcement Learning (AIR 2026, Springer LNNS), explainable computer vision (SACSCJ 2026), and full-stack software engineering (MERN, FastAPI, Flask).",
+  "location": "Bengaluru, Karnataka, India",
+  "availability": "Open to AI/ML & SWE Internships / Roles (2026–2027)",
+  "links": {
+    "github": "https://github.com/NANIPRABHAS1302",
+    "linkedin": "https://www.linkedin.com/in/lakshmi-narasimha-reddy-104972282/",
+    "orcid": "https://orcid.org/0009-0001-6721-2855",
+    "portfolio": "https://naniprabhas1302.github.io/",
+    "email": "naniprabhas1302@gmail.com"
+  },
+  "education": [
+    {
+      "degree": "B.Tech in Computer Science & Engineering (Artificial Intelligence & Machine Learning)",
+      "institution": "CHRIST (Deemed to be University), Kengeri Campus, Bengaluru",
+      "period": "Jul 2023 – Apr 2027 (Expected)",
+      "location": "Bengaluru, Karnataka",
+      "score": "CGPA: 6.95 / 10.0"
+    },
+    {
+      "degree": "Intermediate (MPC)",
+      "institution": "Narayana Junior College (BIEAP)",
+      "period": "Jun 2021 – Apr 2023",
+      "location": "Anantapur, Andhra Pradesh",
+      "score": "80.5%"
+    },
+    {
+      "degree": "Class X (SSC)",
+      "institution": "Sri Chaitanya E.M. High School (BSEAP)",
+      "period": "Jun 2020 – Apr 2021",
+      "location": "Anantapur, Andhra Pradesh",
+      "score": "100%"
+    }
+  ],
+  "skills": {
+    "Languages": ["Python", "JavaScript", "SQL", "HTML5", "CSS3", "C", "C++", "Java"],
+    "AI/ML & Research": ["PyTorch", "TensorFlow/Keras", "Scikit-learn", "LightGBM", "OpenCV", "Grad-CAM", "SHAP", "Isolation Forest", "MARL / PPO", "ReAct Agents", "NLI Verification", "QLoRA"],
+    "Full-Stack & APIs": ["React.js", "Node.js", "Express.js", "FastAPI", "Flask", "REST APIs", "JWT", "SQLAlchemy", "Streamlit", "Leaflet.js"],
+    "Data, Graphs & Cloud": ["Pandas", "NumPy", "SciPy", "Plotly", "NetworkX", "SUMO", "MongoDB", "SQLite", "AWS", "Google Cloud Run", "Vercel", "Git", "Linux"]
+  },
+  "experience": [
+    {
+      "role": "Full Stack Development Intern",
+      "organization": "InternsElite",
+      "period": "May 2026 – Jul 2026",
+      "location": "Remote",
+      "bullets": [
+        "Built responsive full-stack web applications using React.js, Node.js, Express.js, and MongoDB.",
+        "Integrated REST APIs, database workflows, reusable frontend components, and Git/GitHub collaboration."
+      ]
+    },
+    {
+      "role": "Software Development Intern",
+      "organization": "Cognifyz IT Solutions",
+      "period": "Apr 2026 – May 2026",
+      "location": "Remote",
+      "bullets": [
+        "Engineered four browser-based applications (Cyber Quiz Challenge, Pattern Generator Pro, TaskFlow Pro, TempSync Pro) using HTML5, CSS3, and JavaScript.",
+        "Implemented CRUD workflows, localStorage persistence, and responsive layouts within a 30-day cycle."
+      ]
+    },
+    {
+      "role": "Web Development Intern",
+      "organization": "CodSoft",
+      "period": "Mar 2026 – Apr 2026",
+      "location": "Remote",
+      "bullets": [
+        "Built interactive Calculator and To-Do List web applications using JavaScript, HTML5, and CSS3.",
+        "Applied DOM manipulation, event handling, responsive styling, and Git-based version control."
+      ]
+    },
+    {
+      "role": "Technology / Full Stack Development Intern",
+      "organization": "EduPhoenix Solutions",
+      "period": "Apr 2025 – Jun 2025",
+      "location": "Remote",
+      "bullets": [
+        "Contributed to full-stack software applications incorporating machine learning and computer vision modules.",
+        "Supported frontend implementation, backend API integration, testing, and deployment workflows."
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "slug": "air-2026-marl-traffic-control",
+      "title": "Multi-Agent Reinforcement Learning-Based Resilient Self-Healing Control for Dynamic Traffic Signal Networks",
+      "venue": "2nd International Conference on AI and Robotics (AIR 2026) · Nazarbayev University, Astana · Springer LNNS",
+      "date": "Accepted 15 April 2026 (Conference 8–9 May 2026)",
+      "status": "Accepted",
+      "coAuthors": [
+        "Deekshith Narayan Mudragiri",
+        "Shiju George",
+        "Lakshmi Narasimha Reddy",
+        "T. Arogya Keerthan Roy",
+        "Dodla Jaswanth Reddy"
+      ],
+      "evidenceRef": "data/evidence/air2026-sumo-results.json",
+      "summary": "Decentralized PPO-based Multi-Agent Reinforcement Learning framework with queue-based drift detection and self-healing recovery evaluated on a 5-intersection SUMO network across 3 independent runs."
+    },
+    {
+      "slug": "sacscj-2026-waste-classification",
+      "title": "Explainable CNN-Based Automated Waste Classification Benchmarking on TrashNet",
+      "alternateTitle": "Efficient Lightweight Deep Learning Models for Automated Waste Classification Supporting Circular Economy and Sustainable Cities",
+      "venue": "South Asian Conference on Sustainability & Climate Justice (SACSCJ 2026)",
+      "date": "2026",
+      "status": "Presented",
+      "coAuthors": ["Pyadhindi Lakshmi Narasimha Reddy"],
+      "evidenceRef": "data/evidence/waste-cnn-benchmark.json",
+      "summary": "Comparative evaluation of Baseline CNN, MobileNetV2, and EfficientNet-B0 on 2,527 TrashNet images with stratified 70:15:15 splits, class-weighted training, and Grad-CAM visual explainability."
+    }
+  ],
+  "honors": [
+    "Runner-Up (Team Hackwhiz) — Innovex Storm Hackathon 2026, SRMIST Chennai via Unstop (Apr 2026)",
+    "Rank #46 — IPL Crunch '26 Data Analytics & ML Challenge (Jun 2026, 289,673+ deliveries)",
+    "PromptWars Virtual GenAI Hackathon — Verified GenAI Solution Submission (Jul 2026)",
+    "ISRO Bharatiya Antariksh Hackathon 2026 — Participant (Jul 2026)",
+    "Cognizant Technoverse Hackathon 2026 & Scaler Anvil / Prompt War / Invariant Hackathons — Participant"
+  ],
+  "certifications": [
+    "AWS Academy Graduate – Cloud Foundations",
+    "Google Cloud Skills Boost",
+    "Cisco Networking Academy (CCNA: Introduction to Networks, SRWE, Cybersecurity, Data Science)",
+    "IBM SkillsBuild — Artificial Intelligence Fundamentals",
+    "Deloitte Australia Data Analytics Job Simulation (Forage)",
+    "Simplilearn — Machine Learning Using Python",
+    "MongoDB University (CRUD, Aggregation, Atlas Search, Indexing)",
+    "Red Hat Academy Linux Training & E&ICT Academy MNIT Jaipur (AOT-2026)",
+    "Generative AI & Machine Learning Workshop — IISc Bengaluru"
+  ]
+}

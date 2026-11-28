@@ -1,0 +1,17 @@
+{
+  "project": "SupeRR Selector Season 2",
+  "repository": "https://github.com/NANIPRABHAS1302/superr-selector-s2",
+  "verified": true,
+  "dataset": {
+    "rawRecords": 237170,
+    "rawMatches": 883,
+    "validatedDeliveries": 193988,
+    "validatedMatches": 819,
+    "competitions": ["IPL", "Men's T20I"]
+  },
+  "relatedAchievement": {
+    "event": "IPL Crunch '26 Data Analytics & ML Challenge",
+    "rank": "#46",
+    "recordsAnalyzed": "289,673+"
+  }
+}

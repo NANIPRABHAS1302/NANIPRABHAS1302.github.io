@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1305" height="396" viewBox="0 0 1305 396" role="img" aria-label="Medical Equipment Failure Predictor — Healthcare XAI">
+<svg xmlns="http://www.w3.org/2000/svg" width="1305" height="396" viewBox="0 0 1305 396" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">Medical Equipment Failure Predictor — Healthcare XAI</title>
+  <desc id="archDesc">Explainable ML risk prediction + Isolation Forest anomaly detection + Flask audit dashboard</desc>
   <style>
     .bg { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
     .title { font: 700 16px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #f8fafc; }

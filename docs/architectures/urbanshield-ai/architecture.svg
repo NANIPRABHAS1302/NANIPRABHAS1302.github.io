@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1112" height="402" viewBox="0 0 1112 402" role="img" aria-label="UrbanShield AI — Risk-Aware Safe Routing Architecture">
+<svg xmlns="http://www.w3.org/2000/svg" width="1112" height="402" viewBox="0 0 1112 402" role="img" aria-labelledby="advArchTitle advArchDesc">
+  <title id="advArchTitle">UrbanShield AI — Risk-Aware Safe Routing Architecture</title>
+  <desc id="advArchDesc">Bengaluru Spatial Safety Intelligence · Explainable MCDA Risk Engine · Dijkstra Safe Routing (15/15 tests passing)</desc>
   <defs>
     <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#FF2A2A"/>

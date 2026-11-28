@@ -340,11 +340,19 @@ export function initGitHubSidebar(data) {
       return;
     }
 
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 3000) : null;
+
     try {
       const [uRes, rRes] = await Promise.all([
-        fetch(`https://api.github.com/users/${encodeURIComponent(username)}`),
-        fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100`)
+        fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
+          signal: controller ? controller.signal : undefined
+        }),
+        fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100`, {
+          signal: controller ? controller.signal : undefined
+        })
       ]);
+      if (timer) clearTimeout(timer);
       if (!uRes.ok || !rRes.ok) throw new Error("GitHub API error");
       const user = await uRes.json();
       const repos = await rRes.json();
@@ -360,7 +368,29 @@ export function initGitHubSidebar(data) {
       writeCache({ savedAt: Date.now(), stats });
       renderStats(stats);
     } catch (_) {
-      renderStats(cached && cached.stats ? cached.stats : { repos: 6, stars: 0, followers: 0, following: 0 });
+      if (timer) clearTimeout(timer);
+      if (cached && cached.stats) {
+        renderStats(cached.stats);
+        return;
+      }
+      try {
+        const fbRes = await fetch("data/fallback-metrics.json");
+        if (fbRes.ok) {
+          const fb = await fbRes.json();
+          if (fb.github) {
+            renderStats({
+              repos: fb.github.public_repos ?? 37,
+              stars: fb.github.stars ?? 0,
+              followers: fb.github.followers ?? 2,
+              following: fb.github.following ?? 1
+            });
+            return;
+          }
+        }
+      } catch (__) {
+        /* ignore */
+      }
+      renderStats({ repos: 37, stars: 0, followers: 2, following: 1 });
     }
   };
 

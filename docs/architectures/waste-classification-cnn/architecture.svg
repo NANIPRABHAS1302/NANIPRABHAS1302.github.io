@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1112" height="516" viewBox="0 0 1112 516" role="img" aria-label="Explainable Waste Classification CNN (SACSCJ 2026)">
+<svg xmlns="http://www.w3.org/2000/svg" width="1112" height="516" viewBox="0 0 1112 516" role="img" aria-labelledby="advArchTitle advArchDesc">
+  <title id="advArchTitle">Explainable Waste Classification CNN (SACSCJ 2026)</title>
+  <desc id="advArchDesc">TrashNet (2,527 Images · 224x224x3) · Parallel CNN Benchmark · EfficientNet-B0 79.90% Acc + Grad-CAM</desc>
   <defs>
     <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#FF2A2A"/>

@@ -1,0 +1,32 @@
+{
+  "slug": "tracerecover",
+  "title": "TraceRecover",
+  "tagline": "Evidence-grounded, self-healing & uncertainty-aware reliability framework for tool-augmented LLM agents.",
+  "repoUrl": "https://github.com/NANIPRABHAS1302/TraceRecover",
+  "architecturePath": "data/architectures/tracerecover.json",
+  "labPath": "labs/tracerecover/index.html",
+  "categories": ["AI-ML", "Research"],
+  "stack": ["Python", "ReAct Agents", "FastAPI", "JSONL Tracing", "NLI Verification", "Uncertainty Calibration", "Qwen2.5-7B-Instruct", "QLoRA"],
+  "medicalDisclaimer": false,
+  "featured": true,
+  "sections": {
+    "overview": "TraceRecover is a reliability runtime for tool-calling LLM agents implementing a closed-loop Plan → Execute → Recover → Verify → Decide lifecycle with evidence-grounded verification and uncertainty gating.",
+    "problem": "Tool-augmented LLM agents fail silently or hallucinate when downstream APIs return timeouts, malformed payloads, empty results, or invalid-argument errors.",
+    "constraints": "Must operate deterministically across fault-injection benchmarks, produce auditable JSONL execution traces, and abstain safely whenever supporting evidence is absent.",
+    "architectureSummary": "Modular Python runtime spanning provider_adapter.py, open_ended_runner.py, verifier.py, synthesizer.py, uncertainty_taxonomy.py, and web_dashboard.py.",
+    "dataContracts": "Every agent turn emits a structured JSONL trace record capturing tool schema, raw output, fault class, NLI entailment score, uncertainty tier, and final decision token (ANSWER | WARN | ABSTAIN).",
+    "keyDecisions": "Separated verification from generation via NLI evidence checking and added a dedicated calibration gate rather than relying on uncalibrated LLM self-confidence.",
+    "failureModes": "Explicitly injects and handles four tool fault families: timeout, wrong-output, empty-result, and bad-argument failures with bounded retry loops.",
+    "testing": "Evaluated across 100 benchmark tasks and 300 paired runs (0%, 20%, and 40% injected fault conditions) plus CPU dry-run validation of the QLoRA dataset split.",
+    "security": "Sanitizes trace outputs before browser rendering, isolates tool adapters from credentials, and avoids executing untrusted shell code from LLM outputs.",
+    "performance": "Bounded retry depth prevents infinite recovery loops while keeping per-step JSONL logging overhead minimal.",
+    "results": "Achieved 100% vs 86% baseline at 0% faults, 89% vs 58% at 20% faults, and 79% vs 40% at 40% faults with 0% benchmark hallucination (McNemar p = 1.03 × 10^-25). GPU fine-tuning and live provider validation remain pending.",
+    "lessons": "Separating failure localization from final answer synthesis eliminates silent hallucinations even under severe 40% tool failure rates."
+  },
+  "claims": [
+    { "id": "tr-bench-runs", "statement": "Evaluated across 100 benchmark tasks and 300 paired runs", "metric": "100 tasks / 300 runs", "status": "verified", "evidence": "data/evidence/tracerecover-benchmark.json" },
+    { "id": "tr-recovery-rates", "statement": "Task success rates of 100% (0% faults), 89% (20% faults), and 79% (40% faults) with 0% hallucination", "metric": "100% / 89% / 79% (0% hallucination)", "status": "verified", "evidence": "data/evidence/tracerecover-benchmark.json" },
+    { "id": "tr-mcnemar", "statement": "Statistically significant improvement over baseline (McNemar p = 1.03e-25)", "metric": "p = 1.03e-25", "status": "verified", "evidence": "data/evidence/tracerecover-benchmark.json" },
+    { "id": "tr-gpu-eval", "statement": "GPU QLoRA adapter benchmark against live LLM providers", "metric": "Pending GPU evaluation", "status": "todo" }
+  ]
+}

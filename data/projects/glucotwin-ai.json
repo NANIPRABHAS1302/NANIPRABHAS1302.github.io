@@ -1,0 +1,29 @@
+{
+  "slug": "glucotwin-ai",
+  "title": "GlucoTwin AI",
+  "tagline": "Predictive glucose digital twin prototype forecasting 60-minute and 120-minute CGM trajectories.",
+  "repoUrl": "https://github.com/NANIPRABHAS1302/GlucoTwin-AI",
+  "architecturePath": "data/architectures/glucotwin-ai.json",
+  "categories": ["AI-ML", "Research"],
+  "stack": ["Python", "LightGBM", "PyTorch", "Pandas", "NumPy", "Streamlit", "Plotly"],
+  "medicalDisclaimer": true,
+  "featured": false,
+  "sections": {
+    "overview": "GlucoTwin AI is an educational research prototype exploring 60-minute and 120-minute blood-glucose forecasting from Continuous Glucose Monitoring (CGM) streams using LightGBM and PyTorch.",
+    "problem": "Noisy CGM streams and delayed glycemic dynamics make anticipating upcoming hypoglycemic (<70 mg/dL) or hyperglycemic (>180 mg/dL) excursions challenging.",
+    "constraints": "Must prevent temporal data leakage across patient splits, handle CGM sensor dropouts cleanly, and clearly frame all outputs as non-clinical research prototypes.",
+    "architectureSummary": "Streamlit Digital Twin UI + Shanghai T2DM Ingestion (112,462 readings) → Rolling Glycemic Feature Store → LightGBM / PyTorch Multi-Horizon Engine → Forecast Curve + Hypo/Hyperglycemia Alert Trigger.",
+    "dataContracts": "Resampled 15-minute CGM time-series frames transformed into lag, velocity, volatility, and circadian feature tensors yielding 60-min and 120-min forecast arrays.",
+    "keyDecisions": "Benchmarked gradient-boosted trees (LightGBM) alongside PyTorch sequence models to evaluate accuracy versus inference simplicity.",
+    "failureModes": "Interpolates brief sensor dropouts (<30 min), flags extended missing gaps, and masks cold-start windows until lag buffers fill.",
+    "testing": "Chronological split checks verify zero future target leakage during feature construction.",
+    "security": "Processes anonymized public research cohorts locally without transmitting personal health information to third-party APIs.",
+    "performance": "LightGBM inference generates interactive 60-min and 120-min forecast curves in milliseconds inside Streamlit.",
+    "results": "Processed 112,462 Shanghai T2DM CGM readings into a working 60/120-minute interactive digital twin prototype. Formal cross-cohort RMSE/MAE publication benchmarks remain marked todo.",
+    "lessons": "Velocity and rolling-volatility features capture rapid post-prandial rises far more effectively than raw glucose lags alone."
+  },
+  "claims": [
+    { "id": "gt-readings", "statement": "Ingested and engineered features across 112,462 Shanghai T2DM CGM readings", "metric": "112,462 CGM readings", "status": "verified", "evidence": "data/evidence/glucotwin-cohort.json" },
+    { "id": "gt-rmse", "statement": "Cross-cohort clinical RMSE / Clarke Error Grid benchmark", "metric": "Pending formal evaluation", "status": "todo" }
+  ]
+}

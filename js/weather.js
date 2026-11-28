@@ -638,7 +638,7 @@ export function initWeatherWidget(containerId = "oneui-weather-root") {
       `&daily=temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=auto`;
 
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 3000) : null;
 
     try {
       const res = await fetch(url, { cache: "no-store", signal: controller ? controller.signal : undefined });
@@ -652,6 +652,23 @@ export function initWeatherWidget(containerId = "oneui-weather-root") {
       if (cached && cached.data) {
         renderWeather(cached.data, "Cached Offline");
       } else {
+        try {
+          const fbRes = await fetch("data/fallback-metrics.json");
+          if (fbRes.ok) {
+            const fbJson = await fbRes.json();
+            const merged = buildOfflineFallbackData();
+            if (fbJson.weather && fbJson.weather.current) {
+              merged.current = { ...merged.current, ...fbJson.weather.current };
+            }
+            if (fbJson.weather && fbJson.weather.daily) {
+              merged.daily = { ...merged.daily, ...fbJson.weather.daily };
+            }
+            renderWeather(merged, "Static Snapshot");
+            return;
+          }
+        } catch (__) {
+          /* fall through to synthesized snapshot */
+        }
         renderWeather(buildOfflineFallbackData(), "Offline Snapshot");
       }
     }

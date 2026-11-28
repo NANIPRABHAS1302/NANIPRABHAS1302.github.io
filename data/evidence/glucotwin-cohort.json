@@ -1,0 +1,12 @@
+{
+  "project": "GlucoTwin AI",
+  "repository": "https://github.com/NANIPRABHAS1302/GlucoTwin-AI",
+  "verified": true,
+  "medicalDisclaimer": "Research prototype only — not a certified medical device and not intended for clinical or medical advice.",
+  "dataset": {
+    "cohort": "Shanghai T2DM CGM Cohort",
+    "readings": 112462,
+    "forecastHorizonsMinutes": [60, 120],
+    "models": ["LightGBM", "PyTorch"]
+  }
+}

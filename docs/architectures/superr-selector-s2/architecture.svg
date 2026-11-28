@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1305" height="348" viewBox="0 0 1305 348" role="img" aria-label="SupeRR Selector Season 2 — Bayesian Cricket Analytics">
+<svg xmlns="http://www.w3.org/2000/svg" width="1305" height="348" viewBox="0 0 1305 348" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">SupeRR Selector Season 2 — Bayesian Cricket Analytics</title>
+  <desc id="archDesc">237,170 raw records -&gt; 193,988 validated IPL &amp; T20I deliveries across 819 matches</desc>
   <style>
     .bg { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
     .title { font: 700 16px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #f8fafc; }

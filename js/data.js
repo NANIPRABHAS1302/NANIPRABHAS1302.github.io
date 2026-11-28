@@ -168,6 +168,9 @@ window.PORTFOLIO_DATA = {
     {
       id: "tracerecover",
       architecturePath: "data/architectures/tracerecover.json",
+      caseStudyUrl: "projects/tracerecover/index.html",
+      featuredTop3: true,
+      medicalDisclaimer: false,
       title: "TraceRecover",
       tagline: "Evidence-grounded, self-healing & uncertainty-aware reliability framework for tool-augmented LLM agents.",
       categories: ["AI-ML", "Research"],
@@ -189,6 +192,9 @@ window.PORTFOLIO_DATA = {
     {
       id: "superr-selector-s2",
       architecturePath: "data/architectures/superr-selector-s2.json",
+      caseStudyUrl: "projects/superr-selector-s2/index.html",
+      featuredTop3: true,
+      medicalDisclaimer: false,
       title: "SupeRR Selector Season 2",
       tagline: "Bayesian pressure-impact cricket analytics engine evaluating 193,988 validated IPL & T20I deliveries.",
       categories: ["AI-ML", "Hackathons"],
@@ -210,6 +216,9 @@ window.PORTFOLIO_DATA = {
     {
       id: "medical-equipment-failure",
       architecturePath: "data/architectures/medical-equipment-failure.json",
+      caseStudyUrl: "projects/medical-equipment-predictor/index.html",
+      featuredTop3: false,
+      medicalDisclaimer: true,
       title: "Medical Equipment Failure Predictor",
       tagline: "Explainable AI decision-support prototype (SHAP + Isolation Forest) with Flask APIs & live JS dashboard.",
       categories: ["AI-ML", "Web", "Hackathons"],
@@ -231,6 +240,9 @@ window.PORTFOLIO_DATA = {
     {
       id: "urbanshield-ai",
       architecturePath: "data/architectures/urbanshield-ai.json",
+      caseStudyUrl: "projects/urbanshield-ai/index.html",
+      featuredTop3: true,
+      medicalDisclaimer: false,
       title: "UrbanShield AI",
       tagline: "Predictive urban safety & risk-aware safe-routing platform for Bengaluru.",
       categories: ["AI-ML", "Web", "Hackathons"],
@@ -252,6 +264,9 @@ window.PORTFOLIO_DATA = {
     {
       id: "glucotwin-ai",
       architecturePath: "data/architectures/glucotwin-ai.json",
+      caseStudyUrl: "projects/glucotwin-ai/index.html",
+      featuredTop3: false,
+      medicalDisclaimer: true,
       title: "GlucoTwin AI",
       tagline: "Predictive glucose digital twin prototype forecasting 60 & 120-min horizons.",
       categories: ["AI-ML", "Research"],
@@ -273,6 +288,9 @@ window.PORTFOLIO_DATA = {
     {
       id: "waste-classification-cnn",
       architecturePath: "data/architectures/waste-cnn.json",
+      caseStudyUrl: "projects/waste-classification-cnn/index.html",
+      featuredTop3: false,
+      medicalDisclaimer: false,
       title: "Explainable Waste Classification CNN",
       tagline: "Benchmarking Baseline CNN vs MobileNetV2 vs EfficientNet-B0 with Grad-CAM on TrashNet.",
       categories: ["AI-ML", "Research"],
@@ -377,6 +395,7 @@ window.PORTFOLIO_DATA = {
   research: [
     {
       featured: true,
+      paperPageUrl: "research/air-2026-marl-traffic-control/index.html",
       badge: "Accepted (15 Apr 2026) · AIR 2026 (Springer LNNS)",
       title: "Multi-Agent Reinforcement Learning-Based Resilient Self-Healing Control for Dynamic Traffic Signal Networks",
       venue: "2nd International Conference on AI and Robotics (AIR 2026) · Nazarbayev University, Astana · Springer LNNS",
@@ -391,6 +410,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       featured: false,
+      paperPageUrl: "research/sacscj-2026-waste-classification/index.html",
       badge: "Presented · SACSCJ 2026",
       title: "Explainable CNN-Based Automated Waste Classification Benchmarking on TrashNet",
       venue: "South Asian Conference on Sustainability & Climate Justice (SACSCJ 2026)",

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupeRR Selector Season 2 — Engineering Case Study | Nani</title>
+  <meta name="description" content="Bayesian pressure-impact cricket analytics engine evaluating 193,988 validated IPL &amp; Men's T20I deliveries." />
+  <link rel="canonical" href="https://naniprabhas1302.github.io/projects/superr-selector-s2/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="SupeRR Selector Season 2 — Engineering Case Study" />
+  <meta property="og:description" content="Bayesian pressure-impact cricket analytics engine evaluating 193,988 validated IPL &amp; Men's T20I deliveries." />
+  <meta property="og:url" content="https://naniprabhas1302.github.io/projects/superr-selector-s2/" />
+  <meta property="og:image" content="https://naniprabhas1302.github.io/assets/banner.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23DC2626'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='system-ui,sans-serif' font-size='26' font-weight='800'%3ENR%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/architecture.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SupeRR Selector Season 2","description":"Bayesian pressure-impact cricket analytics engine evaluating 193,988 validated IPL & Men's T20I deliveries.","codeRepository":"https://github.com/NANIPRABHAS1302/superr-selector-s2","programmingLanguage":["Python","Pandas","NumPy","SciPy"],"author":{"@type":"Person","name":"Pyadhindi Lakshmi Narasimha Reddy","sameAs":"https://orcid.org/0009-0001-6721-2855"},"url":"https://naniprabhas1302.github.io/projects/superr-selector-s2/"}</script>
+  <style>
+    body { background: #0B0B0E; color: #F8FAFC; }
+    .cs-shell { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .cs-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .cs-hero { padding: 1.8rem; border-radius: 16px; background: #141821; border: 1px solid rgba(255, 77, 77, 0.32); margin-bottom: 1.5rem; }
+    .cs-kicker { font-family: "Fira Code", monospace; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #FF6B6B; }
+    .cs-hero h1 { margin: 0.35rem 0 0.55rem; font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.2; color: #FFFFFF; }
+    .cs-tagline { margin: 0 0 1rem; color: #CBD5E1; font-size: 1rem; max-width: 72ch; }
+    .cs-stack { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.15rem; }
+    .cs-pill { font-family: "Fira Code", monospace; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 999px; background: #0B0B0E; border: 1px solid #30363D; color: #E2E8F0; }
+    .cs-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .medical-disclaimer { padding: 1rem 1.2rem; border-radius: 12px; background: rgba(220, 38, 38, 0.16); border: 1px solid #FF6B6B; color: #FEE2E2; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .medical-disclaimer strong { color: #FFFFFF; }
+    .cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .cs-card { padding: 1.3rem 1.4rem; border-radius: 14px; background: #141821; border: 1px solid #262C36; }
+    .cs-card.is-wide { grid-column: 1 / -1; }
+    .cs-card h2 { margin: 0 0 0.55rem; font-size: 0.95rem; font-family: "Fira Code", monospace; text-transform: uppercase; letter-spacing: 0.06em; color: #FF6B6B; }
+    .cs-card p { margin: 0; color: #CBD5E1; font-size: 0.93rem; line-height: 1.65; }
+    .claims-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+    .claim-row { padding: 0.75rem 0.9rem; border-radius: 10px; background: #0B0B0E; border: 1px solid #262C36; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .claim-badge { font-family: "Fira Code", monospace; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; }
+    .claim-badge.is-verified { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(110, 231, 183, 0.4); }
+    .claim-badge.is-todo { background: rgba(245, 158, 11, 0.18); color: #FCD34D; border: 1px solid rgba(252, 211, 77, 0.4); }
+    @media (max-width: 760px) { .cs-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#case-study-main">Skip to case study content</a>
+  <main id="case-study-main" class="cs-shell">
+    <nav class="cs-topbar" aria-label="Breadcrumb">
+      <a href="../../index.html#projects" class="btn btn-outline btn-sm">&larr; Back to Portfolio</a>
+      <div class="cs-actions">
+        <a href="../../resume/" class="btn btn-outline btn-sm">ATS Resume</a>
+        <a href="https://github.com/NANIPRABHAS1302/superr-selector-s2" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub Repository ↗</a>
+      </div>
+    </nav>
+
+    
+
+    <header class="cs-hero">
+      <span class="cs-kicker">12-Section Engineering Case Study</span>
+      <h1>SupeRR Selector Season 2</h1>
+      <p class="cs-tagline">Bayesian pressure-impact cricket analytics engine evaluating 193,988 validated IPL &amp; Men's T20I deliveries.</p>
+      <div class="cs-stack"><span class="cs-pill">Python</span><span class="cs-pill">Pandas</span><span class="cs-pill">NumPy</span><span class="cs-pill">SciPy</span><span class="cs-pill">Scikit-learn</span><span class="cs-pill">Bayesian Modeling</span><span class="cs-pill">Streamlit</span><span class="cs-pill">Plotly</span></div>
+      <div class="cs-actions">
+        <a href="https://github.com/NANIPRABHAS1302/superr-selector-s2" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Inspect Source Code</a>
+        
+      </div>
+    </header>
+
+    <section class="cs-grid" aria-label="Case study technical breakdown">
+      <article class="cs-card"><h2>01 · Overview</h2><p>SupeRR Selector Season 2 quantifies situational clutch performance across IPL and Men's T20I cricket using a continuous ball-by-ball Pressure Index and empirical Bayes shrinkage.</p></article>
+      <article class="cs-card"><h2>02 · Problem Statement</h2><p>Raw batting averages and strike rates ignore chase leverage, remaining wickets, and phase-specific pressure, over-crediting low-leverage stat padding.</p></article>
+      <article class="cs-card"><h2>03 · System Constraints</h2><p>Must clean inconsistent raw ball-by-ball feeds across 883 matches and stabilize small-sample players without distorting elite high-leverage specialists.</p></article>
+      <article class="cs-card"><h2>04 · Architecture Summary</h2><p>Six-stage analytics pipeline: Raw IPL/T20I Ingestion (237,170 records) → Validation (193,988 deliveries / 819 matches) → Bayesian Pressure Model → Empirical Bayes Shrinkage → Continuous Pressure Index → Streamlit &amp; Plotly Dashboard.</p></article>
+
+      <article class="cs-card is-wide">
+        <h2>Interactive Architecture Flow</h2>
+        <p style="margin-bottom:0.75rem;">Hover or tap any node to inspect its technology stack, module path, and role. Click a node to trace upstream/downstream paths.</p>
+        <div id="case-study-arch-diagram" data-arch-src="../../data/architectures/superr-selector-s2.json"></div>
+      </article>
+
+      <article class="cs-card"><h2>05 · Data Contracts</h2><p>Normalized delivery-level Parquet/CSV schema tracking match_id, innings, over, ball, wickets_in_hand, required_run_rate, leverage_index, and posterior impact score.</p></article>
+      <article class="cs-card"><h2>06 · Key Design Decisions</h2><p>Selected empirical Bayes shrinkage over hard minimum-ball cutoffs so emerging players retain calibrated uncertainty intervals.</p></article>
+      <article class="cs-card"><h2>07 · Failure Modes &amp; Recovery</h2><p>Detects incomplete overs, abandoned rain-affected chases, and missing target totals during validation before pressure scoring.</p></article>
+      <article class="cs-card"><h2>08 · Testing &amp; Validation</h2><p>Schema integrity assertions verify zero NaN pressure indices and monotonic leverage behavior across death-over chases.</p></article>
+      <article class="cs-card"><h2>09 · Security &amp; Privacy</h2><p>Static read-only analytics dataset with zero external credential dependencies in the Streamlit UI.</p></article>
+      <article class="cs-card"><h2>10 · Performance Characteristics</h2><p>Vectorized NumPy and Pandas computations score all 193,988 validated deliveries in seconds.</p></article>
+      <article class="cs-card"><h2>11 · Verified Results</h2><p>Validated 193,988 deliveries across 819 matches (from 237,170 raw records / 883 matches), powering clutch rankings related to Rank #46 in IPL Crunch '26.</p></article>
+      <article class="cs-card"><h2>12 · Engineering Lessons</h2><p>Separating match-state leverage from outcome variance exposes undervalued middle-order finishers invisible in traditional leaderboards.</p></article>
+
+      <article class="cs-card is-wide">
+        <h2>Evidence-Backed Claims Registry</h2>
+        <ul class="claims-list"><li class="claim-row"><span>Validated 193,988 IPL &amp; T20I deliveries across 819 matches (from 237,170 raw records / 883 matches) <a href="../../data/evidence/superr-selector-metrics.json" style="color:#FF6B6B;text-decoration:underline;font-family:'Fira Code',monospace;font-size:0.74rem;">evidence JSON</a></span><span class="claim-badge is-verified">VERIFIED · 193,988 deliveries / 819 matches</span></li><li class="claim-row"><span>Related competitive milestone: Rank #46 in IPL Crunch '26 analyzing 289,673+ records <a href="../../data/evidence/superr-selector-metrics.json" style="color:#FF6B6B;text-decoration:underline;font-family:'Fira Code',monospace;font-size:0.74rem;">evidence JSON</a></span><span class="claim-badge is-verified">VERIFIED · Rank #46</span></li></ul>
+      </article>
+    </section>
+  </main>
+
+  <script type="module">
+    import { renderArchitectureDiagram } from "../../js/architecture.js";
+    const slot = document.getElementById("case-study-arch-diagram");
+    if (slot) renderArchitectureDiagram(slot, slot.getAttribute("data-arch-src"));
+  </script>
+</body>
+</html>

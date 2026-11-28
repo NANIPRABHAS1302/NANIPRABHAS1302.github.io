@@ -2914,6 +2914,240 @@ textarea {
   }
 }
 
+/* ==========================================================================
+   Phase 5: Recruiter View, Command Palette (Ctrl+K), Skills Filter & A11y Polish
+   ========================================================================== */
+.nav-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 38px;
+  padding: 0 0.72rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.nav-pill-btn kbd {
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.nav-pill-btn:hover,
+.nav-pill-btn[aria-pressed="true"] {
+  border-color: #FF4D4D;
+  background: rgba(220, 38, 38, 0.14);
+  color: #FF6B6B;
+}
+
+[data-theme="light"] .nav-pill-btn[aria-pressed="true"] {
+  color: #B91C1C;
+}
+
+/* Recruiter Mode — freezes decorative motion, elevates top 3 projects & research */
+body.recruiter-mode *,
+body.recruiter-mode *::before,
+body.recruiter-mode *::after {
+  animation-play-state: paused !important;
+}
+
+body.recruiter-mode .project-card:not([data-top-pick="true"]) {
+  opacity: 0.58;
+}
+
+body.recruiter-mode .project-card[data-top-pick="true"] {
+  border-color: #FF4D4D;
+  box-shadow: 0 0 0 2px rgba(255, 77, 77, 0.28), var(--shadow-md);
+}
+
+/* Interactive Skill Filter Bar */
+.skill-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.skill-filter-pill {
+  padding: 0.36rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.skill-filter-pill:hover,
+.skill-filter-pill.is-active {
+  border-color: #FF4D4D;
+  background: rgba(220, 38, 38, 0.16);
+  color: #FF6B6B;
+}
+
+[data-theme="light"] .skill-filter-pill.is-active {
+  color: #991B1B;
+}
+
+.skill-filter-status {
+  margin: 0 0 1.1rem;
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  min-height: 1.2em;
+}
+
+.project-card.is-skill-match {
+  border-color: #FF4D4D;
+  box-shadow: 0 0 0 2px rgba(255, 77, 77, 0.32), var(--shadow-md);
+}
+
+.project-card.is-skill-dim {
+  opacity: 0.34;
+}
+
+/* Medical Prototype Disclaimer inside Modal */
+.modal-medical-banner {
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.16);
+  border: 1px solid #FF6B6B;
+  color: #FEE2E2;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+[data-theme="light"] .modal-medical-banner {
+  background: #FEF2F2;
+  border-color: #DC2626;
+  color: #7F1D1D;
+}
+
+/* Ctrl+K Command Palette */
+.cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1700;
+  display: grid;
+  place-items: start center;
+  padding: 12vh 1rem 1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.cmd-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cmd-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.7);
+  backdrop-filter: blur(6px);
+}
+
+.cmd-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 580px);
+  border-radius: 16px;
+  background: #0D1117;
+  border: 1px solid rgba(255, 77, 77, 0.42);
+  color: #F8FAFC;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid #21262D;
+}
+
+.cmd-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #F8FAFC;
+  font-size: 0.96rem;
+  outline: none;
+}
+
+.cmd-results {
+  list-style: none;
+  margin: 0;
+  padding: 0.45rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.cmd-item-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: #E2E8F0;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.cmd-item-btn:hover,
+.cmd-item-btn.is-active,
+.cmd-item-btn:focus-visible {
+  background: rgba(220, 38, 38, 0.22);
+  color: #FFFFFF;
+  outline: none;
+}
+
+.cmd-item-cat {
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.7rem;
+  color: #FF6B6B;
+  text-transform: uppercase;
+}
+
+.cmd-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0.9rem;
+  background: #161B22;
+  border-top: 1px solid #21262D;
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.7rem;
+  color: #94A3B8;
+}
+
+@media (max-width: 640px) {
+  #cmd-palette-trigger kbd {
+    display: none;
+  }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

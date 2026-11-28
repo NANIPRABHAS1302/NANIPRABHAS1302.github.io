@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Multi-Agent Reinforcement Learning-Based Resilient Self-Healing Control for Dynamic Traffic Signal Networks"
+message: "If you reference this research or accompanying portfolio software artifacts, please cite as below."
+type: software
+authors:
+  - family-names: Reddy
+    given-names: Pyadhindi Lakshmi Narasimha
+    orcid: "https://orcid.org/0009-0001-6721-2855"
+    affiliation: "CHRIST (Deemed to be University), Bengaluru"
+repository-code: "https://github.com/NANIPRABHAS1302/NANIPRABHAS1302.github.io"
+url: "https://naniprabhas1302.github.io/research/air-2026-marl-traffic-control/"
+keywords:
+  - multi-agent reinforcement learning
+  - proximal policy optimization
+  - traffic signal control
+  - LLM agent reliability
+  - explainable computer vision
+license: MIT

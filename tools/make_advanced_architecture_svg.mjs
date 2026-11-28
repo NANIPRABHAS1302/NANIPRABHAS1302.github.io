@@ -241,7 +241,9 @@ function buildAdvancedSvg(spec) {
     .join("");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${L.width}" height="${L.height}" viewBox="0 0 ${L.width} ${L.height}" role="img" aria-label="${esc(spec.title || "Advanced System Architecture")}">
+<svg xmlns="http://www.w3.org/2000/svg" width="${L.width}" height="${L.height}" viewBox="0 0 ${L.width} ${L.height}" role="img" aria-labelledby="advArchTitle advArchDesc">
+  <title id="advArchTitle">${esc(spec.title || "Advanced System Architecture")}</title>
+  <desc id="advArchDesc">${esc(spec.subtitle || "Swimlane architecture diagram depicting ingestion, compute, explainability, and alert flows.")}</desc>
   <defs>
     <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#FF2A2A"/>

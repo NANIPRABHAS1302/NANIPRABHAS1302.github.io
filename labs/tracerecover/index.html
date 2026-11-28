@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TraceRecover Interactive Evidence Lab | Nani</title>
+  <meta name="description" content="Interactive step-by-step execution trace explorer for TraceRecover: Plan -> Execute -> Recover -> Verify -> Decide." />
+  <link rel="canonical" href="https://naniprabhas1302.github.io/labs/tracerecover/" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <style>
+    body { background: #0B0B0E; color: #F8FAFC; }
+    .lab-shell { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .lab-card { padding: 1.6rem; border-radius: 16px; background: #141821; border: 1px solid rgba(255, 77, 77, 0.34); margin-top: 1.25rem; }
+    .lab-kicker { font-family: "Fira Code", monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #FF6B6B; }
+    .lab-card h1 { margin: 0.35rem 0 0.5rem; font-size: clamp(1.55rem, 3vw, 2.1rem); }
+    .lab-sub { margin: 0 0 1.2rem; color: #CBD5E1; font-size: 0.94rem; }
+    .trace-picker { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.15rem; }
+    .trace-tab { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid #30363D; background: #0B0B0E; color: #CBD5E1; font-family: "Fira Code", monospace; font-size: 0.78rem; cursor: pointer; }
+    .trace-tab.is-active { background: #DC2626; border-color: #FF6B6B; color: #FFFFFF; font-weight: 700; }
+    .pipeline-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 1.25rem; }
+    .pipe-step { padding: 0.7rem 0.6rem; border-radius: 10px; background: #0B0B0E; border: 1px solid #262C36; text-align: center; cursor: pointer; transition: border-color 0.18s ease, transform 0.18s ease; }
+    .pipe-step strong { display: block; font-family: "Fira Code", monospace; font-size: 0.82rem; color: #F8FAFC; }
+    .pipe-step small { font-size: 0.7rem; color: #94A3B8; }
+    .pipe-step.is-active { border-color: #FF6B6B; background: rgba(220, 38, 38, 0.18); transform: translateY(-2px); }
+    .pipe-step.st-error { border-left: 3px solid #FF4D4D; }
+    .pipe-step.st-warn { border-left: 3px solid #F59E0B; }
+    .pipe-step.st-ok { border-left: 3px solid #38BDF8; }
+    .pipe-step.st-output { border-left: 3px solid #10B981; }
+    .lab-stage-box { padding: 1.25rem; border-radius: 12px; background: #0B0B0E; border: 1px solid #262C36; }
+    .lab-stage-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; }
+    .lab-stage-head h2 { margin: 0; font-size: 1.08rem; color: #FFFFFF; }
+    .lab-mod { font-family: "Fira Code", monospace; font-size: 0.76rem; color: #FF6B6B; }
+    .lab-payload { margin: 0.75rem 0 0; padding: 0.9rem; border-radius: 8px; background: #141821; border: 1px solid #30363D; font-family: "Fira Code", monospace; font-size: 0.8rem; color: #7DD3FC; overflow-x: auto; }
+    .lab-controls { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1rem; }
+    .bench-table { width: 100%; border-collapse: collapse; margin-top: 0.85rem; font-family: "Fira Code", monospace; font-size: 0.82rem; }
+    .bench-table th, .bench-table td { padding: 0.6rem; border-bottom: 1px solid #262C36; text-align: left; }
+    .bench-table th { color: #FF6B6B; }
+    @media (max-width: 720px) { .pipeline-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#lab-main">Skip to TraceRecover lab</a>
+  <main id="lab-main" class="lab-shell">
+    <nav aria-label="Breadcrumb" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+      <a href="../../index.html" class="btn btn-outline btn-sm">&larr; Back to Portfolio</a>
+      <a href="../../projects/tracerecover/" class="btn btn-secondary btn-sm">Read Full Case Study</a>
+    </nav>
+
+    <section class="lab-card" aria-label="TraceRecover Interactive Evidence Stepper">
+      <span class="lab-kicker">Interactive Execution Trace Stepper</span>
+      <h1>TraceRecover Evidence Lab</h1>
+      <p class="lab-sub">Step through sanitized JSON execution traces from <code>data/evidence/tracerecover-benchmark.json</code> illustrating evidence-grounded recovery and 0% hallucination gating.</p>
+
+      <div class="trace-picker" id="lab-trace-picker" role="tablist" aria-label="Select sanitized execution trace"></div>
+      <p id="lab-task-prompt" style="font-size:0.9rem;color:#E2E8F0;margin:0 0 1rem;"></p>
+
+      <div class="pipeline-steps" id="lab-steps-row" role="list" aria-label="Pipeline stages"></div>
+
+      <div class="lab-stage-box" aria-live="polite">
+        <div class="lab-stage-head">
+          <h2 id="lab-stage-title">Loading trace...</h2>
+          <span id="lab-stage-module" class="lab-mod"></span>
+        </div>
+        <p id="lab-stage-detail" style="margin:0;color:#CBD5E1;font-size:0.92rem;"></p>
+        <pre id="lab-stage-payload" class="lab-payload"></pre>
+
+        <div class="lab-controls">
+          <button type="button" id="lab-prev" class="btn btn-outline btn-sm">&larr; Previous</button>
+          <button type="button" id="lab-next" class="btn btn-primary btn-sm">Next Step &rarr;</button>
+          <button type="button" id="lab-autoplay" class="btn btn-secondary btn-sm" aria-pressed="false">Auto-Play</button>
+          <button type="button" id="lab-reset" class="btn btn-outline btn-sm">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-card" aria-label="Verified benchmark summary">
+      <span class="lab-kicker">Verified Evidence · 100 Tasks · 300 Paired Runs</span>
+      <h2 style="margin:0.35rem 0 0.25rem;font-size:1.25rem;">Published Fault-Injection Benchmark</h2>
+      <p id="lab-stat-test" style="margin:0;color:#CBD5E1;font-size:0.88rem;"></p>
+      <table class="bench-table">
+        <thead>
+          <tr><th>Injected Fault Rate</th><th>TraceRecover Success</th><th>Baseline Success</th><th>Hallucination Rate</th></tr>
+        </thead>
+        <tbody id="lab-bench-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module">
+    const res = await fetch("../../data/evidence/tracerecover-benchmark.json");
+    const data = await res.json();
+    const traces = data.sanitizedTraces || [];
+
+    const picker = document.getElementById("lab-trace-picker");
+    const taskPrompt = document.getElementById("lab-task-prompt");
+    const stepsRow = document.getElementById("lab-steps-row");
+    const titleEl = document.getElementById("lab-stage-title");
+    const modEl = document.getElementById("lab-stage-module");
+    const detailEl = document.getElementById("lab-stage-detail");
+    const payloadEl = document.getElementById("lab-stage-payload");
+    const prevBtn = document.getElementById("lab-prev");
+    const nextBtn = document.getElementById("lab-next");
+    const autoBtn = document.getElementById("lab-autoplay");
+    const resetBtn = document.getElementById("lab-reset");
+
+    document.getElementById("lab-stat-test").textContent = data.benchmark.statisticalTest;
+    document.getElementById("lab-bench-body").innerHTML = data.benchmark.faultConditions
+      .map((r) => `<tr><td>${r.faultRate}</td><td style="color:#6EE7B7;font-weight:700;">${r.traceRecoverSuccess}</td><td>${r.baselineSuccess}</td><td style="color:#7DD3FC;font-weight:700;">${r.hallucinationRate}</td></tr>`)
+      .join("");
+
+    let traceIdx = 0;
+    let stepIdx = 0;
+    let timer = null;
+
+    function stopAuto() {
+      if (timer) clearInterval(timer);
+      timer = null;
+      autoBtn.textContent = "Auto-Play";
+      autoBtn.setAttribute("aria-pressed", "false");
+    }
+
+    function render() {
+      const tr = traces[traceIdx];
+      if (!tr) return;
+      taskPrompt.innerHTML = `<strong>Task:</strong> ${tr.task}`;
+
+      picker.innerHTML = traces
+        .map((t, i) => `<button type="button" class="trace-tab ${i === traceIdx ? "is-active" : ""}" role="tab" aria-selected="${i === traceIdx}" data-ti="${i}">${t.title}</button>`)
+        .join("");
+      picker.querySelectorAll("[data-ti]").forEach((b) => {
+        b.addEventListener("click", () => {
+          stopAuto();
+          traceIdx = Number(b.getAttribute("data-ti"));
+          stepIdx = 0;
+          render();
+        });
+      });
+
+      stepsRow.innerHTML = tr.steps
+        .map((s, i) => `<button type="button" class="pipe-step st-${s.status} ${i === stepIdx ? "is-active" : ""}" data-si="${i}"><strong>${i + 1}. ${s.stage}</strong><small>${s.module}</small></button>`)
+        .join("");
+      stepsRow.querySelectorAll("[data-si]").forEach((b) => {
+        b.addEventListener("click", () => {
+          stopAuto();
+          stepIdx = Number(b.getAttribute("data-si"));
+          render();
+        });
+      });
+
+      const cur = tr.steps[stepIdx];
+      titleEl.textContent = `Stage ${stepIdx + 1}: ${cur.stage}`;
+      modEl.textContent = cur.module;
+      detailEl.textContent = cur.detail;
+      payloadEl.textContent = cur.payload;
+      prevBtn.disabled = stepIdx === 0;
+      nextBtn.disabled = stepIdx === tr.steps.length - 1;
+    }
+
+    prevBtn.addEventListener("click", () => { stopAuto(); stepIdx = Math.max(0, stepIdx - 1); render(); });
+    nextBtn.addEventListener("click", () => { stopAuto(); stepIdx = Math.min(traces[traceIdx].steps.length - 1, stepIdx + 1); render(); });
+    resetBtn.addEventListener("click", () => { stopAuto(); stepIdx = 0; render(); });
+    autoBtn.addEventListener("click", () => {
+      if (timer) { stopAuto(); return; }
+      autoBtn.textContent = "Pause Auto-Play";
+      autoBtn.setAttribute("aria-pressed", "true");
+      timer = setInterval(() => {
+        const len = traces[traceIdx].steps.length;
+        stepIdx = (stepIdx + 1) % len;
+        render();
+      }, 1600);
+    });
+
+    render();
+  </script>
+</body>
+</html>

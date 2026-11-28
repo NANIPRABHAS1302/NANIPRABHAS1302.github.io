@@ -1,0 +1,11 @@
+{
+  "project": "UrbanShield AI",
+  "repository": "https://github.com/NANIPRABHAS1302/UrbanShield-AI",
+  "verified": true,
+  "validation": {
+    "automatedTestsPassed": 15,
+    "automatedTestsTotal": 15,
+    "routeModes": ["Safest", "Balanced", "Fastest"],
+    "riskModel": "Explainable Multi-Criteria Decision Analysis (MCDA)"
+  }
+}

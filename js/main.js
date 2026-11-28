@@ -92,7 +92,7 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
     document.getElementById("profile-monogram").textContent = p.initials;
 
     const resumeBtn = document.getElementById("resume-download-btn");
-    if (resumeBtn) resumeBtn.setAttribute("href", p.resumePath);
+    if (resumeBtn && !resumeBtn.getAttribute("href")) resumeBtn.setAttribute("href", "resume/index.html");
 
     const pills = [
       { label: "GitHub", href: p.links.github, icon: ICONS.github, external: true },
@@ -246,7 +246,7 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
     grid.innerHTML = list
       .map(
         (proj) => `
-        <article class="card project-card" data-project-id="${escapeHtml(proj.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(proj.title)}">
+        <article class="card project-card" data-project-id="${escapeHtml(proj.id)}" data-top-pick="${proj.featuredTop3 ? "true" : "false"}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(proj.title)}">
           <div class="project-cover cover-${escapeHtml(proj.accent || "blue")}">
             <span class="project-cover-badge">${escapeHtml(proj.badge)}</span>
             <div class="project-cover-cats">
@@ -266,8 +266,8 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
                   <span>GitHub</span>
                 </a>
                 ${
-                  proj.liveUrl
-                    ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener noreferrer" data-stop-modal>${ICONS.external}<span>Live</span></a>`
+                  proj.caseStudyUrl
+                    ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(proj.caseStudyUrl)}" data-stop-modal>Case Study</a>`
                     : ""
                 }
               </div>
@@ -341,6 +341,11 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
           <div class="tag-row">
             ${paper.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
           </div>
+          ${
+            paper.paperPageUrl
+              ? `<div style="margin-top:0.5rem;"><a href="${escapeHtml(paper.paperPageUrl)}" class="btn btn-secondary btn-sm">Read Full Publication Page &rarr;</a></div>`
+              : ""
+          }
         </article>`
       )
       .join("");
@@ -858,6 +863,9 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
 
     lastFocusedEl = triggerEl || document.activeElement;
 
+    const medBanner = document.getElementById("modal-medical-disclaimer");
+    if (medBanner) medBanner.hidden = !project.medicalDisclaimer;
+
     document.getElementById("modal-badge").textContent = project.badge;
     document.getElementById("modal-title").textContent = project.title;
     document.getElementById("modal-tagline").textContent = project.tagline;
@@ -890,8 +898,8 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
         <span>View Source on GitHub</span>
       </a>
       ${
-        project.liveUrl
-          ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>Live Demo</span></a>`
+        project.caseStudyUrl
+          ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(project.caseStudyUrl)}">Full 12-Section Case Study</a>`
           : ""
       }
       <button type="button" class="btn btn-outline btn-sm" data-modal-close>Close</button>
@@ -930,8 +938,23 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("is-open")) {
+      if (!modal.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
         closeProjectModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
   }
@@ -1637,6 +1660,215 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
   }
 
   /* --------------------------------------------------------------------------
+     9.8 Phase 5: Recruiter View Mode, Interactive Skills Filter & Ctrl+K Palette
+     -------------------------------------------------------------------------- */
+  function setupRecruiterMode() {
+    const btn = document.getElementById("recruiter-mode-toggle");
+    if (!btn) return;
+
+    const applyMode = (enabled) => {
+      document.body.classList.toggle("recruiter-mode", enabled);
+      btn.setAttribute("aria-pressed", String(enabled));
+      btn.textContent = enabled ? "Recruiter View: ON" : "Recruiter View";
+    };
+
+    const saved = readStorage(localStorage, "portfolio_recruiter_mode") === "1";
+    applyMode(saved);
+
+    btn.addEventListener("click", () => {
+      const next = !document.body.classList.contains("recruiter-mode");
+      applyMode(next);
+      writeStorage(localStorage, "portfolio_recruiter_mode", next ? "1" : "0");
+      showToast(next ? "Recruiter View enabled — Top 3 projects highlighted" : "Standard interactive view restored");
+    });
+  }
+
+  function setupSkillsProjectFilter() {
+    const bar = document.getElementById("skill-project-filter");
+    const status = document.getElementById("skill-filter-status");
+    if (!bar) return;
+
+    const featuredSkills = [
+      "Python", "PyTorch", "FastAPI", "Flask", "React", "LightGBM",
+      "TensorFlow", "NetworkX", "SHAP", "Streamlit", "ReAct Agents", "Grad-CAM"
+    ];
+
+    bar.innerHTML = [
+      `<button type="button" class="skill-filter-pill is-active" data-skill-filter="All">All Skills</button>`,
+      ...featuredSkills.map((s) => `<button type="button" class="skill-filter-pill" data-skill-filter="${escapeHtml(s)}">${escapeHtml(s)}</button>`)
+    ].join("");
+
+    const buttons = Array.from(bar.querySelectorAll("[data-skill-filter]"));
+
+    const applySkillFilter = (skill) => {
+      buttons.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-skill-filter") === skill));
+      const cards = Array.from(document.querySelectorAll(".project-card"));
+
+      if (skill === "All") {
+        cards.forEach((c) => {
+          c.classList.remove("is-skill-match", "is-skill-dim");
+        });
+        if (status) status.textContent = "";
+        return;
+      }
+
+      const q = skill.toLowerCase();
+      let matched = 0;
+      cards.forEach((c) => {
+        const id = c.getAttribute("data-project-id");
+        const proj = DATA.projects.find((p) => p.id === id);
+        const hay = proj ? [...proj.tags, ...(proj.tools || []), proj.tagline].join(" ").toLowerCase() : "";
+        const hit = hay.includes(q);
+        c.classList.toggle("is-skill-match", hit);
+        c.classList.toggle("is-skill-dim", !hit);
+        if (hit) matched++;
+      });
+
+      if (status) {
+        status.innerHTML = `Highlighted <strong>${matched}</strong> matching ${matched === 1 ? "project" : "projects"} for <code>${escapeHtml(skill)}</code> — <a href="#projects" style="color:#FF6B6B;text-decoration:underline;">Jump to Projects &rarr;</a>`;
+      }
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => applySkillFilter(btn.getAttribute("data-skill-filter") || "All"));
+    });
+  }
+
+  function setupCommandPalette() {
+    const overlay = document.getElementById("cmd-palette");
+    const trigger = document.getElementById("cmd-palette-trigger");
+    const input = document.getElementById("cmd-input");
+    const listEl = document.getElementById("cmd-results");
+    if (!overlay || !input || !listEl) return;
+
+    const commands = [
+      { label: "ATS-Friendly 1-Page Resume (Print / PDF)", category: "Resume", href: "resume/index.html" },
+      { label: "TraceRecover Interactive Evidence Lab", category: "Lab", href: "labs/tracerecover/index.html" },
+      ...DATA.projects.map((p) => ({
+        label: `${p.title} — 12-Section Case Study`,
+        category: "Case Study",
+        href: p.caseStudyUrl || `#projects`
+      })),
+      ...DATA.research.map((r) => ({
+        label: r.title,
+        category: "Research",
+        href: r.paperPageUrl || "#research"
+      })),
+      { label: "Jump to GitHub Engineering Metrics", category: "Section", href: "#metrics" },
+      { label: "Jump to Skills & Proficiencies", category: "Section", href: "#skills" },
+      { label: "Jump to Contact Form", category: "Section", href: "#contact" },
+      { label: "Privacy Notice", category: "Governance", href: "privacy.html" }
+    ];
+
+    let activeIdx = 0;
+    let filtered = commands.slice();
+    let prevFocus = null;
+
+    const renderList = () => {
+      const q = input.value.trim().toLowerCase();
+      filtered = q
+        ? commands.filter((c) => c.label.toLowerCase().includes(q) || c.category.toLowerCase().includes(q))
+        : commands.slice();
+      activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<li style="padding:0.75rem;color:#94A3B8;font-size:0.85rem;">No matching destinations.</li>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(
+          (c, i) => `
+          <li role="option" aria-selected="${i === activeIdx}">
+            <button type="button" class="cmd-item-btn ${i === activeIdx ? "is-active" : ""}" data-cmd-idx="${i}">
+              <span>${escapeHtml(c.label)}</span>
+              <span class="cmd-item-cat">${escapeHtml(c.category)}</span>
+            </button>
+          </li>`
+        )
+        .join("");
+
+      listEl.querySelectorAll("[data-cmd-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-cmd-idx"));
+          executeCmd(filtered[idx]);
+        });
+      });
+    };
+
+    const openPalette = () => {
+      prevFocus = document.activeElement;
+      overlay.classList.add("is-open");
+      overlay.setAttribute("aria-hidden", "false");
+      input.value = "";
+      activeIdx = 0;
+      renderList();
+      input.focus();
+    };
+
+    const closePalette = () => {
+      if (!overlay.classList.contains("is-open")) return;
+      overlay.classList.remove("is-open");
+      overlay.setAttribute("aria-hidden", "true");
+      if (prevFocus && typeof prevFocus.focus === "function") prevFocus.focus();
+    };
+
+    const executeCmd = (cmd) => {
+      if (!cmd) return;
+      closePalette();
+      if (cmd.href.startsWith("#")) {
+        window.location.hash = cmd.href;
+      } else {
+        window.location.href = cmd.href;
+      }
+    };
+
+    if (trigger) trigger.addEventListener("click", openPalette);
+    overlay.querySelectorAll("[data-cmd-close]").forEach((el) => el.addEventListener("click", closePalette));
+    input.addEventListener("input", () => {
+      activeIdx = 0;
+      renderList();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (overlay.classList.contains("is-open")) closePalette();
+        else openPalette();
+        return;
+      }
+      if (!overlay.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closePalette();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % Math.max(1, filtered.length);
+        renderList();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length);
+        renderList();
+      } else if (e.key === "Enter" && filtered[activeIdx]) {
+        e.preventDefault();
+        executeCmd(filtered[activeIdx]);
+      } else if (e.key === "Tab") {
+        const focusables = overlay.querySelectorAll("input, button:not([disabled])");
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
      10. Initialization
      -------------------------------------------------------------------------- */
   function init() {
@@ -1668,6 +1900,9 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
     setupMetricsRefreshControl();
     initWeatherWidget("oneui-weather-root");
     initGitHubSidebar(DATA);
+    setupRecruiterMode();
+    setupSkillsProjectFilter();
+    setupCommandPalette();
 
     const loader = document.getElementById("page-loader");
     if (loader) {

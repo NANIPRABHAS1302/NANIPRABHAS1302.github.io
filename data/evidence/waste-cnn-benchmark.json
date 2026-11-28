@@ -1,0 +1,20 @@
+{
+  "project": "Explainable Waste Classification CNN",
+  "repository": "https://github.com/NANIPRABHAS1302/waste-classification-research",
+  "conference": "South Asian Conference on Sustainability & Climate Justice (SACSCJ 2026)",
+  "verified": true,
+  "dataset": {
+    "name": "TrashNet",
+    "images": 2527,
+    "classes": 6,
+    "split": "Stratified 70:15:15",
+    "inputShape": "224x224x3 RGB"
+  },
+  "results": {
+    "bestModel": "EfficientNet-B0",
+    "testAccuracyPercent": 79.90,
+    "weightedF1Percent": 79.73,
+    "comparedModels": ["Baseline CNN", "MobileNetV2", "EfficientNet-B0"],
+    "explainability": "Grad-CAM"
+  }
+}

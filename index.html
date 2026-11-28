@@ -119,6 +119,27 @@
       <div class="nav-actions">
         <button
           type="button"
+          id="cmd-palette-trigger"
+          class="nav-pill-btn"
+          aria-label="Open quick command palette (Ctrl+K)"
+          title="Quick jump (Ctrl+K)"
+        >
+          <span>Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+
+        <button
+          type="button"
+          id="recruiter-mode-toggle"
+          class="nav-pill-btn"
+          aria-pressed="false"
+          title="Toggle Recruiter View (elevates top 3 projects, research & ATS resume, pauses decorative motion)"
+        >
+          <span>Recruiter View</span>
+        </button>
+
+        <button
+          type="button"
           id="theme-toggle"
           class="icon-btn"
           aria-label="Toggle dark mode"
@@ -270,13 +291,17 @@
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a id="resume-download-btn" href="assets/resume.pdf" class="btn btn-secondary" download>
+            <a id="resume-download-btn" href="resume/index.html" class="btn btn-secondary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
               </svg>
-              <span>Download Resume</span>
+              <span>ATS Resume</span>
+            </a>
+            <a href="labs/tracerecover/index.html" class="btn btn-outline">
+              <span>TraceRecover Lab</span>
             </a>
             <a href="#contact" class="btn btn-outline">
               <span>Contact Me</span>
@@ -536,8 +561,11 @@
       <div class="section-header">
         <span class="section-kicker">Technical Stack</span>
         <h2 class="section-title">Skills &amp; Proficiencies</h2>
-        <p class="section-subtitle">Grouped across programming languages, AI/ML modeling, full-stack engineering, and cloud/data tooling.</p>
+        <p class="section-subtitle">Click any skill pill below to highlight matching engineering projects across the portfolio.</p>
       </div>
+
+      <div class="skill-filter-bar" id="skill-project-filter" role="group" aria-label="Filter projects by technology"></div>
+      <p class="skill-filter-status" id="skill-filter-status" aria-live="polite"></p>
 
       <div id="skills-grid" class="skills-grid"></div>
     </section>
@@ -707,7 +735,7 @@
             <p>AI/ML Engineer · Full-Stack Developer · Researcher</p>
           </div>
         </div>
-        <p class="footer-copy">&copy; <span id="footer-year">2026</span> Pyadhindi Lakshmi Narasimha Reddy. Built with semantic HTML, CSS &amp; Vanilla JS.</p>
+        <p class="footer-copy">&copy; <span id="footer-year">2026</span> Pyadhindi Lakshmi Narasimha Reddy · <a href="resume/index.html" style="text-decoration:underline;">ATS Resume</a> · <a href="labs/tracerecover/index.html" style="text-decoration:underline;">TraceRecover Lab</a> · <a href="privacy.html" style="text-decoration:underline;">Privacy</a></p>
       </div>
 
       <div class="footer-right">
@@ -740,6 +768,9 @@
       </header>
 
       <div class="modal-body">
+        <div id="modal-medical-disclaimer" class="modal-medical-banner" role="note" hidden>
+          <strong>Medical Prototype Disclaimer:</strong> Research prototype only — not a certified medical device and not intended for clinical or medical advice.
+        </div>
         <p id="modal-tagline" class="modal-tagline"></p>
 
         <div class="modal-section">
@@ -770,6 +801,27 @@
       </div>
 
       <footer class="modal-footer" id="modal-actions"></footer>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div id="cmd-palette" class="cmd-overlay" role="dialog" aria-modal="true" aria-label="Quick navigation command palette" aria-hidden="true">
+    <div class="cmd-backdrop" data-cmd-close></div>
+    <div class="cmd-dialog" role="document">
+      <div class="cmd-input-row">
+        <input type="search" id="cmd-input" class="cmd-input" placeholder="Jump to project, case study, research, lab, or resume..." autocomplete="off" aria-label="Filter navigation commands" />
+        <button type="button" class="icon-btn" id="cmd-close-btn" aria-label="Close command palette" data-cmd-close>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ul id="cmd-results" class="cmd-results" role="listbox" aria-label="Navigation results"></ul>
+      <div class="cmd-footer">
+        <span>↑↓ Navigate · Enter Open · Esc Close</span>
+        <span>Ctrl+K</span>
+      </div>
     </div>
   </div>
 

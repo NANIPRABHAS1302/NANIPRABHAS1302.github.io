@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explainable Waste Classification CNN — Engineering Case Study | Nani</title>
+  <meta name="description" content="Controlled benchmark of Baseline CNN, MobileNetV2, and EfficientNet-B0 with Grad-CAM on 2,527 TrashNet images (SACSCJ 2026)." />
+  <link rel="canonical" href="https://naniprabhas1302.github.io/projects/waste-classification-cnn/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Explainable Waste Classification CNN — Engineering Case Study" />
+  <meta property="og:description" content="Controlled benchmark of Baseline CNN, MobileNetV2, and EfficientNet-B0 with Grad-CAM on 2,527 TrashNet images (SACSCJ 2026)." />
+  <meta property="og:url" content="https://naniprabhas1302.github.io/projects/waste-classification-cnn/" />
+  <meta property="og:image" content="https://naniprabhas1302.github.io/assets/banner.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23DC2626'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='system-ui,sans-serif' font-size='26' font-weight='800'%3ENR%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/architecture.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Explainable Waste Classification CNN","description":"Controlled benchmark of Baseline CNN, MobileNetV2, and EfficientNet-B0 with Grad-CAM on 2,527 TrashNet images (SACSCJ 2026).","codeRepository":"https://github.com/NANIPRABHAS1302/waste-classification-research","programmingLanguage":["Python","TensorFlow/Keras","EfficientNet-B0","MobileNetV2"],"author":{"@type":"Person","name":"Pyadhindi Lakshmi Narasimha Reddy","sameAs":"https://orcid.org/0009-0001-6721-2855"},"url":"https://naniprabhas1302.github.io/projects/waste-classification-cnn/"}</script>
+  <style>
+    body { background: #0B0B0E; color: #F8FAFC; }
+    .cs-shell { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .cs-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .cs-hero { padding: 1.8rem; border-radius: 16px; background: #141821; border: 1px solid rgba(255, 77, 77, 0.32); margin-bottom: 1.5rem; }
+    .cs-kicker { font-family: "Fira Code", monospace; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #FF6B6B; }
+    .cs-hero h1 { margin: 0.35rem 0 0.55rem; font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.2; color: #FFFFFF; }
+    .cs-tagline { margin: 0 0 1rem; color: #CBD5E1; font-size: 1rem; max-width: 72ch; }
+    .cs-stack { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.15rem; }
+    .cs-pill { font-family: "Fira Code", monospace; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 999px; background: #0B0B0E; border: 1px solid #30363D; color: #E2E8F0; }
+    .cs-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .medical-disclaimer { padding: 1rem 1.2rem; border-radius: 12px; background: rgba(220, 38, 38, 0.16); border: 1px solid #FF6B6B; color: #FEE2E2; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .medical-disclaimer strong { color: #FFFFFF; }
+    .cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .cs-card { padding: 1.3rem 1.4rem; border-radius: 14px; background: #141821; border: 1px solid #262C36; }
+    .cs-card.is-wide { grid-column: 1 / -1; }
+    .cs-card h2 { margin: 0 0 0.55rem; font-size: 0.95rem; font-family: "Fira Code", monospace; text-transform: uppercase; letter-spacing: 0.06em; color: #FF6B6B; }
+    .cs-card p { margin: 0; color: #CBD5E1; font-size: 0.93rem; line-height: 1.65; }
+    .claims-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+    .claim-row { padding: 0.75rem 0.9rem; border-radius: 10px; background: #0B0B0E; border: 1px solid #262C36; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .claim-badge { font-family: "Fira Code", monospace; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; }
+    .claim-badge.is-verified { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(110, 231, 183, 0.4); }
+    .claim-badge.is-todo { background: rgba(245, 158, 11, 0.18); color: #FCD34D; border: 1px solid rgba(252, 211, 77, 0.4); }
+    @media (max-width: 760px) { .cs-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#case-study-main">Skip to case study content</a>
+  <main id="case-study-main" class="cs-shell">
+    <nav class="cs-topbar" aria-label="Breadcrumb">
+      <a href="../../index.html#projects" class="btn btn-outline btn-sm">&larr; Back to Portfolio</a>
+      <div class="cs-actions">
+        <a href="../../resume/" class="btn btn-outline btn-sm">ATS Resume</a>
+        <a href="https://github.com/NANIPRABHAS1302/waste-classification-research" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub Repository ↗</a>
+      </div>
+    </nav>
+
+    
+
+    <header class="cs-hero">
+      <span class="cs-kicker">12-Section Engineering Case Study</span>
+      <h1>Explainable Waste Classification CNN</h1>
+      <p class="cs-tagline">Controlled benchmark of Baseline CNN, MobileNetV2, and EfficientNet-B0 with Grad-CAM on 2,527 TrashNet images (SACSCJ 2026).</p>
+      <div class="cs-stack"><span class="cs-pill">Python</span><span class="cs-pill">TensorFlow/Keras</span><span class="cs-pill">EfficientNet-B0</span><span class="cs-pill">MobileNetV2</span><span class="cs-pill">OpenCV</span><span class="cs-pill">Grad-CAM</span><span class="cs-pill">Scikit-learn</span></div>
+      <div class="cs-actions">
+        <a href="https://github.com/NANIPRABHAS1302/waste-classification-research" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Inspect Source Code</a>
+        
+      </div>
+    </header>
+
+    <section class="cs-grid" aria-label="Case study technical breakdown">
+      <article class="cs-card"><h2>01 · Overview</h2><p>Comparative deep-learning benchmark evaluating lightweight convolutional architectures for automated circular-economy waste sorting with Grad-CAM visual attribution (presented at SACSCJ 2026).</p></article>
+      <article class="cs-card"><h2>02 · Problem Statement</h2><p>Municipal edge waste-sorting systems require compact models that maintain recall across imbalanced recyclable categories while proving decisions rely on material cues rather than background artifacts.</p></article>
+      <article class="cs-card"><h2>03 · System Constraints</h2><p>Limited 2,527-image dataset with class imbalance (especially the minority trash class) requiring stratified splits and class-weighted training.</p></article>
+      <article class="cs-card"><h2>04 · Architecture Summary</h2><p>TrashNet (2,527 · 224x224x3 RGB) → Stratified 70:15:15 Split &amp; Augmentation → Parallel Benchmark (Baseline CNN, MobileNetV2, EfficientNet-B0) → Grad-CAM Saliency Heatmaps + Circular Economy Output.</p></article>
+
+      <article class="cs-card is-wide">
+        <h2>Interactive Architecture Flow</h2>
+        <p style="margin-bottom:0.75rem;">Hover or tap any node to inspect its technology stack, module path, and role. Click a node to trace upstream/downstream paths.</p>
+        <div id="case-study-arch-diagram" data-arch-src="../../data/architectures/waste-cnn.json"></div>
+      </article>
+
+      <article class="cs-card"><h2>05 · Data Contracts</h2><p>224x224x3 normalized RGB image tensors mapped to 6 recyclable class probabilities, confusion matrices, and Grad-CAM spatial overlays.</p></article>
+      <article class="cs-card"><h2>06 · Key Design Decisions</h2><p>Used stratified 70:15:15 splits and inverse-frequency class weights rather than naive random splitting to ensure fair minority-class evaluation.</p></article>
+      <article class="cs-card"><h2>07 · Failure Modes &amp; Recovery</h2><p>Grad-CAM auditing highlights visually ambiguous glossy plastic vs glass reflections and flags low-confidence items for manual sorting.</p></article>
+      <article class="cs-card"><h2>08 · Testing &amp; Validation</h2><p>Reproducible fixed-seed test split evaluation reporting both overall accuracy and weighted F1-score across all 6 classes.</p></article>
+      <article class="cs-card"><h2>09 · Security &amp; Privacy</h2><p>Local offline training/evaluation pipeline with image integrity checks skipping corrupted inputs.</p></article>
+      <article class="cs-card"><h2>10 · Performance Characteristics</h2><p>Quantified accuracy-versus-efficiency trade-offs between custom CNN, MobileNetV2, and EfficientNet-B0 for edge deployment.</p></article>
+      <article class="cs-card"><h2>11 · Verified Results</h2><p>EfficientNet-B0 achieved 79.90% test accuracy and 79.73% weighted F1-score on the 2,527-image TrashNet benchmark.</p></article>
+      <article class="cs-card"><h2>12 · Engineering Lessons</h2><p>Grad-CAM explainability is essential for catching spurious background correlations on small vision benchmarks.</p></article>
+
+      <article class="cs-card is-wide">
+        <h2>Evidence-Backed Claims Registry</h2>
+        <ul class="claims-list"><li class="claim-row"><span>EfficientNet-B0 achieved 79.90% test accuracy and 79.73% weighted F1-score on 2,527 TrashNet images <a href="../../data/evidence/waste-cnn-benchmark.json" style="color:#FF6B6B;text-decoration:underline;font-family:'Fira Code',monospace;font-size:0.74rem;">evidence JSON</a></span><span class="claim-badge is-verified">VERIFIED · 79.90% Acc · 79.73% F1</span></li></ul>
+      </article>
+    </section>
+  </main>
+
+  <script type="module">
+    import { renderArchitectureDiagram } from "../../js/architecture.js";
+    const slot = document.getElementById("case-study-arch-diagram");
+    if (slot) renderArchitectureDiagram(slot, slot.getAttribute("data-arch-src"));
+  </script>
+</body>
+</html>

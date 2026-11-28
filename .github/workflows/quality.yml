@@ -1,0 +1,44 @@
+name: Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Validate JSON schemas & data registry
+        run: node scripts/validate-portfolio.mjs
+
+      - name: Enforce quantitative claims evidence gate
+        run: node scripts/check-claims.mjs
+
+      - name: Validate internal links & asset references
+        run: node scripts/check-links.mjs
+
+      - name: Syntax check all JavaScript & ESM scripts
+        run: |
+          for f in js/*.js tools/*.mjs scripts/*.mjs; do
+            node --check "$f"
+          done
+
+      - name: Verify zero script tags in generated architecture SVGs
+        run: |
+          if grep -R "<script" docs/architectures/; then
+            echo "Forbidden <script> tag found inside generated SVG"
+            exit 1
+          fi

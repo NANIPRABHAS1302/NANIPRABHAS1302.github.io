@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="396" viewBox="0 0 1090 396" role="img" aria-label="TraceRecover — Self-Healing LLM Agent Reliability">
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="396" viewBox="0 0 1090 396" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">TraceRecover — Self-Healing LLM Agent Reliability</title>
+  <desc id="archDesc">Plan -&gt; Execute -&gt; Recover -&gt; Verify -&gt; Decide (100 tasks · 300 paired runs · 0% hallucination)</desc>
   <style>
     .bg { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
     .title { font: 700 16px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #f8fafc; }

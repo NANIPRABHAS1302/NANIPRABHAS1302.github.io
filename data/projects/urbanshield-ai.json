@@ -1,0 +1,28 @@
+{
+  "slug": "urbanshield-ai",
+  "title": "UrbanShield AI",
+  "tagline": "Bengaluru predictive urban safety & risk-aware safe-routing platform with explainable MCDA scoring.",
+  "repoUrl": "https://github.com/NANIPRABHAS1302/UrbanShield-AI",
+  "architecturePath": "data/architectures/urbanshield-ai.json",
+  "categories": ["AI-ML", "Web", "Hackathons"],
+  "stack": ["Python", "FastAPI", "React", "SQLAlchemy", "SQLite", "NetworkX", "Leaflet.js", "JWT"],
+  "medicalDisclaimer": false,
+  "featured": true,
+  "sections": {
+    "overview": "UrbanShield AI computes Safest, Balanced, and Fastest navigation routes across Bengaluru by combining multi-factor spatial risk layers into an explainable MCDA graph-routing engine.",
+    "problem": "Conventional routing apps optimize strictly for travel time, neglecting nighttime street lighting, crime history, crowd density, and emergency-service proximity.",
+    "constraints": "Routes must remain fast to compute over urban street graphs, explainable at segment granularity, and resilient to missing GPS or partial risk layers.",
+    "architectureSummary": "React + Leaflet.js client → FastAPI Gateway with JWT/Bcrypt auth → MCDA Spatial Risk Scorer + SQLite/SQLAlchemy → NetworkX Dijkstra Routing → GeoJSON Safe Path + High-Risk Crimson Alert branch.",
+    "dataContracts": "REST /route JSON requests return GeoJSON FeatureCollections containing polyline coordinates, composite MCDA risk scores, factor weights, and geofence warning flags.",
+    "keyDecisions": "Used transparent Multi-Criteria Decision Analysis weights instead of black-box edge weights so commuters can inspect why a route is safer.",
+    "failureModes": "Falls back to fastest connected path if a strict risk cap disconnects the graph, and queues offline alert banners if live telemetry drops.",
+    "testing": "Validated end-to-end routing, auth, geofencing, and risk scoring with 15/15 passing automated tests and a clean production frontend build.",
+    "security": "Implements Bcrypt password hashing, signed JWT authentication, parameterized SQLAlchemy queries, and strict FastAPI Pydantic schema validation.",
+    "performance": "Pre-indexed NetworkX adjacency weights keep multi-strategy Dijkstra queries responsive for interactive map selection.",
+    "results": "Delivered 3 route strategies (Safest, Balanced, Fastest), incident reporting, and route-deviation detection validated by 15/15 passing automated tests.",
+    "lessons": "Giving users transparent factor explanations builds far higher trust in safety-aware navigation than opaque numeric scores."
+  },
+  "claims": [
+    { "id": "us-tests", "statement": "Validated end-to-end backend and routing implementation with 15/15 automated tests passing", "metric": "15/15 automated tests", "status": "verified", "evidence": "data/evidence/urbanshield-validation.json" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "waste-classification-cnn",
+  "title": "Explainable Waste Classification CNN",
+  "tagline": "Controlled benchmark of Baseline CNN, MobileNetV2, and EfficientNet-B0 with Grad-CAM on 2,527 TrashNet images (SACSCJ 2026).",
+  "repoUrl": "https://github.com/NANIPRABHAS1302/waste-classification-research",
+  "architecturePath": "data/architectures/waste-cnn.json",
+  "categories": ["AI-ML", "Research"],
+  "stack": ["Python", "TensorFlow/Keras", "EfficientNet-B0", "MobileNetV2", "OpenCV", "Grad-CAM", "Scikit-learn"],
+  "medicalDisclaimer": false,
+  "featured": false,
+  "sections": {
+    "overview": "Comparative deep-learning benchmark evaluating lightweight convolutional architectures for automated circular-economy waste sorting with Grad-CAM visual attribution (presented at SACSCJ 2026).",
+    "problem": "Municipal edge waste-sorting systems require compact models that maintain recall across imbalanced recyclable categories while proving decisions rely on material cues rather than background artifacts.",
+    "constraints": "Limited 2,527-image dataset with class imbalance (especially the minority trash class) requiring stratified splits and class-weighted training.",
+    "architectureSummary": "TrashNet (2,527 · 224x224x3 RGB) → Stratified 70:15:15 Split & Augmentation → Parallel Benchmark (Baseline CNN, MobileNetV2, EfficientNet-B0) → Grad-CAM Saliency Heatmaps + Circular Economy Output.",
+    "dataContracts": "224x224x3 normalized RGB image tensors mapped to 6 recyclable class probabilities, confusion matrices, and Grad-CAM spatial overlays.",
+    "keyDecisions": "Used stratified 70:15:15 splits and inverse-frequency class weights rather than naive random splitting to ensure fair minority-class evaluation.",
+    "failureModes": "Grad-CAM auditing highlights visually ambiguous glossy plastic vs glass reflections and flags low-confidence items for manual sorting.",
+    "testing": "Reproducible fixed-seed test split evaluation reporting both overall accuracy and weighted F1-score across all 6 classes.",
+    "security": "Local offline training/evaluation pipeline with image integrity checks skipping corrupted inputs.",
+    "performance": "Quantified accuracy-versus-efficiency trade-offs between custom CNN, MobileNetV2, and EfficientNet-B0 for edge deployment.",
+    "results": "EfficientNet-B0 achieved 79.90% test accuracy and 79.73% weighted F1-score on the 2,527-image TrashNet benchmark.",
+    "lessons": "Grad-CAM explainability is essential for catching spurious background correlations on small vision benchmarks."
+  },
+  "claims": [
+    { "id": "wc-acc", "statement": "EfficientNet-B0 achieved 79.90% test accuracy and 79.73% weighted F1-score on 2,527 TrashNet images", "metric": "79.90% Acc · 79.73% F1", "status": "verified", "evidence": "data/evidence/waste-cnn-benchmark.json" }
+  ]
+}

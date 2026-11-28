@@ -1,0 +1,29 @@
+{
+  "slug": "medical-equipment-predictor",
+  "title": "Medical Equipment Failure Predictor",
+  "tagline": "Explainable AI maintenance decision-support prototype combining Scikit-learn, Isolation Forest, SHAP, and Flask.",
+  "repoUrl": "https://github.com/NANIPRABHAS1302/medical-equipment-failure",
+  "architecturePath": "data/architectures/medical-equipment-failure.json",
+  "categories": ["AI-ML", "Web", "Hackathons"],
+  "stack": ["Python", "Flask", "Scikit-learn", "SHAP", "Isolation Forest", "JavaScript", "HTML5", "CSS3"],
+  "medicalDisclaimer": true,
+  "featured": false,
+  "sections": {
+    "overview": "An explainable AI engineering prototype designed to prioritize preventive biomedical equipment maintenance via risk scoring, anomaly detection, and auditable technician approval workflows.",
+    "problem": "Unscheduled biomedical hardware failures disrupt hospital readiness, while opaque black-box alerts create alert fatigue among maintenance engineers.",
+    "constraints": "Must surface transparent per-feature risk drivers (SHAP), separate novel sensor drift (Isolation Forest) from known failure modes, and keep humans in the approval loop.",
+    "architectureSummary": "Sensor Telemetry → Preprocessing → ML Risk Model + Isolation Forest → SHAP Explainability → Flask REST API → Live Audit & Approval Dashboard.",
+    "dataContracts": "JSON telemetry payloads return risk probability, anomaly flag, top SHAP feature attributions, and structured maintenance ticket state.",
+    "keyDecisions": "Paired supervised failure scoring with unsupervised Isolation Forest anomaly detection to catch unseen degradation patterns.",
+    "failureModes": "Validates missing or out-of-range telemetry inputs cleanly and flags prototype status on every dashboard view.",
+    "testing": "Endpoint smoke tests validate JSON payload schemas and SHAP attribution output formatting.",
+    "security": "Input validation on Flask endpoints, strict HTML escaping in the JS dashboard, and auditable human-approval logging.",
+    "performance": "Lightweight Scikit-learn inference enables responsive real-time dashboard polling.",
+    "results": "Delivered working end-to-end risk prediction, Isolation Forest anomaly flags, SHAP explanations, and browser audit tickets (prototype begun Aug 20, 2026; clinical validation not claimed).",
+    "lessons": "Pairing anomaly detection with SHAP explanations turns maintenance alerts into actionable engineering triage rather than guesswork."
+  },
+  "claims": [
+    { "id": "mef-proto", "statement": "Engineering prototype integrating Scikit-learn, Isolation Forest, SHAP, Flask API, and auditable browser dashboard", "metric": "Working XAI prototype", "status": "verified", "evidence": "data/evidence/medical-equipment-prototype.json" },
+    { "id": "mef-clinical", "statement": "Multi-hospital clinical failure-prediction validation", "metric": "Not clinically validated", "status": "todo" }
+  ]
+}

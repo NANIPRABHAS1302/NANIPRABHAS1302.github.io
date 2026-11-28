@@ -1,0 +1,47 @@
+{
+  "project": "TraceRecover",
+  "repository": "https://github.com/NANIPRABHAS1302/TraceRecover",
+  "verified": true,
+  "benchmark": {
+    "tasks": 100,
+    "pairedRuns": 300,
+    "faultConditions": [
+      { "faultRate": "0%", "traceRecoverSuccess": "100%", "baselineSuccess": "86%", "hallucinationRate": "0%" },
+      { "faultRate": "20%", "traceRecoverSuccess": "89%", "baselineSuccess": "58%", "hallucinationRate": "0%" },
+      { "faultRate": "40%", "traceRecoverSuccess": "79%", "baselineSuccess": "40%", "hallucinationRate": "0%" }
+    ],
+    "statisticalTest": "Pooled paired McNemar test: p = 1.03e-25"
+  },
+  "fineTuningPrep": {
+    "trainExamples": 934,
+    "validationExamples": 235,
+    "cpuDryRunValidated": true,
+    "gpuAdapterEvaluationStatus": "pending"
+  },
+  "sanitizedTraces": [
+    {
+      "id": "trace-timeout-recovery",
+      "title": "Tool Timeout -> Self-Healing Retry -> Grounded ANSWER",
+      "task": "Retrieve Bengaluru weather alert threshold and compute safe transit window.",
+      "steps": [
+        { "stage": "Plan", "status": "ok", "module": "provider_adapter.py", "payload": "{\"tool\":\"weather_lookup\",\"args\":{\"city\":\"Bengaluru\"}}", "detail": "Decomposed user query into schema-validated tool call." },
+        { "stage": "Execute", "status": "error", "module": "open_ended_runner.py", "payload": "{\"error\":\"TimeoutError: upstream exceeded 3000ms\"}", "detail": "Injected 20% fault condition: primary tool endpoint timed out." },
+        { "stage": "Recover", "status": "warn", "module": "synthesizer.py", "payload": "{\"action\":\"retry_with_fallback_cache\",\"attempt\":2}", "detail": "Localized transient timeout; switched to bounded fallback snapshot." },
+        { "stage": "Verify", "status": "ok", "module": "verifier.py", "payload": "{\"nli_entailment\":0.96,\"uncertainty\":\"low\"}", "detail": "Evidence-grounded NLI verifier confirmed retrieved metrics support claim." },
+        { "stage": "Decide", "status": "output", "module": "web_dashboard.py", "payload": "{\"decision\":\"ANSWER\",\"hallucination\":false}", "detail": "Emitted grounded ANSWER with attached trace evidence." }
+      ]
+    },
+    {
+      "id": "trace-empty-abstain",
+      "title": "Empty Tool Payload -> High Uncertainty -> Safe ABSTAIN",
+      "task": "Verify clinical certification ID for an unlisted medical device SKU.",
+      "steps": [
+        { "stage": "Plan", "status": "ok", "module": "provider_adapter.py", "payload": "{\"tool\":\"registry_lookup\",\"args\":{\"sku\":\"MED-9941\"}}", "detail": "Planned deterministic lookup against device certification index." },
+        { "stage": "Execute", "status": "error", "module": "open_ended_runner.py", "payload": "{\"result\":[],\"fault\":\"empty_result\"}", "detail": "Tool returned empty payload with zero supporting records." },
+        { "stage": "Recover", "status": "warn", "module": "synthesizer.py", "payload": "{\"action\":\"alternate_query\",\"result\":[]}", "detail": "Secondary normalized lookup also returned zero evidence." },
+        { "stage": "Verify", "status": "error", "module": "uncertainty_taxonomy.py", "payload": "{\"nli_entailment\":0.08,\"uncertainty\":\"critical\"}", "detail": "Uncertainty taxonomy flagged unsupported factual claim risk." },
+        { "stage": "Decide", "status": "output", "module": "web_dashboard.py", "payload": "{\"decision\":\"ABSTAIN\",\"hallucination\":false}", "detail": "Abstained cleanly rather than fabricating a certification ID (0% hallucination)." }
+      ]
+    }
+  ]
+}

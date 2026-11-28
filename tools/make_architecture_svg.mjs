@@ -174,7 +174,9 @@ function buildSvg(spec) {
     .join("");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${L.width}" height="${L.height}" viewBox="0 0 ${L.width} ${L.height}" role="img" aria-label="${esc(spec.title || "Architecture Diagram")}">
+<svg xmlns="http://www.w3.org/2000/svg" width="${L.width}" height="${L.height}" viewBox="0 0 ${L.width} ${L.height}" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">${esc(spec.title || "Architecture Diagram")}</title>
+  <desc id="archDesc">${esc(spec.subtitle || "Layered animated architecture diagram showing system nodes and data flows.")}</desc>
   <style>
     .bg { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
     .title { font: 700 16px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #f8fafc; }

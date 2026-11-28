@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-11-28T18:30:00Z",
+  "github": {
+    "username": "NANIPRABHAS1302",
+    "public_repos": 37,
+    "followers": 2,
+    "following": 1,
+    "stars": 0,
+    "forks": 0,
+    "joined": "2024"
+  },
+  "weather": {
+    "location": "Bengaluru, IN",
+    "timezone": "Asia/Kolkata",
+    "current": {
+      "temperature_2m": 23,
+      "apparent_temperature": 24,
+      "weather_code": 1,
+      "is_day": 0,
+      "precipitation_probability": 10
+    },
+    "daily": {
+      "temperature_2m_max": [27],
+      "temperature_2m_min": [18]
+    }
+  }
+}

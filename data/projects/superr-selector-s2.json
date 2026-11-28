@@ -1,0 +1,29 @@
+{
+  "slug": "superr-selector-s2",
+  "title": "SupeRR Selector Season 2",
+  "tagline": "Bayesian pressure-impact cricket analytics engine evaluating 193,988 validated IPL & Men's T20I deliveries.",
+  "repoUrl": "https://github.com/NANIPRABHAS1302/superr-selector-s2",
+  "architecturePath": "data/architectures/superr-selector-s2.json",
+  "categories": ["AI-ML", "Hackathons"],
+  "stack": ["Python", "Pandas", "NumPy", "SciPy", "Scikit-learn", "Bayesian Modeling", "Streamlit", "Plotly"],
+  "medicalDisclaimer": false,
+  "featured": true,
+  "sections": {
+    "overview": "SupeRR Selector Season 2 quantifies situational clutch performance across IPL and Men's T20I cricket using a continuous ball-by-ball Pressure Index and empirical Bayes shrinkage.",
+    "problem": "Raw batting averages and strike rates ignore chase leverage, remaining wickets, and phase-specific pressure, over-crediting low-leverage stat padding.",
+    "constraints": "Must clean inconsistent raw ball-by-ball feeds across 883 matches and stabilize small-sample players without distorting elite high-leverage specialists.",
+    "architectureSummary": "Six-stage analytics pipeline: Raw IPL/T20I Ingestion (237,170 records) → Validation (193,988 deliveries / 819 matches) → Bayesian Pressure Model → Empirical Bayes Shrinkage → Continuous Pressure Index → Streamlit & Plotly Dashboard.",
+    "dataContracts": "Normalized delivery-level Parquet/CSV schema tracking match_id, innings, over, ball, wickets_in_hand, required_run_rate, leverage_index, and posterior impact score.",
+    "keyDecisions": "Selected empirical Bayes shrinkage over hard minimum-ball cutoffs so emerging players retain calibrated uncertainty intervals.",
+    "failureModes": "Detects incomplete overs, abandoned rain-affected chases, and missing target totals during validation before pressure scoring.",
+    "testing": "Schema integrity assertions verify zero NaN pressure indices and monotonic leverage behavior across death-over chases.",
+    "security": "Static read-only analytics dataset with zero external credential dependencies in the Streamlit UI.",
+    "performance": "Vectorized NumPy and Pandas computations score all 193,988 validated deliveries in seconds.",
+    "results": "Validated 193,988 deliveries across 819 matches (from 237,170 raw records / 883 matches), powering clutch rankings related to Rank #46 in IPL Crunch '26.",
+    "lessons": "Separating match-state leverage from outcome variance exposes undervalued middle-order finishers invisible in traditional leaderboards."
+  },
+  "claims": [
+    { "id": "sr-deliveries", "statement": "Validated 193,988 IPL & T20I deliveries across 819 matches (from 237,170 raw records / 883 matches)", "metric": "193,988 deliveries / 819 matches", "status": "verified", "evidence": "data/evidence/superr-selector-metrics.json" },
+    { "id": "sr-ipl-rank", "statement": "Related competitive milestone: Rank #46 in IPL Crunch '26 analyzing 289,673+ records", "metric": "Rank #46", "status": "verified", "evidence": "data/evidence/superr-selector-metrics.json" }
+  ]
+}

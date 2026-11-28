@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://naniprabhas1302.github.io/schemas/profile.schema.json",
+  "title": "Portfolio Profile Schema",
+  "type": "object",
+  "required": ["name", "shortName", "headline", "location", "education", "links", "skills", "experience", "publications"],
+  "properties": {
+    "name": { "type": "string", "minLength": 2 },
+    "shortName": { "type": "string", "minLength": 1 },
+    "headline": { "type": "string", "minLength": 5 },
+    "summary": { "type": "string", "minLength": 20 },
+    "location": { "type": "string", "minLength": 2 },
+    "links": {
+      "type": "object",
+      "required": ["github", "linkedin", "orcid", "email", "portfolio"],
+      "properties": {
+        "github": { "type": "string", "format": "uri" },
+        "linkedin": { "type": "string", "format": "uri" },
+        "orcid": { "type": "string", "format": "uri" },
+        "portfolio": { "type": "string", "format": "uri" },
+        "email": { "type": "string", "minLength": 5 }
+      }
+    },
+    "education": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["degree", "institution", "period"],
+        "properties": {
+          "degree": { "type": "string" },
+          "institution": { "type": "string" },
+          "period": { "type": "string" },
+          "location": { "type": "string" },
+          "score": { "type": "string" }
+        }
+      }
+    },
+    "skills": { "type": "object" },
+    "experience": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "organization", "period", "bullets"],
+        "properties": {
+          "role": { "type": "string" },
+          "organization": { "type": "string" },
+          "period": { "type": "string" },
+          "location": { "type": "string" },
+          "bullets": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "publications": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["slug", "title", "venue", "status"],
+        "properties": {
+          "slug": { "type": "string" },
+          "title": { "type": "string" },
+          "venue": { "type": "string" },
+          "status": { "type": "string" },
+          "evidenceRef": { "type": "string" }
+        }
+      }
+    }
+  }
+}

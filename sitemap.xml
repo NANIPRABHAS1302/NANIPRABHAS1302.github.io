@@ -2,8 +2,62 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://naniprabhas1302.github.io/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-29</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/projects/glucotwin-ai/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/projects/medical-equipment-predictor/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/projects/superr-selector-s2/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/projects/tracerecover/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/projects/urbanshield-ai/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/projects/waste-classification-cnn/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/labs/tracerecover/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/research/air-2026-marl-traffic-control/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/research/sacscj-2026-waste-classification/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/resume/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/privacy.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

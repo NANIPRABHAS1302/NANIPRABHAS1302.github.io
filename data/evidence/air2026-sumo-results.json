@@ -1,0 +1,19 @@
+{
+  "publication": "Multi-Agent Reinforcement Learning-Based Resilient Self-Healing Control for Dynamic Traffic Signal Networks",
+  "conference": "2nd International Conference on AI and Robotics (AIR 2026)",
+  "host": "Nazarbayev University, Astana, Kazakhstan",
+  "proceedings": "Springer Lecture Notes in Networks and Systems (LNNS)",
+  "acceptanceDate": "2026-04-15",
+  "conferenceDates": "2026-05-08 to 2026-05-09",
+  "verified": true,
+  "simulation": {
+    "simulator": "SUMO",
+    "network": "5-intersection urban network",
+    "independentRuns": 3,
+    "controllers": [
+      { "name": "Fixed-time baseline", "avgQueueVehicles": 36.09, "avgWaitingSeconds": 5141.06 },
+      { "name": "PPO without self-healing", "avgQueueVehicles": 34.56, "avgWaitingSeconds": 5084.30, "queueReductionPercent": 4.25, "waitReductionPercent": 1.10 },
+      { "name": "PPO with self-healing", "avgQueueVehicles": 34.85, "avgWaitingSeconds": 5241.06, "queueReductionPercent": 3.46, "waitChangePercent": 1.94 }
+    ]
+  }
+}

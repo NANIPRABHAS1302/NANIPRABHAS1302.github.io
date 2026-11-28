@@ -1,0 +1,17 @@
+{
+  "name": "naniprabhas1302-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Production portfolio, architecture lab, and research showcase for Pyadhindi Lakshmi Narasimha Reddy (Nani).",
+  "scripts": {
+    "validate": "node scripts/validate-portfolio.mjs && node scripts/check-claims.mjs && node scripts/check-links.mjs",
+    "sync:readme": "node scripts/generate-readme.mjs",
+    "test:e2e": "npx playwright test tests/e2e.spec.js",
+    "test:a11y": "npx playwright test tests/a11y.spec.js",
+    "test": "npx playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.50.0"
+  }
+}

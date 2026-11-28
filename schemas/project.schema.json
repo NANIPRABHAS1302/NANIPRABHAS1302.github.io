@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://naniprabhas1302.github.io/schemas/project.schema.json",
+  "title": "Flagship Project Case-Study Schema",
+  "type": "object",
+  "required": ["slug", "title", "tagline", "repoUrl", "architecturePath", "categories", "stack", "medicalDisclaimer", "sections", "claims"],
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 2 },
+    "tagline": { "type": "string", "minLength": 10 },
+    "repoUrl": { "type": "string", "format": "uri" },
+    "architecturePath": { "type": "string" },
+    "categories": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "stack": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "medicalDisclaimer": { "type": "boolean" },
+    "featured": { "type": "boolean" },
+    "sections": {
+      "type": "object",
+      "required": ["overview", "problem", "constraints", "architectureSummary", "dataContracts", "keyDecisions", "failureModes", "testing", "security", "performance", "results", "lessons"],
+      "properties": {
+        "overview": { "type": "string" },
+        "problem": { "type": "string" },
+        "constraints": { "type": "string" },
+        "architectureSummary": { "type": "string" },
+        "dataContracts": { "type": "string" },
+        "keyDecisions": { "type": "string" },
+        "failureModes": { "type": "string" },
+        "testing": { "type": "string" },
+        "security": { "type": "string" },
+        "performance": { "type": "string" },
+        "results": { "type": "string" },
+        "lessons": { "type": "string" }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "metric", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "statement": { "type": "string" },
+          "metric": { "type": "string" },
+          "status": { "type": "string", "enum": ["verified", "todo"] },
+          "evidence": { "type": "string" }
+        }
+      }
+    }
+  }
+}

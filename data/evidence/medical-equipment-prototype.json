@@ -1,0 +1,10 @@
+{
+  "project": "Medical Equipment Failure Predictor",
+  "repository": "https://github.com/NANIPRABHAS1302/medical-equipment-failure",
+  "verified": true,
+  "medicalDisclaimer": "Research prototype only — not a certified medical device and not intended for clinical or medical advice.",
+  "prototypeRecord": {
+    "status": "In-progress engineering prototype (begun Aug 20, 2026)",
+    "components": ["Flask REST API", "Scikit-learn Risk Model", "Isolation Forest Anomaly Detection", "SHAP Explainability", "Auditable Maintenance Ticket UI"]
+  }
+}
