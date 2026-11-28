@@ -629,6 +629,17 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
       rafId = requestAnimationFrame(draw);
     };
 
+    let offScreen = false;
+    const syncPlayback = () => {
+      const shouldPause = document.hidden || offScreen;
+      if (shouldPause && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!shouldPause && !rafId) {
+        draw();
+      }
+    };
+
     resize();
     draw();
 
@@ -638,14 +649,18 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
       resizeTimer = setTimeout(resize, 150);
     });
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      } else if (!document.hidden && !rafId) {
-        draw();
-      }
-    });
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          offScreen = !entries[0].isIntersecting;
+          syncPlayback();
+        },
+        { threshold: 0.02 }
+      );
+      obs.observe(canvas);
+    }
+
+    document.addEventListener("visibilitychange", syncPlayback);
   }
 
   /* --------------------------------------------------------------------------
