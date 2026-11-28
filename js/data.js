@@ -24,6 +24,7 @@ window.PORTFOLIO_DATA = {
     links: {
       github: "https://github.com/NANIPRABHAS1302",
       linkedin: "https://www.linkedin.com/in/lakshmi-narasimha-reddy-104972282/",
+      orcid: "https://orcid.org/0009-0001-6721-2855",
       email: "naniprabhas1302@gmail.com"
     },
     formspreeEndpoint: "https://formspree.io/f/YOUR_FORMSPREE_ID",
@@ -58,19 +59,19 @@ window.PORTFOLIO_DATA = {
 
   about: {
     paragraphs: [
-      "I am a pre-final year B.Tech Computer Science & Engineering (AI & ML) student at CHRIST (Deemed to be University), Bengaluru (graduating April 2027). My work sits at the intersection of intelligent machine learning systems, scalable full-stack software engineering, and reproducible academic research.",
-      "From co-authoring an accepted Springer LNNS conference paper on decentralized Multi-Agent Reinforcement Learning (MARL) for adaptive traffic control to building self-healing LLM agent reliability frameworks (TraceRecover), explainable computer vision models, and production React/FastAPI/MERN platforms, I enjoy turning complex problem statements into measurable, deployable systems."
+      "I am a B.Tech Computer Science & Engineering (AI & ML) student at CHRIST (Deemed to be University), Bengaluru (graduating April 2027), focused on reliable LLM agents, Multi-Agent Reinforcement Learning (MARL), explainable computer vision, and full-stack software engineering.",
+      "My capstone framework, TraceRecover, advances reliability in tool-augmented LLM agents via evidence-grounded recovery and uncertainty awareness. Alongside four remote engineering internships, I co-authored an accepted AIR 2026 (Springer LNNS) paper on decentralized PPO traffic signal control and presented explainable CNN waste-classification research at SACSCJ 2026."
     ],
     highlights: [
-      "AIR 2026 (Springer LNNS) Accepted Research Contributor",
-      "Runner-Up at Innovex Storm Hackathon 2026 & Rank #46 in IPL Crunch '26",
-      "Built 6+ end-to-end AI/ML, Full-Stack & Data Intelligence systems"
+      "AIR 2026 (Springer LNNS) Accepted Paper — 4.25% SUMO queue reduction via decentralized PPO MARL",
+      "TraceRecover Benchmark — 100% / 89% / 79% task success across 0%–40% fault injection with 0% hallucination",
+      "Runner-Up (Team Hackwhiz) at Innovex Storm Hackathon 2026 (SRMIST) & Rank #46 in IPL Crunch '26"
     ],
     stats: [
-      { value: 6, suffix: "+", label: "Technical Projects", icon: "code" },
+      { value: 6, suffix: "+", label: "Flagship Projects", icon: "code" },
       { value: 2, suffix: "", label: "Research Papers", icon: "book" },
       { value: 4, suffix: "", label: "Internships", icon: "briefcase" },
-      { value: 10, suffix: "+", label: "Certs & Honors", icon: "award" }
+      { value: 14, suffix: "+", label: "Hackathons & Certs", icon: "award" }
     ]
   },
 
@@ -166,61 +167,61 @@ window.PORTFOLIO_DATA = {
     {
       id: "tracerecover",
       title: "TraceRecover",
-      tagline: "Self-healing, evidence-grounded reliability framework for tool-augmented LLM agents.",
+      tagline: "Evidence-grounded, self-healing & uncertainty-aware reliability framework for tool-augmented LLM agents.",
       categories: ["AI-ML", "Research"],
       accent: "indigo",
-      badge: "LLM Reliability",
-      tags: ["Python", "ReAct Agents", "JSONL Tracing", "Failure Injection", "CLI"],
+      badge: "0% Hallucination · 300 Runs",
+      tags: ["Python", "ReAct Agents", "FastAPI", "NLI Verification", "JSONL Tracing", "QLoRA"],
       githubUrl: "https://github.com/NANIPRABHAS1302/TraceRecover",
       liveUrl: "",
       problem: "Tool-augmented LLM agents frequently fail silently or hallucinate when external tools return timeouts, malformed outputs, empty payloads, or bad arguments.",
-      approach: "Designed a closed-loop Plan -> Execute -> Recover -> Verify -> Decide execution lifecycle with configurable fault injection to systematically stress-test and recover agent runs.",
-      architecture: "Modular Python runtime separating planner/executor loops, structured JSONL execution trace logging, deterministic failure-localization hooks, and evidence-grounded verification before final decisions.",
-      tools: ["Python", "ReAct Agents", "JSONL Execution Tracing", "Configurable Failure Injection", "CLI Test Harness"],
+      approach: "Engineered a closed-loop Plan -> Execute -> Recover -> Verify -> Decide architecture with NLI verification, uncertainty calibration, and configurable fault injection across 100 benchmark tasks (300 paired evaluation runs).",
+      architecture: "Modular Python runtime (verifier, synthesizer, uncertainty taxonomy, provider adapter, open-ended runner, FastAPI web dashboard) with JSONL execution tracing and Qwen2.5-7B-Instruct QLoRA fine-tuning pipeline (934 train / 235 val examples CPU dry-run validated).",
+      tools: ["Python", "ReAct Agents", "FastAPI", "JSONL Tracing", "NLI Verification", "Uncertainty Calibration", "Qwen2.5-7B-Instruct / QLoRA"],
       results: [
-        "Implemented configurable injection for timeout, wrong-output, empty-result, and bad-argument failure modes.",
-        "Captured granular trace metadata across every Plan-Execute-Recover-Verify-Decide transition.",
-        "Enabled repeatable CLI-based reliability benchmarking for tool-calling agents."
+        "Benchmark success vs baseline: 100% vs 86% (0% faults), 89% vs 58% (20% faults), and 79% vs 40% (40% faults).",
+        "Maintained 0% benchmark hallucination rate across all three fault conditions (pooled paired McNemar p = 1.03 × 10^-25).",
+        "Prepared 934 training and 235 validation examples for QLoRA fine-tuning (CPU dry-run validated; GPU training & live provider validation in progress)."
       ]
     },
     {
       id: "superr-selector-s2",
       title: "SupeRR Selector Season 2",
-      tagline: "Bayesian pressure-impact cricket analytics engine evaluating 193,988 IPL & T20I deliveries.",
+      tagline: "Bayesian pressure-impact cricket analytics engine evaluating 193,988 validated IPL & T20I deliveries.",
       categories: ["AI-ML", "Hackathons"],
       accent: "blue",
-      badge: "Sports Analytics",
-      tags: ["Python", "Bayesian Modeling", "Pandas", "NumPy", "Pressure Index"],
+      badge: "193,988 Deliveries · 819 Matches",
+      tags: ["Python", "Bayesian Modeling", "Pandas", "SciPy", "Streamlit", "Plotly"],
       githubUrl: "https://github.com/NANIPRABHAS1302/superr-selector-s2",
       liveUrl: "",
       problem: "Traditional cricket averages treat every run or wicket equally, ignoring match leverage, chase tension, and phase-specific pressure contexts.",
-      approach: "Engineered a ball-by-ball Bayesian pressure-impact analytics pipeline computing continuous Pressure Index metrics and shrinkage-stabilized player impact scores.",
-      architecture: "Multi-stage ETL and statistical modeling pipeline ingesting 193,988 IPL & T20I deliveries, normalizing match-state priors, and scoring situational batter/bowler impact.",
-      tools: ["Python", "Pandas", "NumPy", "Bayesian Shrinkage", "Statistical Modeling"],
+      approach: "Engineered a ball-by-ball Bayesian pressure-impact analytics pipeline computing a continuous Pressure Index with empirical Bayes shrinkage and uncertainty-aware player rankings.",
+      architecture: "Multi-stage ETL pipeline refining 237,170 raw records (883 matches) into 193,988 validated deliveries (819 matches), paired with SciPy/Scikit-learn modeling and interactive Streamlit + Plotly dashboards.",
+      tools: ["Python", "Pandas", "NumPy", "SciPy", "Scikit-learn", "Empirical Bayes", "Streamlit", "Plotly"],
       results: [
-        "Processed and evaluated 193,988 IPL & T20I deliveries at ball-by-ball granularity.",
-        "Built a continuous match Pressure Index separating high-leverage performers from flat-track volume.",
-        "Extended insights from IPL Crunch '26 analytics (Rank #46 across 289,673+ historical deliveries)."
+        "Validated 193,988 IPL & Men's T20I deliveries across 819 matches (ingested from 237,170 raw records / 883 matches).",
+        "Built a continuous Pressure Index with empirical Bayes shrinkage to rank clutch player reliability.",
+        "Related competitive analytics milestone: Rank #46 in IPL Crunch '26 Data & ML Challenge."
       ]
     },
     {
       id: "medical-equipment-failure",
       title: "Medical Equipment Failure Predictor",
-      tagline: "Explainable AI decision-support prototype with Flask APIs & live JS monitoring dashboard.",
+      tagline: "Explainable AI decision-support prototype (SHAP + Isolation Forest) with Flask APIs & live JS dashboard.",
       categories: ["AI-ML", "Web", "Hackathons"],
       accent: "teal",
-      badge: "Healthcare XAI",
-      tags: ["Python", "Flask", "Scikit-learn", "Explainable AI", "JavaScript"],
+      badge: "SHAP + Isolation Forest",
+      tags: ["Python", "Flask", "Scikit-learn", "SHAP", "Isolation Forest", "JavaScript"],
       githubUrl: "https://github.com/NANIPRABHAS1302/medical-equipment-failure",
       liveUrl: "",
-      problem: "Unplanned biomedical equipment downtime compromises clinical readiness and drives high emergency maintenance costs in hospital operations.",
-      approach: "Trained predictive failure-classification models over operational telemetry and paired predictions with transparent feature-level risk explanations.",
-      architecture: "Flask REST API serving ML inference and explainability weights to a responsive live JavaScript telemetry & alert dashboard.",
-      tools: ["Python", "Flask", "Scikit-learn", "Explainable AI", "HTML5/CSS3/JS"],
+      problem: "Unplanned biomedical equipment downtime compromises clinical readiness and drives emergency maintenance overhead in hospital operations.",
+      approach: "Combined supervised failure-risk prediction with Isolation Forest anomaly detection and SHAP feature-level explanations inside an auditable human-in-the-loop ticket workflow.",
+      architecture: "Flask REST API serving ML risk scores, anomaly flags, and SHAP attributions to a responsive browser monitoring, alert, and approval dashboard (engineering prototype, not clinically validated software).",
+      tools: ["Python", "Flask", "Scikit-learn", "SHAP", "Isolation Forest", "HTML5/CSS3/JS"],
       results: [
-        "Delivered real-time risk scoring and failure probability breakdowns via Flask endpoints.",
-        "Surfaced interpretable feature drivers in a live browser monitoring dashboard for technicians.",
-        "Streamlined preventive maintenance triage through structured risk thresholds."
+        "Delivered explainable failure-risk predictions paired with Isolation Forest anomaly detection.",
+        "Built live browser monitoring, alert prioritization, and auditable human-approval maintenance tickets.",
+        "Designed explicitly as an interpretable engineering decision-support prototype."
       ]
     },
     {
@@ -369,29 +370,29 @@ window.PORTFOLIO_DATA = {
   research: [
     {
       featured: true,
-      badge: "Accepted · AIR 2026 (Springer LNNS)",
+      badge: "Accepted (15 Apr 2026) · AIR 2026 (Springer LNNS)",
       title: "Multi-Agent Reinforcement Learning-Based Resilient Self-Healing Control for Dynamic Traffic Signal Networks",
-      venue: "2nd International Conference on AI and Robotics (AIR 2026) · Springer Lecture Notes in Networks and Systems (LNNS)",
-      period: "Jan 2026 – Jun 2026",
-      summary: "Proposes a decentralized Proximal Policy Optimization (PPO) Multi-Agent Reinforcement Learning architecture enabling urban traffic intersections to coordinate adaptively and self-heal under dynamic traffic surges and signal disruptions.",
+      venue: "2nd International Conference on AI and Robotics (AIR 2026) · Nazarbayev University, Astana · Springer LNNS",
+      period: "Jan 2026 – May 2026",
+      summary: "Decentralized PPO Multi-Agent Reinforcement Learning framework combining queue-based drift detection and self-healing recovery across a 5-intersection SUMO urban network (co-authored with Deekshith Narayan Mudragiri, Shiju George, T. Arogya Keerthan Roy, and Dodla Jaswanth Reddy).",
       contributions: [
-        "Designed decentralized PPO agent coordination policies eliminating single-point-of-failure bottlenecks.",
-        "Benchmarked adaptive signal timing and post-disruption recovery across realistic SUMO urban road network simulations.",
-        "Contributed to methodology, experimental figures, and peer-review revisions for Springer LNNS publication."
+        "PPO without self-healing reduced average queue length by 4.25% (34.56 vs 36.09 vehicles) and waiting time by 1.10% (5,084.30s vs 5,141.06s) over fixed-time control across 3 independent SUMO runs.",
+        "PPO with self-healing achieved a 3.46% queue reduction (34.85 vehicles) while quantifying the efficiency-vs-resilience trade-off (+1.94% waiting time).",
+        "Contributed to decentralized PPO reward design, SUMO simulation benchmarking, methodology figures, and manuscript revisions."
       ],
-      tags: ["MARL", "PPO", "SUMO Simulation", "Self-Healing Control", "Springer LNNS"]
+      tags: ["MARL", "Decentralized PPO", "SUMO (5-Intersection)", "Self-Healing Control", "Springer LNNS"]
     },
     {
       featured: false,
-      badge: "Conference Research · SACSCJ 2026",
+      badge: "Presented · SACSCJ 2026",
       title: "Explainable CNN-Based Automated Waste Classification Benchmarking on TrashNet",
       venue: "South Asian Conference on Sustainability & Climate Justice (SACSCJ 2026)",
       period: "Jul 2026 – Sep 2026",
-      summary: "Systematic benchmark of Baseline CNN, MobileNetV2, and EfficientNet-B0 on 2,527 TrashNet images supporting circular-economy waste sorting with Grad-CAM interpretability.",
+      summary: "Comparative evaluation of Baseline CNN, MobileNetV2, and EfficientNet-B0 on 2,527 TrashNet images supporting circular-economy automated waste sorting with Grad-CAM explainability.",
       contributions: [
-        "Applied stratified 70:15:15 splitting and class-weighted training across six recyclable waste categories.",
-        "Achieved 79.90% test accuracy and 79.73% weighted F1-score with EfficientNet-B0 while quantifying edge-efficiency trade-offs.",
-        "Validated visual attribution quality using Grad-CAM overlays and presented findings at SACSCJ 2026."
+        "Applied stratified 70:15:15 splitting and class-weighted training across six recyclable waste classes.",
+        "EfficientNet-B0 achieved 79.90% test accuracy and 79.73% weighted F1-score while documenting accuracy-vs-efficiency trade-offs.",
+        "Validated visual attribution quality via Grad-CAM heatmaps and presented findings at SACSCJ 2026."
       ],
       tags: ["Computer Vision", "EfficientNet-B0", "MobileNetV2", "Grad-CAM", "TrashNet"]
     }
@@ -399,74 +400,116 @@ window.PORTFOLIO_DATA = {
 
   certifications: [
     {
-      title: "Cisco Networking & Cybersecurity",
-      issuer: "Cisco Networking Academy (CCNA)",
+      title: "Runner-Up — Innovex Storm Hackathon 2026",
+      issuer: "SRMIST, Kattankulathur (Team Hackwhiz · via Unstop)",
+      category: "Hackathon Award",
+      group: "Hackathons",
+      detail: "Secured 2nd place overall (April 2026) with Team Hackwhiz building an AI-enabled software prototype.",
+      icon: "trophy"
+    },
+    {
+      title: "Rank #46 — IPL Crunch '26 Data & ML Challenge",
+      issuer: "Competitive Data Science (June 2026)",
+      category: "ML Competition",
+      group: "Codeathons & ML",
+      detail: "Analyzed 289,673+ IPL ball-by-ball records across 18 seasons using Python, Pandas, EDA, and Random Forest.",
+      icon: "target"
+    },
+    {
+      title: "PromptWars Virtual GenAI Hackathon",
+      issuer: "PromptWars Virtual (July 2026)",
+      category: "GenAI Hackathon",
+      group: "Hackathons",
+      detail: "Submitted a verified Generative AI solution showcasing structured prompting and LLM workflows.",
+      icon: "sparkles"
+    },
+    {
+      title: "Bharatiya Antariksh Hackathon 2026",
+      issuer: "Indian Space Research Organisation — ISRO (July 2026)",
+      category: "National Hackathon",
+      group: "Hackathons",
+      detail: "Participant in ISRO's national space-tech innovation hackathon.",
+      icon: "rocket"
+    },
+    {
+      title: "Cognizant Technoverse Hackathon 2026",
+      issuer: "Cognizant (Apr–May 2026)",
+      category: "Corporate Hackathon",
+      group: "Hackathons",
+      detail: "Participant in Cognizant's multi-stage Technoverse Agent Builder & MVP hackathon program.",
+      icon: "zap"
+    },
+    {
+      title: "Anvil, Prompt War & Invariant Hackathons",
+      issuer: "Scaler School of Technology",
+      category: "Hackathons",
+      group: "Hackathons",
+      detail: "Participated across three technical build and generative AI hackathons hosted by Scaler School of Technology.",
+      icon: "code"
+    },
+    {
+      title: "HackerRank Competitive Coding Contests",
+      issuer: "HackerRank",
+      category: "Codeathon",
+      group: "Codeathons & ML",
+      detail: "Regular participant in timed algorithmic problem-solving and data structures coding challenges.",
+      icon: "terminal"
+    },
+    {
+      title: "Cisco Networking, Cybersecurity & Data Science",
+      issuer: "Cisco Networking Academy",
       category: "Certification",
-      detail: "CCNA: Introduction to Networks; Switching, Routing & Wireless Essentials & Cybersecurity foundations.",
+      group: "Certifications",
+      detail: "CCNA: Introduction to Networks; Switching, Routing & Wireless Essentials; Introduction to Cybersecurity; Introduction to Data Science.",
       icon: "shield"
     },
     {
-      title: "Cloud Certifications (AWS & GCP)",
-      issuer: "AWS Academy & Google Cloud",
+      title: "Cloud Foundations (AWS & Google Cloud)",
+      issuer: "AWS Academy & Google Cloud Skills Boost",
       category: "Certification",
-      detail: "AWS Academy Graduate – Cloud Foundations & Google Cloud Skills Boost.",
+      group: "Certifications",
+      detail: "AWS Academy Graduate – Cloud Foundations alongside hands-on Google Cloud Skills Boost training.",
       icon: "cloud"
     },
     {
       title: "Deloitte Australia Data Analytics Simulation",
       issuer: "Deloitte · Forage",
       category: "Simulation",
-      detail: "Completed industry data analysis, forensic technology, and client insight reporting tasks.",
+      group: "Certifications",
+      detail: "Completed industry data analysis, forensic technology, and structured client reporting tasks.",
       icon: "bar-chart"
     },
     {
       title: "E&ICT Academy MNIT Jaipur (AOT-2026)",
-      issuer: "E&ICT Academy, MNIT Jaipur",
+      issuer: "E&ICT Academy, MNIT Jaipur (2026)",
       category: "Training",
-      detail: "Specialized academic training & certification program (AOT-2026).",
+      group: "Certifications",
+      detail: "Completed specialized technical training program AOT-2026.",
       icon: "award"
     },
     {
-      title: "PromptWars GenAI Hackathon",
-      issuer: "PromptWars Virtual",
-      category: "Hackathon",
-      detail: "Submitted a verified Generative AI solution demonstrating structured prompt engineering & LLM workflows.",
-      icon: "sparkles"
-    },
-    {
-      title: "ISRO Bharatiya Antariksh Hackathon 2026",
-      issuer: "ISRO",
-      category: "Hackathon",
-      detail: "National space-tech innovation participant solving Earth-observation and AI engineering challenges.",
-      icon: "rocket"
-    },
-    {
-      title: "Runner-Up — Innovex Storm Hackathon 2026",
-      issuer: "SRM University",
-      category: "Award",
-      detail: "Secured 2nd place overall building and pitching an end-to-end AI-enabled software prototype.",
-      icon: "trophy"
-    },
-    {
-      title: "Rank #46 — IPL Crunch '26 Data & ML Challenge",
-      issuer: "Competitive Data Science",
-      category: "Award",
-      detail: "Analyzed 289,673+ ball-by-ball records across 18 seasons using Python, Pandas, EDA, and Random Forest.",
-      icon: "target"
-    },
-    {
-      title: "AI Fundamentals & IISc GenAI Workshop",
-      issuer: "IBM & IISc Bengaluru",
-      category: "Training",
-      detail: "IBM AI Fundamentals credential alongside hands-on Generative AI & ML Workshop at IISc Bengaluru.",
+      title: "IBM AI Fundamentals & IISc GenAI Workshop",
+      issuer: "IBM SkillsBuild · IISc Bengaluru · Simplilearn",
+      category: "Certification & Workshop",
+      group: "Certifications",
+      detail: "IBM AI Fundamentals, Machine Learning Using Python (Simplilearn), IBM Dev Day, and GenAI/ML Workshop at IISc Bengaluru.",
       icon: "cpu"
     },
     {
-      title: "Red Hat Academy & MongoDB Training",
-      issuer: "Red Hat & MongoDB",
+      title: "MongoDB University & Red Hat Academy",
+      issuer: "MongoDB University & Red Hat Academy",
       category: "Certification",
-      detail: "Linux system administration fundamentals and NoSQL database technology training.",
+      group: "Certifications",
+      detail: "MongoDB CRUD Operations, Aggregation, Atlas Search, and Indexing plus Red Hat Academy Linux training.",
       icon: "database"
+    },
+    {
+      title: "Blockchain Foundation & Campus Leadership",
+      issuer: "Infosys Springboard · ASCII Club (CHRIST University)",
+      category: "Training & Activity",
+      group: "Certifications",
+      detail: "Blockchain Technology Foundation (Infosys Springboard), ASCII Club Photography Volunteer (Jun 2025), and inter-college Chess competitions.",
+      icon: "award"
     }
   ]
 };

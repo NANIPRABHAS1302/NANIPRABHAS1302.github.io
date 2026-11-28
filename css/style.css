@@ -601,11 +601,76 @@ textarea {
 
 .banner-badges {
   position: absolute;
-  top: 1rem;
+  top: 0.9rem;
+  left: 1rem;
   right: 1rem;
   z-index: 2;
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.live-telemetry-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 17, 23, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  max-width: 100%;
+}
+
+.telemetry-loc {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.telemetry-clock {
+  font-weight: 600;
+  color: #fca5a5;
+}
+
+.telemetry-temp {
+  font-weight: 700;
+  color: #fde68a;
+}
+
+.telemetry-meta {
+  color: #cbd5e1;
+  font-size: 0.72rem;
+}
+
+.telemetry-sep {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.geo-weather-btn {
+  margin-left: 0.15rem;
+  padding: 0.18rem 0.52rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.geo-weather-btn:hover,
+.geo-weather-btn[aria-pressed="true"] {
+  background: rgba(220, 38, 38, 0.78);
+  border-color: rgba(252, 165, 165, 0.65);
 }
 
 .live-visitor-pill {
@@ -2800,7 +2865,22 @@ textarea {
 
 @media (max-width: 640px) {
   .profile-banner {
-    height: 185px;
+    height: 205px;
+  }
+
+  .banner-badges {
+    top: 0.65rem;
+    left: 0.65rem;
+    right: 0.65rem;
+  }
+
+  .live-telemetry-pill {
+    font-size: 0.7rem;
+    padding: 0.28rem 0.58rem;
+  }
+
+  .telemetry-meta {
+    display: none;
   }
 
   .profile-body {

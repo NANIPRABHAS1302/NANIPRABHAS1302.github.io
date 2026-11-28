@@ -97,6 +97,7 @@
     const pills = [
       { label: "GitHub", href: p.links.github, icon: ICONS.github, external: true },
       { label: "LinkedIn", href: p.links.linkedin, icon: ICONS.linkedin, external: true },
+      ...(p.links.orcid ? [{ label: "ORCID", href: p.links.orcid, icon: ICONS.book, external: true }] : []),
       { label: "Email", href: `mailto:${p.links.email}`, icon: ICONS.mail, external: false }
     ];
 
@@ -345,11 +346,16 @@
       .join("");
   }
 
-  function hydrateCertifications() {
+  function renderCertifications(filter = "All") {
     const grid = document.getElementById("certifications-grid");
     if (!grid) return;
 
-    grid.innerHTML = DATA.certifications
+    const list =
+      filter === "All"
+        ? DATA.certifications
+        : DATA.certifications.filter((cert) => cert.group === filter);
+
+    grid.innerHTML = list
       .map(
         (cert) => `
         <article class="card cert-card">
@@ -363,6 +369,24 @@
         </article>`
       )
       .join("");
+  }
+
+  function setupCertFilters() {
+    const filterContainer = document.getElementById("cert-filters");
+    if (!filterContainer) return;
+
+    const tabs = Array.from(filterContainer.querySelectorAll("[data-cert-filter]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        renderCertifications(tab.getAttribute("data-cert-filter") || "All");
+      });
+    });
   }
 
   function hydrateContact() {
@@ -399,6 +423,19 @@
           </div>
         </a>
       </div>
+      ${
+        links.orcid
+          ? `<div class="channel-row">
+        <a class="channel-link" href="${escapeHtml(links.orcid)}" target="_blank" rel="noopener noreferrer">
+          ${ICONS.book}
+          <div class="channel-meta">
+            <small>ORCID</small>
+            <span>0009-0001-6721-2855</span>
+          </div>
+        </a>
+      </div>`
+          : ""
+      }
     `;
 
     const copyBtn = document.getElementById("copy-email-btn");
@@ -1574,6 +1611,136 @@
   }
 
   /* --------------------------------------------------------------------------
+     9.7 Live Location, IST Clock & Open-Meteo Weather Widget
+     -------------------------------------------------------------------------- */
+  function setupLocationClockWeather() {
+    const locEl = document.getElementById("weather-location");
+    const clockEl = document.getElementById("live-clock");
+    const iconEl = document.getElementById("live-weather-icon");
+    const tempEl = document.getElementById("live-weather-temp");
+    const metaEl = document.getElementById("live-weather-meta");
+    const geoBtn = document.getElementById("geo-weather-btn");
+    const pillEl = document.getElementById("live-telemetry-pill");
+    if (!clockEl || !tempEl) return;
+
+    const BENGALURU_URL =
+      "https://api.open-meteo.com/v1/forecast?latitude=12.9716&longitude=77.5946&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Asia%2FKolkata";
+
+    let usingVisitorLocation = false;
+    let activeTimeZone = "Asia/Kolkata";
+    let tzSuffix = "IST";
+
+    const mapWmoCode = (code) => {
+      const c = Number(code);
+      if (c === 0) return { icon: "☀️", label: "Clear" };
+      if (c === 1) return { icon: "🌤️", label: "Mostly Clear" };
+      if (c === 2) return { icon: "⛅", label: "Partly Cloudy" };
+      if (c === 3) return { icon: "☁️", label: "Overcast" };
+      if (c === 45 || c === 48) return { icon: "🌫️", label: "Foggy" };
+      if (c >= 51 && c <= 57) return { icon: "🌦️", label: "Drizzle" };
+      if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return { icon: "🌧️", label: "Rain" };
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { icon: "❄️", label: "Snow" };
+      if (c >= 95 && c <= 99) return { icon: "⛈️", label: "Thunderstorm" };
+      return { icon: "🌡️", label: "Fair" };
+    };
+
+    const updateClock = () => {
+      try {
+        const opts = {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        };
+        if (activeTimeZone) opts.timeZone = activeTimeZone;
+        const formatted = new Intl.DateTimeFormat("en-IN", opts).format(new Date());
+        clockEl.textContent = `${formatted} ${tzSuffix}`;
+      } catch (_) {
+        clockEl.textContent = new Date().toLocaleTimeString();
+      }
+    };
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const fetchWeather = async (url, label) => {
+      if (locEl) locEl.textContent = label;
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 5000) : null;
+
+      try {
+        const res = await fetch(url, { cache: "no-store", signal: controller ? controller.signal : undefined });
+        if (timeoutId) clearTimeout(timeoutId);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const cur = data && data.current;
+        if (!cur || typeof cur.temperature_2m !== "number") throw new Error("Missing current weather");
+
+        const wmo = mapWmoCode(cur.weather_code);
+        const temp = Math.round(cur.temperature_2m);
+        const humidity = Math.round(cur.relative_humidity_2m ?? 0);
+        const wind = Math.round(cur.wind_speed_10m ?? 0);
+
+        if (iconEl) iconEl.textContent = wmo.icon;
+        if (tempEl) tempEl.textContent = `${temp}°C`;
+        if (metaEl) metaEl.textContent = `${wmo.label} · ${humidity}% RH · ${wind} km/h`;
+        if (pillEl) pillEl.title = `${label}: ${temp}°C, ${wmo.label}, Humidity ${humidity}%, Wind ${wind} km/h`;
+      } catch (_) {
+        if (timeoutId) clearTimeout(timeoutId);
+        if (iconEl) iconEl.textContent = "🌤️";
+        if (tempEl) tempEl.textContent = "Live";
+        if (metaEl) metaEl.textContent = "Weather offline";
+      }
+    };
+
+    fetchWeather(BENGALURU_URL, "Bengaluru, IN");
+
+    if (geoBtn) {
+      geoBtn.addEventListener("click", () => {
+        if (usingVisitorLocation) {
+          usingVisitorLocation = false;
+          activeTimeZone = "Asia/Kolkata";
+          tzSuffix = "IST";
+          geoBtn.setAttribute("aria-pressed", "false");
+          geoBtn.textContent = "📍 My Weather";
+          updateClock();
+          fetchWeather(BENGALURU_URL, "Bengaluru, IN");
+          return;
+        }
+
+        if (!navigator.geolocation) {
+          showToast("Geolocation is not supported by your browser");
+          return;
+        }
+
+        geoBtn.disabled = true;
+        geoBtn.textContent = "Locating...";
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            geoBtn.disabled = false;
+            usingVisitorLocation = true;
+            activeTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+            tzSuffix = "Local";
+            geoBtn.setAttribute("aria-pressed", "true");
+            geoBtn.textContent = "↩ Bengaluru";
+            updateClock();
+            const lat = pos.coords.latitude.toFixed(2);
+            const lon = pos.coords.longitude.toFixed(2);
+            const localUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=auto`;
+            fetchWeather(localUrl, "Your Area");
+          },
+          () => {
+            geoBtn.disabled = false;
+            geoBtn.textContent = "📍 My Weather";
+            showToast("Location access declined — showing Bengaluru weather");
+          },
+          { timeout: 6000, maximumAge: 300000 }
+        );
+      });
+    }
+  }
+
+  /* --------------------------------------------------------------------------
      10. Initialization
      -------------------------------------------------------------------------- */
   function init() {
@@ -1588,12 +1755,13 @@
     renderProjects("All");
     hydrateTimeline();
     hydrateResearch();
-    hydrateCertifications();
+    renderCertifications("All");
     hydrateContact();
 
     setupThemeToggle();
     setupMobileDrawer();
     setupProjectFilters();
+    setupCertFilters();
     setupProjectModal();
     setupContactForm();
     setupTypingAnimation();
@@ -1601,6 +1769,7 @@
     setupScrollEffects();
     setupVisitorCounter();
     setupMetricsRefreshControl();
+    setupLocationClockWeather();
 
     const loader = document.getElementById("page-loader");
     if (loader) {
