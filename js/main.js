@@ -1042,11 +1042,29 @@
   }
 
   /* --------------------------------------------------------------------------
-     9.5 Live GitHub Engineering Metrics (lowlighter/metrics inspired section)
+     9.5 Live GitHub Engineering Metrics (Account Totals, 3D SVG & Telemetry)
      -------------------------------------------------------------------------- */
+  function updateSyncedTimestamp(isLive) {
+    const syncedEl = document.getElementById("gh-last-synced");
+    if (!syncedEl) return;
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    syncedEl.textContent = isLive ? `Last synced: ${timeStr}` : `Cached snapshot · ${timeStr}`;
+  }
+
+  function refreshMetricsSvg() {
+    const svgImg = document.getElementById("gh-metrics-svg");
+    const svgCard = document.getElementById("gh-metrics-svg-card");
+    if (!svgImg) return;
+    const username = (DATA.profile.githubMetrics && DATA.profile.githubMetrics.username) || "NANIPRABHAS1302";
+    svgImg.style.display = "";
+    if (svgCard) svgCard.style.display = "";
+    svgImg.src = `https://raw.githubusercontent.com/${encodeURIComponent(username)}/${encodeURIComponent(username)}/main/github-metrics.svg?t=${Date.now()}`;
+  }
+
   async function setupGitHubMetrics() {
     const cfg = DATA.profile.githubMetrics;
-    if (!cfg) return;
+    if (!cfg) return false;
 
     const LANG_COLORS = {
       Python: "#3572A5",
@@ -1070,11 +1088,16 @@
 
     /* Hide third-party SVG metric cards cleanly if network/service is unavailable */
     document.querySelectorAll("[data-hide-on-error]").forEach((img) => {
+      if (img.dataset.errBound === "1") return;
+      img.dataset.errBound = "1";
       img.addEventListener("error", () => {
-        const panel = img.closest(".metrics-panel");
+        img.style.display = "none";
+        const panel = img.closest(".metrics-panel, .metrics-svg-card");
         if (panel) panel.style.display = "none";
       });
     });
+
+    refreshMetricsSvg();
 
     const renderLanguages = (langs) => {
       const barEl = document.getElementById("gh-lang-bar");
@@ -1121,6 +1144,20 @@
         .join("");
     };
 
+    const setTotals = ({ repos, followers, following, stars, forks }) => {
+      const map = [
+        ["live-repos", repos],
+        ["live-followers", followers],
+        ["live-following", following],
+        ["live-stars", stars],
+        ["live-forks", forks]
+      ];
+      map.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      });
+    };
+
     const applyFallback = () => {
       const syncEl = document.getElementById("gh-sync-status");
       if (syncEl) syncEl.textContent = "Cached Snapshot";
@@ -1132,8 +1169,10 @@
       if (followersEl && followersEl.textContent === "--") followersEl.textContent = "Active";
       if (starsEl && starsEl.textContent === "--") starsEl.textContent = "—";
       if (joinedEl && joinedEl.textContent === "--") joinedEl.textContent = "GitHub";
+      setTotals({ repos: "6+", followers: "—", following: "—", stars: "—", forks: "—" });
       renderLanguages(cfg.fallbackLanguages);
       renderRecentRepos(cfg.fallbackRepos);
+      return false;
     };
 
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -1142,9 +1181,11 @@
     try {
       const [userRes, reposRes] = await Promise.all([
         fetch(`https://api.github.com/users/${encodeURIComponent(cfg.username)}`, {
+          cache: "no-store",
           signal: controller ? controller.signal : undefined
         }),
         fetch(`https://api.github.com/users/${encodeURIComponent(cfg.username)}/repos?per_page=100&sort=pushed`, {
+          cache: "no-store",
           signal: controller ? controller.signal : undefined
         })
       ]);
@@ -1153,8 +1194,13 @@
 
       const user = await userRes.json();
       const repos = await reposRes.json();
-      const ownRepos = Array.isArray(repos) ? repos.filter((r) => !r.fork) : [];
-      const totalStars = ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+      const allRepos = Array.isArray(repos) ? repos : [];
+      const ownRepos = allRepos.filter((r) => !r.fork);
+      const totalStars = allRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+      const totalForks = allRepos.reduce((sum, r) => sum + (r.forks_count || 0), 0);
+
+      const syncEl = document.getElementById("gh-sync-status");
+      if (syncEl) syncEl.textContent = "Live GitHub API";
 
       const nameEl = document.getElementById("gh-display-name");
       const bioEl = document.getElementById("gh-bio");
@@ -1172,6 +1218,14 @@
         const year = new Date(user.created_at).getFullYear();
         joinedEl.textContent = Number.isFinite(year) ? String(year) : "GitHub";
       }
+
+      setTotals({
+        repos: user.public_repos ?? ownRepos.length,
+        followers: user.followers ?? 0,
+        following: user.following ?? 0,
+        stars: totalStars,
+        forks: totalForks
+      });
 
       const langCounts = {};
       ownRepos.forEach((r) => {
@@ -1206,9 +1260,10 @@
       } else {
         renderRecentRepos(cfg.fallbackRepos);
       }
+      return true;
     } catch (_) {
       if (timeoutId) clearTimeout(timeoutId);
-      applyFallback();
+      return applyFallback();
     }
   }
 
@@ -1474,7 +1529,7 @@
     const timeoutId = controller ? setTimeout(() => controller.abort(), 5000) : null;
 
     try {
-      const res = await fetch(apiUrl, { signal: controller ? controller.signal : undefined });
+      const res = await fetch(apiUrl, { cache: "no-store", signal: controller ? controller.signal : undefined });
       if (timeoutId) clearTimeout(timeoutId);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
@@ -1482,10 +1537,40 @@
         throw new Error("Empty contributions payload");
       }
       renderVisualizer(payload.contributions, true);
+      return true;
     } catch (_) {
       if (timeoutId) clearTimeout(timeoutId);
       renderVisualizer(buildFallbackDataset(), false);
+      return false;
     }
+  }
+
+  function setupMetricsRefreshControl() {
+    const refreshBtn = document.getElementById("gh-refresh-btn");
+    const runSync = async (isManual = false) => {
+      if (refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshBtn.classList.add("is-spinning");
+      }
+      try {
+        const [ghLive, contribLive] = await Promise.all([
+          setupGitHubMetrics(),
+          setupContributionVisualizer()
+        ]);
+        updateSyncedTimestamp(Boolean(ghLive || contribLive));
+        if (isManual) showToast(ghLive || contribLive ? "Live GitHub stats refreshed" : "Using cached snapshot");
+      } finally {
+        if (refreshBtn) {
+          refreshBtn.disabled = false;
+          refreshBtn.classList.remove("is-spinning");
+        }
+      }
+    };
+
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", () => runSync(true));
+    }
+    runSync(false);
   }
 
   /* --------------------------------------------------------------------------
@@ -1515,8 +1600,7 @@
     setupHeroParticles();
     setupScrollEffects();
     setupVisitorCounter();
-    setupGitHubMetrics();
-    setupContributionVisualizer();
+    setupMetricsRefreshControl();
 
     const loader = document.getElementById("page-loader");
     if (loader) {

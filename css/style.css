@@ -987,6 +987,148 @@ textarea {
   box-shadow: var(--shadow-lg);
 }
 
+/* Live GitHub Totals Strip */
+.live-totals-strip {
+  grid-column: 1 / -1;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: #161b22;
+  border: 1px solid #21262d;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.live-totals-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.live-totals-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #34d399;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.live-synced-text {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #8b949e;
+}
+
+.live-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid #30363d;
+  background: #0d1117;
+  color: #e6edf3;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.live-refresh-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.live-refresh-btn:hover {
+  border-color: #ef4444;
+  color: #ffffff;
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.live-refresh-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.live-refresh-btn.is-spinning svg {
+  animation: spin 0.8s linear infinite;
+}
+
+.live-totals-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.live-total-card {
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: #0d1117;
+  border: 1px solid #21262d;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.live-total-label {
+  font-size: 0.71rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #8b949e;
+}
+
+.live-total-value {
+  font-family: var(--font-mono);
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+/* Embedded Live 3D GitHub Metrics SVG Card */
+.metrics-svg-card {
+  grid-column: 1 / -1;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: #0d1117;
+  border: 1px solid #30363d;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.metrics-svg-frame {
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  background: #0d1117;
+  border: 1px solid #21262d;
+  overflow-x: auto;
+}
+
+.metrics-svg-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+  border-radius: 6px;
+}
+
 .metrics-col {
   display: flex;
   flex-direction: column;
@@ -1584,6 +1726,10 @@ textarea {
 }
 
 @media (max-width: 768px) {
+  .live-totals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .contrib-summary-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

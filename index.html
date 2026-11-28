@@ -312,6 +312,50 @@
       </div>
 
       <article class="metrics-shell" aria-label="Live GitHub metrics dashboard">
+        <!-- Live GitHub Totals Strip -->
+        <div class="live-totals-strip" aria-label="Live GitHub account totals">
+          <div class="live-totals-topbar">
+            <div class="live-totals-status">
+              <span class="live-status-pill" aria-label="Live data active">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>LIVE</span>
+              </span>
+              <span class="live-synced-text" id="gh-last-synced">Syncing live GitHub data...</span>
+            </div>
+            <button type="button" id="gh-refresh-btn" class="live-refresh-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              <span>Refresh Live Stats</span>
+            </button>
+          </div>
+
+          <div class="live-totals-grid">
+            <div class="live-total-card">
+              <span class="live-total-label">Public Repos</span>
+              <strong class="live-total-value" id="live-repos">--</strong>
+            </div>
+            <div class="live-total-card">
+              <span class="live-total-label">Followers</span>
+              <strong class="live-total-value" id="live-followers">--</strong>
+            </div>
+            <div class="live-total-card">
+              <span class="live-total-label">Following</span>
+              <strong class="live-total-value" id="live-following">--</strong>
+            </div>
+            <div class="live-total-card">
+              <span class="live-total-label">Total Stars</span>
+              <strong class="live-total-value" id="live-stars">--</strong>
+            </div>
+            <div class="live-total-card">
+              <span class="live-total-label">Total Forks</span>
+              <strong class="live-total-value" id="live-forks">--</strong>
+            </div>
+          </div>
+        </div>
+
         <div class="metrics-col metrics-col-profile">
           <div class="metrics-avatar-frame">
             <img
@@ -356,13 +400,6 @@
             </div>
             <div class="recent-repos-list" id="gh-recent-repos"></div>
           </div>
-
-          <div class="metrics-panel">
-            <div class="metrics-panel-head">
-              <h4>Mastered Technologies &amp; Topics</h4>
-            </div>
-            <div class="mastered-topics-grid" id="gh-mastered-topics"></div>
-          </div>
         </div>
 
         <div class="metrics-col metrics-col-visuals">
@@ -377,6 +414,7 @@
                 alt="NANIPRABHAS1302 GitHub Contribution Streak"
                 class="metrics-embed-img"
                 loading="lazy"
+                onerror="this.style.display='none'"
                 data-hide-on-error
               />
             </div>
@@ -384,18 +422,28 @@
 
           <div class="metrics-panel">
             <div class="metrics-panel-head">
-              <h4>Contribution Activity Graph</h4>
-              <span class="metrics-sub-tag">30-Day Trend</span>
+              <h4>Mastered Technologies &amp; Topics</h4>
             </div>
-            <div class="metrics-card-img-wrap">
-              <img
-                src="https://github-readme-activity-graph.vercel.app/graph?username=NANIPRABHAS1302&bg_color=0d1117&color=EF4444&line=DC2626&point_color=FCA5A5&area=true&area_color=DC2626&title_color=F8FAFC&hide_border=true"
-                alt="NANIPRABHAS1302 GitHub Contribution Activity Graph"
-                class="metrics-embed-img"
-                loading="lazy"
-                data-hide-on-error
-              />
-            </div>
+            <div class="mastered-topics-grid" id="gh-mastered-topics"></div>
+          </div>
+        </div>
+
+        <!-- Embedded Live 3D GitHub Metrics Card (lowlighter/metrics SVG) -->
+        <div class="metrics-svg-card" id="gh-metrics-svg-card" aria-label="Live 3D GitHub Metrics SVG">
+          <div class="metrics-panel-head">
+            <h4>3D GitHub Metrics Overview</h4>
+            <span class="metrics-sub-tag">Auto-Refreshed Every 3h</span>
+          </div>
+          <div class="metrics-svg-frame">
+            <img
+              id="gh-metrics-svg"
+              src="https://raw.githubusercontent.com/NANIPRABHAS1302/NANIPRABHAS1302/main/github-metrics.svg"
+              alt="NANIPRABHAS1302 Live 3D GitHub Metrics Card"
+              class="metrics-svg-img"
+              loading="lazy"
+              onerror="this.style.display='none'"
+              data-hide-on-error
+            />
           </div>
         </div>
 
