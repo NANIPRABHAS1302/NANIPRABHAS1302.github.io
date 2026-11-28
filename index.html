@@ -29,7 +29,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Theme Pre-paint Script (prevents flash of wrong theme) -->
   <script>
@@ -67,8 +67,9 @@
   </script>
 
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/weather.css" />
   <script src="js/data.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <!-- Page Load Skeleton / Loader -->
@@ -187,26 +188,6 @@
           <canvas id="hero-particles" class="hero-particles" aria-hidden="true"></canvas>
           <div class="banner-overlay" aria-hidden="true"></div>
           <div class="banner-badges">
-            <div class="live-telemetry-pill" id="live-telemetry-pill" aria-live="polite" title="Live Bengaluru IST time & weather">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span id="weather-location" class="telemetry-loc">Bengaluru, IN</span>
-              <span class="telemetry-sep" aria-hidden="true">·</span>
-              <time id="live-clock" class="telemetry-clock">--:--:-- IST</time>
-              <span class="telemetry-sep" aria-hidden="true">·</span>
-              <span id="live-weather-icon" class="telemetry-icon" aria-hidden="true">🌤️</span>
-              <span id="live-weather-temp" class="telemetry-temp">--°C</span>
-              <span id="live-weather-meta" class="telemetry-meta">Loading weather...</span>
-              <button
-                type="button"
-                id="geo-weather-btn"
-                class="geo-weather-btn"
-                aria-pressed="false"
-                title="Optionally view weather for your browser location"
-              >
-                📍 My Weather
-              </button>
-            </div>
-
             <span class="live-visitor-pill" title="Live portfolio visits">
               <span class="pulse-dot" aria-hidden="true"></span>
               <span id="hero-visitor-count">--</span> views
@@ -297,6 +278,9 @@
               <span>Contact Me</span>
             </a>
           </div>
+
+          <!-- Phase 1: One UI-Inspired Live Weather + Time Card -->
+          <div id="oneui-weather-root" class="weather-hero-slot"></div>
         </div>
       </article>
     </section>
