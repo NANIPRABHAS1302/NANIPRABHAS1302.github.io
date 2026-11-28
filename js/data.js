@@ -20,6 +20,7 @@ window.PORTFOLIO_DATA = {
     degreeShort: "Pre-final year B.Tech CSE (AI & ML) · Graduating April 2027",
     availability: "Open to AI/ML & SWE Roles",
     avatarPath: "assets/profile.jpg",
+    mascotPath: "assets/mascot.png",
     resumePath: "assets/resume.pdf",
     links: {
       github: "https://github.com/NANIPRABHAS1302",

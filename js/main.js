@@ -3,6 +3,7 @@
  * Hydrates UI from window.PORTFOLIO_DATA and coordinates modular widgets.
  */
 import { initWeatherWidget } from "./weather.js";
+import { initGitHubSidebar } from "./sidebar.js";
 
 const DATA = window.PORTFOLIO_DATA;
 
@@ -1639,6 +1640,7 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
     setupVisitorCounter();
     setupMetricsRefreshControl();
     initWeatherWidget("oneui-weather-root");
+    initGitHubSidebar(DATA);
 
     const loader = document.getElementById("page-loader");
     if (loader) {
