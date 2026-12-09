@@ -1,0 +1,601 @@
+/* ==========================================================================
+   Applied AI Systems & MLOps Suite (v1.0.0)
+   Dark red-and-black shell that mirrors .metrics-shell / .arch-widget.
+   CLS guardrails: static markup, fixed SVG aspect-ratio boxes, no late-loading
+   media, and motion limited to transform/opacity/stroke-dashoffset.
+   ========================================================================== */
+
+/* Zero-CLS guarantee: do not translateY-shift the suite section on scroll reveal */
+#ai-suite.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+#ai-suite .section-kicker {
+  color: #b91c1c;
+}
+
+[data-theme="dark"] #ai-suite .section-kicker {
+  color: #f87171;
+}
+
+.ais-version-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 0.55rem;
+  padding: 0.16rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: #0d1117;
+  border: 1px solid #ef4444;
+  color: #fecaca;
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ais-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.4rem;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(220, 38, 38, 0.12), transparent 42%),
+    #0d1117;
+  color: #e6edf3;
+  border: 1px solid #30363d;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Suite Summary Strip ----------------------------------------------------- */
+.ais-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: #161b22;
+  border: 1px solid #21262d;
+}
+
+.ais-strip-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ais-release-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ais-release-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+  animation: aisDot 2s ease-out infinite;
+}
+
+@keyframes aisDot {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+  70% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.ais-strip-note {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #9da7b3;
+}
+
+.ais-totals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0;
+  flex: 1 1 520px;
+}
+
+.ais-total {
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: #0d1117;
+  border: 1px solid #21262d;
+  min-width: 0;
+}
+
+.ais-total dt {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9da7b3;
+}
+
+.ais-total dd {
+  margin: 0.1rem 0 0;
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card Grid ---------------------------------------------------------------- */
+.ais-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ais-grid > li {
+  grid-column: span 2;
+  display: flex;
+  min-width: 0;
+}
+
+.ais-grid > li.ais-wide {
+  grid-column: span 3;
+}
+
+.ais-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: var(--radius-md);
+  background: #0d1117;
+  border: 1px solid #30363d;
+  overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.ais-card:hover,
+.ais-card:focus-within {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35), 0 16px 32px -14px rgba(239, 68, 68, 0.35);
+  transform: translateY(-2px);
+}
+
+.ais-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.85rem;
+  background: #161b22;
+  border-bottom: 1px solid #21262d;
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.ais-card-index {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.ais-card-domain {
+  flex: 1;
+  min-width: 0;
+  color: #c9d1d9;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ais-tests-chip {
+  flex-shrink: 0;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: rgba(63, 185, 80, 0.12);
+  border: 1px solid rgba(63, 185, 80, 0.4);
+  color: #7ee787;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Fixed-ratio diagram box => zero layout shift regardless of load order */
+.ais-diagram {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 400 / 220;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(220, 38, 38, 0.1), transparent 46%),
+    radial-gradient(circle at 85% 85%, rgba(248, 113, 113, 0.06), transparent 50%),
+    #0d1117;
+  border-bottom: 1px solid #21262d;
+  overflow: hidden;
+}
+
+.ais-grid > li.ais-wide .ais-diagram svg {
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.ais-diagram svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ais-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+  padding: 1rem 1.05rem 1.1rem;
+}
+
+.ais-card-title {
+  margin: 0;
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.ais-card-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #c9d1d9;
+}
+
+.ais-card-desc code {
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.05rem 0.3rem;
+  border-radius: 5px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  color: #fecaca;
+  white-space: nowrap;
+}
+
+/* Quantified Metrics */
+.ais-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.ais-metric {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.05rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-left: 3px solid #ef4444;
+  min-width: 0;
+}
+
+.ais-metric dt {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: #9da7b3;
+}
+
+.ais-metric dd {
+  margin: 0;
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.ais-metric.is-hero dd {
+  color: #ff7b72;
+}
+
+/* Stack Badges */
+.ais-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ais-stack li {
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.38);
+  color: #fecaca;
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.ais-repo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: #f0f6fc;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.ais-repo-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.ais-repo-link:hover {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.16);
+  color: #ffffff;
+}
+
+.ais-repo-link:focus-visible {
+  outline: 2px solid #f87171;
+  outline-offset: 2px;
+}
+
+.ais-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Legend */
+.ais-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: #161b22;
+  border: 1px solid #21262d;
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 0.7rem;
+  color: #9da7b3;
+}
+
+.ais-legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ais-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ais-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  border: 1.5px solid currentColor;
+}
+
+/* ==========================================================================
+   Inline SVG Diagram Primitives
+   ========================================================================== */
+.ais-n {
+  fill: #161b22;
+  stroke: #484f58;
+  stroke-width: 1.5;
+}
+
+.ais-n--core { fill: #220c0f; stroke: #ef4444; }
+.ais-n--data { fill: #1f1606; stroke: #d29922; }
+.ais-n--ok { fill: #0b1f12; stroke: #3fb950; }
+.ais-n--warn { fill: #1f1606; stroke: #d29922; }
+.ais-n--deny { fill: #2a0c0c; stroke: #f85149; }
+
+.ais-t {
+  font-family: "Inter", var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: #f0f6fc;
+  text-anchor: middle;
+}
+
+.ais-t--mono {
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 9.5px;
+}
+
+.ais-s {
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 8.5px;
+  fill: #9da7b3;
+  text-anchor: middle;
+}
+
+.ais-s--hot { fill: #ff7b72; font-weight: 600; }
+.ais-s--ok { fill: #7ee787; font-weight: 600; }
+
+.ais-el {
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 8px;
+  fill: #8b949e;
+}
+
+.ais-lane {
+  font-family: "Fira Code", var(--font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: #6e7681;
+}
+
+.ais-lane-box {
+  fill: none;
+  stroke: #21262d;
+  stroke-dasharray: 3 4;
+}
+
+.ais-e {
+  fill: none;
+  stroke: #30363d;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ais-f {
+  fill: none;
+  stroke: #f87171;
+  stroke-width: 1.8;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: aisFlow 1.6s linear infinite;
+}
+
+.ais-f--warn { stroke: #e3b341; }
+.ais-f--ok { stroke: #56d364; }
+.ais-f--slow { animation-duration: 2.6s; }
+
+@keyframes aisFlow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+.ais-packet {
+  fill: #ff7b72;
+}
+
+.ais-packet--warn { fill: #e3b341; }
+.ais-packet--ok { fill: #56d364; }
+
+/* Sequential node pulse (opacity-only => compositor friendly) */
+.ais-glow {
+  fill: none;
+  stroke: #ef4444;
+  stroke-width: 3;
+  opacity: 0;
+  animation: aisPulse 4.8s ease-in-out infinite;
+}
+
+.ais-glow--d1 { animation-delay: 0.8s; }
+.ais-glow--d2 { animation-delay: 1.6s; }
+.ais-glow--d3 { animation-delay: 2.4s; }
+.ais-glow--d4 { animation-delay: 3.2s; }
+
+@keyframes aisPulse {
+  0%, 100% { opacity: 0; }
+  12% { opacity: 0.85; }
+  30% { opacity: 0; }
+}
+
+.ais-card.is-paused .ais-f,
+.ais-card.is-paused .ais-glow,
+body.recruiter-mode .ais-release-dot {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .ais-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ais-grid > li,
+  .ais-grid > li.ais-wide {
+    grid-column: span 1;
+  }
+
+  .ais-grid > li.ais-wide:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .ais-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ais-shell {
+    padding: 0.85rem;
+  }
+
+  .ais-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ais-grid > li.ais-wide:last-child {
+    grid-column: auto;
+  }
+
+  .ais-version-chip {
+    margin: 0.35rem 0 0;
+  }
+
+  .ais-totals {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ais-f,
+  .ais-glow,
+  .ais-release-dot {
+    animation: none !important;
+  }
+
+  .ais-packet {
+    display: none;
+  }
+
+  .ais-card:hover,
+  .ais-card:focus-within {
+    transform: none;
+  }
+}

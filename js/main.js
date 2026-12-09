@@ -1754,6 +1754,7 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
         category: "Research",
         href: r.paperPageUrl || "#research"
       })),
+      { label: "Jump to Applied AI Systems & MLOps Suite (v1.0.0)", category: "Section", href: "#ai-suite" },
       { label: "Jump to GitHub Engineering Metrics", category: "Section", href: "#metrics" },
       { label: "Jump to Skills & Proficiencies", category: "Section", href: "#skills" },
       { label: "Jump to Contact Form", category: "Section", href: "#contact" },
