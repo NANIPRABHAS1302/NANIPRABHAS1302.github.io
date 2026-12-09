@@ -76,7 +76,9 @@
   <link rel="stylesheet" href="css/weather.css" />
   <link rel="stylesheet" href="css/sidebar.css" />
   <link rel="stylesheet" href="css/architecture.css" />
+  <link rel="stylesheet" href="css/ai-suite.css" />
   <script src="js/data.js" defer></script>
+  <script src="js/ai-suite.js" defer></script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body class="has-gh-sidebar">
@@ -197,6 +199,7 @@
         <li><a href="#skills" class="drawer-link">Skills</a></li>
         <li><a href="#domains" class="drawer-link">Domains of Work</a></li>
         <li><a href="#projects" class="drawer-link">Projects</a></li>
+        <li><a href="#ai-suite" class="drawer-link">AI Systems &amp; MLOps Suite</a></li>
         <li><a href="#experience" class="drawer-link">Experience &amp; Education</a></li>
         <li><a href="#research" class="drawer-link">Research &amp; Publications</a></li>
         <li><a href="#certifications" class="drawer-link">Certifications &amp; Awards</a></li>
@@ -626,6 +629,549 @@
       </div>
 
       <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <!-- 5.5 Applied AI Systems & MLOps Suite (v1.0.0) — static markup, fixed-ratio inline SVGs (zero CLS) -->
+    <section id="ai-suite" class="section container reveal" aria-labelledby="ai-suite-title">
+      <div class="section-header section-header-row">
+        <div>
+          <span class="section-kicker">Production-Grade Agents &amp; MLOps</span>
+          <h2 class="section-title" id="ai-suite-title">Applied AI Systems &amp; MLOps Suite <span class="ais-version-chip">v1.0.0</span></h2>
+          <p class="section-subtitle">Five tested, open-source systems spanning permission-gated agent tooling, hybrid browser automation, evaluation benchmarking, real-time fraud MLOps, and live multimodal coaching.</p>
+        </div>
+        <a href="https://github.com/NANIPRABHAS1302?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <span>Browse All Repositories</span>
+        </a>
+      </div>
+
+      <div class="ais-shell">
+        <div class="ais-strip">
+          <div class="ais-strip-status">
+            <span class="ais-release-pill"><span class="ais-release-dot" aria-hidden="true"></span>RELEASE v1.0.0</span>
+            <span class="ais-strip-note">5 repositories · Python · FastAPI · LightGBM · Next.js 15</span>
+          </div>
+          <dl class="ais-totals" aria-label="Suite totals">
+            <div class="ais-total"><dt>Systems</dt><dd>5</dd></div>
+            <div class="ais-total"><dt>Automated Tests</dt><dd>160</dd></div>
+            <div class="ais-total"><dt>Fastest Inference</dt><dd>0.181 ms</dd></div>
+            <div class="ais-total"><dt>Cost Reduction</dt><dd>431×</dd></div>
+          </dl>
+        </div>
+
+        <ul class="ais-grid" aria-label="Applied AI systems">
+          <!-- 01 · mcp-dev-orchestrator -->
+          <li>
+            <article class="ais-card" aria-labelledby="ais1-title">
+              <header class="ais-card-head">
+                <span class="ais-card-index">01</span>
+                <span class="ais-card-domain">Agent Governance</span>
+                <span class="ais-tests-chip">46 tests</span>
+              </header>
+              <figure class="ais-diagram">
+                <svg viewBox="0 0 400 220" width="400" height="220" role="img" aria-labelledby="ais1-svg-title ais1-svg-desc" focusable="false">
+                  <title id="ais1-svg-title">mcp-dev-orchestrator architecture</title>
+                  <desc id="ais1-svg-desc">An AI agent calls the MCP v2 server; every tool call passes a policy gate that returns ALLOW, REQUIRE_APPROVAL routed to the FastAPI console, or DENY. All decisions are appended to an immutable SQLite audit log.</desc>
+                  <defs>
+                    <marker id="ais1-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.5 L8.5 5 L0 8.5z" fill="#6e7681"/></marker>
+                  </defs>
+                  <g class="ais-edges">
+                    <path class="ais-e" d="M88 110 H104" marker-end="url(#ais1-arw)"/>
+                    <path class="ais-f" id="ais1-p1" d="M88 110 H104"/>
+                    <path class="ais-e" d="M194 110 H204" marker-end="url(#ais1-arw)"/>
+                    <path class="ais-f" id="ais1-p2" d="M194 110 H204"/>
+                    <path class="ais-e" d="M238 78 V38 H290" marker-end="url(#ais1-arw)"/>
+                    <path class="ais-f ais-f--ok" id="ais1-p3" d="M238 78 V38 H290"/>
+                    <path class="ais-e" d="M270 110 H290" marker-end="url(#ais1-arw)"/>
+                    <path class="ais-f ais-f--warn" id="ais1-p4" d="M270 110 H290"/>
+                    <path class="ais-e" d="M270 110 H280 V182 H290" marker-end="url(#ais1-arw)"/>
+                    <path class="ais-f" id="ais1-p5" d="M270 110 H280 V182 H290"/>
+                    <path class="ais-e" d="M150 132 V167" marker-end="url(#ais1-arw)"/>
+                    <path class="ais-f ais-f--slow" id="ais1-p6" d="M150 132 V167"/>
+                    <path class="ais-e" d="M238 142 V167" marker-end="url(#ais1-arw)"/>
+                    <path class="ais-f ais-f--slow" id="ais1-p7" d="M238 142 V167"/>
+                    <text class="ais-el" x="155" y="154">append</text>
+                  </g>
+                  <g class="ais-nodes">
+                    <rect class="ais-n" x="8" y="88" width="80" height="44" rx="9"/>
+                    <text class="ais-t" x="48" y="107">AI Agent</text>
+                    <text class="ais-s" x="48" y="120">MCP client</text>
+
+                    <rect class="ais-n ais-n--core" x="106" y="88" width="88" height="44" rx="9"/>
+                    <rect class="ais-glow" x="106" y="88" width="88" height="44" rx="9"/>
+                    <text class="ais-t" x="150" y="107">MCP v2 Server</text>
+                    <text class="ais-s" x="150" y="120">tools/call</text>
+
+                    <polygon class="ais-n ais-n--core" points="238,78 270,110 238,142 206,110"/>
+                    <polygon class="ais-glow ais-glow--d1" points="238,78 270,110 238,142 206,110"/>
+                    <text class="ais-t" x="238" y="109">Policy</text>
+                    <text class="ais-s" x="238" y="121">gate</text>
+
+                    <rect class="ais-n ais-n--ok" x="292" y="18" width="100" height="40" rx="9"/>
+                    <text class="ais-t ais-t--mono" x="342" y="35">ALLOW</text>
+                    <text class="ais-s ais-s--ok" x="342" y="48">execute tool</text>
+
+                    <rect class="ais-n ais-n--warn" x="292" y="90" width="100" height="40" rx="9"/>
+                    <rect class="ais-glow ais-glow--d2" x="292" y="90" width="100" height="40" rx="9"/>
+                    <text class="ais-t ais-t--mono" x="342" y="107" style="font-size:8.4px">REQUIRE_APPROVAL</text>
+                    <text class="ais-s" x="342" y="120">FastAPI console</text>
+
+                    <rect class="ais-n ais-n--deny" x="292" y="162" width="100" height="40" rx="9"/>
+                    <text class="ais-t ais-t--mono" x="342" y="179">DENY</text>
+                    <text class="ais-s ais-s--hot" x="342" y="192">blocked · logged</text>
+
+                    <path class="ais-n ais-n--data" d="M100 175 V203 A75 6 0 0 0 250 203 V175"/>
+                    <ellipse class="ais-n ais-n--data" cx="175" cy="175" rx="75" ry="6"/>
+                    <rect class="ais-glow ais-glow--d3" x="100" y="169" width="150" height="40" rx="9"/>
+                    <text class="ais-t" x="175" y="193">SQLite audit log</text>
+                    <text class="ais-s" x="175" y="204">append-only · immutable</text>
+                  </g>
+                  <g class="ais-packets" aria-hidden="true">
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.2s"><mpath href="#ais1-p1"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.7s"><mpath href="#ais1-p2"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--ok" r="2.8"><animateMotion dur="2.2s" repeatCount="indefinite" begin="-0.4s"><mpath href="#ais1-p3"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.8"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-1.1s"><mpath href="#ais1-p4"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.5s"><mpath href="#ais1-p5"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.4"><animateMotion dur="2s" repeatCount="indefinite" begin="-0.9s"><mpath href="#ais1-p6"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.4"><animateMotion dur="2s" repeatCount="indefinite" begin="-0.3s"><mpath href="#ais1-p7"/></animateMotion></circle>
+                  </g>
+                </svg>
+              </figure>
+              <div class="ais-card-body">
+                <h3 class="ais-card-title" id="ais1-title">mcp-dev-orchestrator</h3>
+                <p class="ais-card-desc">Permission-gated MCP v2 server with a FastAPI control plane. Every tool call resolves to <code>ALLOW</code>, <code>REQUIRE_APPROVAL</code>, or <code>DENY</code> and is written to an immutable SQLite audit log.</p>
+                <dl class="ais-metrics">
+                  <div class="ais-metric is-hero"><dt>Automated tests</dt><dd>46</dd></div>
+                  <div class="ais-metric"><dt>Policy verdict tiers</dt><dd>3</dd></div>
+                  <div class="ais-metric"><dt>Protocol</dt><dd>MCP v2</dd></div>
+                  <div class="ais-metric"><dt>SQLite audit trail</dt><dd>Immutable</dd></div>
+                </dl>
+                <ul class="ais-stack" aria-label="Tech stack">
+                  <li>Python</li><li>MCP SDK v2</li><li>FastAPI</li><li>SQLite</li>
+                </ul>
+                <a class="ais-repo-link" href="https://github.com/NANIPRABHAS1302/mcp-dev-orchestrator" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span>View on GitHub<span class="ais-sr"> (mcp-dev-orchestrator, opens in a new tab)</span></span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <!-- 02 · hybrid-browser-agent -->
+          <li>
+            <article class="ais-card" aria-labelledby="ais2-title">
+              <header class="ais-card-head">
+                <span class="ais-card-index">02</span>
+                <span class="ais-card-domain">Browser Automation</span>
+                <span class="ais-tests-chip">40 tests</span>
+              </header>
+              <figure class="ais-diagram">
+                <svg viewBox="0 0 400 220" width="400" height="220" role="img" aria-labelledby="ais2-svg-title ais2-svg-desc" focusable="false">
+                  <title id="ais2-svg-title">hybrid-browser-agent architecture</title>
+                  <desc id="ais2-svg-desc">A task enters the FastAPI agent loop, which routes perception DOM-first through Playwright aria_snapshot, falling back to a vision screenshot path when the DOM is ambiguous. Risky actions pass a human-in-the-loop gate that pauses and resumes the run, with state checkpointed in SQLite.</desc>
+                  <defs>
+                    <marker id="ais2-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.5 L8.5 5 L0 8.5z" fill="#6e7681"/></marker>
+                  </defs>
+                  <g class="ais-edges">
+                    <path class="ais-e" d="M74 52 H88" marker-end="url(#ais2-arw)"/>
+                    <path class="ais-f" id="ais2-p1" d="M74 52 H88"/>
+                    <path class="ais-e" d="M182 52 H198" marker-end="url(#ais2-arw)"/>
+                    <path class="ais-f" id="ais2-p2" d="M182 52 H198"/>
+                    <path class="ais-e" d="M256 52 H270" marker-end="url(#ais2-arw)"/>
+                    <path class="ais-f" id="ais2-p3" d="M256 52 H270"/>
+                    <path class="ais-e" d="M228 80 V138" marker-end="url(#ais2-arw)"/>
+                    <path class="ais-f ais-f--warn" id="ais2-p4" d="M228 80 V138"/>
+                    <path class="ais-e" d="M332 72 V138" marker-end="url(#ais2-arw)"/>
+                    <path class="ais-f" id="ais2-p5" d="M332 72 V138"/>
+                    <path class="ais-e" d="M262 160 H284" marker-end="url(#ais2-arw)"/>
+                    <path class="ais-f ais-f--warn" id="ais2-p6" d="M262 160 H284"/>
+                    <path class="ais-e" d="M339 180 V202 H136 V76" marker-end="url(#ais2-arw)"/>
+                    <path class="ais-f ais-f--warn ais-f--slow" id="ais2-p7" d="M339 180 V202 H136 V76"/>
+                    <path class="ais-e" d="M96 74 V139" marker-end="url(#ais2-arw)"/>
+                    <path class="ais-f ais-f--slow" id="ais2-p8" d="M96 74 V139"/>
+                    <text class="ais-el" x="233" y="112">✗ ambiguous</text>
+                    <text class="ais-el" x="337" y="108">risky → pause</text>
+                    <text class="ais-el" x="91" y="110" text-anchor="end">persist</text>
+                    <text class="ais-el" x="238" y="215" text-anchor="middle">resume → act → observe</text>
+                  </g>
+                  <g class="ais-nodes">
+                    <rect class="ais-n" x="8" y="34" width="66" height="36" rx="18"/>
+                    <text class="ais-t" x="41" y="50">Task</text>
+                    <text class="ais-s" x="41" y="62">goal</text>
+
+                    <rect class="ais-n ais-n--core" x="90" y="30" width="92" height="44" rx="9"/>
+                    <rect class="ais-glow" x="90" y="30" width="92" height="44" rx="9"/>
+                    <text class="ais-t" x="136" y="49">Agent Loop</text>
+                    <text class="ais-s" x="136" y="62">FastAPI</text>
+
+                    <polygon class="ais-n ais-n--core" points="228,24 256,52 228,80 200,52"/>
+                    <polygon class="ais-glow ais-glow--d1" points="228,24 256,52 228,80 200,52"/>
+                    <text class="ais-t" x="228" y="51">Route</text>
+                    <text class="ais-s" x="228" y="63">DOM?</text>
+
+                    <rect class="ais-n ais-n--core" x="272" y="32" width="120" height="40" rx="9"/>
+                    <rect class="ais-glow ais-glow--d2" x="272" y="32" width="120" height="40" rx="9"/>
+                    <text class="ais-t ais-t--mono" x="332" y="49">aria_snapshot()</text>
+                    <text class="ais-s ais-s--hot" x="332" y="62">DOM-first · primary</text>
+
+                    <rect class="ais-n ais-n--warn" x="162" y="140" width="100" height="40" rx="9"/>
+                    <text class="ais-t" x="212" y="157">Vision fallback</text>
+                    <text class="ais-s" x="212" y="170">screenshot path</text>
+
+                    <rect class="ais-n ais-n--deny" x="286" y="140" width="106" height="40" rx="9"/>
+                    <rect class="ais-glow ais-glow--d3" x="286" y="140" width="106" height="40" rx="9"/>
+                    <text class="ais-t" x="339" y="157">HITL Gate</text>
+                    <text class="ais-s" x="339" y="170">pause · resume</text>
+
+                    <path class="ais-n ais-n--data" d="M12 146 V172 A46 5 0 0 0 104 172 V146"/>
+                    <ellipse class="ais-n ais-n--data" cx="58" cy="146" rx="46" ry="5"/>
+                    <text class="ais-t" x="58" y="163">SQLite</text>
+                    <text class="ais-s" x="58" y="174">run state</text>
+                  </g>
+                  <g class="ais-packets" aria-hidden="true">
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1.2s" repeatCount="indefinite" begin="-0.3s"><mpath href="#ais2-p1"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1.2s" repeatCount="indefinite" begin="-0.8s"><mpath href="#ais2-p2"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1.2s" repeatCount="indefinite" begin="-0.5s"><mpath href="#ais2-p3"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.8"><animateMotion dur="2s" repeatCount="indefinite" begin="-1.2s"><mpath href="#ais2-p4"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="2s" repeatCount="indefinite" begin="-0.4s"><mpath href="#ais2-p5"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.8"><animateMotion dur="1.3s" repeatCount="indefinite" begin="-0.6s"><mpath href="#ais2-p6"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.8"><animateMotion dur="4.2s" repeatCount="indefinite" begin="-1.8s"><mpath href="#ais2-p7"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.4"><animateMotion dur="2.2s" repeatCount="indefinite" begin="-0.9s"><mpath href="#ais2-p8"/></animateMotion></circle>
+                  </g>
+                </svg>
+              </figure>
+              <div class="ais-card-body">
+                <h3 class="ais-card-title" id="ais2-title">hybrid-browser-agent</h3>
+                <p class="ais-card-desc">DOM-first browser agent built on Playwright 1.65 <code>aria_snapshot()</code>, with a Vision fallback for ambiguous pages and human-in-the-loop pause/resume gates before risky actions.</p>
+                <dl class="ais-metrics">
+                  <div class="ais-metric is-hero"><dt>Automated tests</dt><dd>40</dd></div>
+                  <div class="ais-metric"><dt>Perception via aria_snapshot()</dt><dd>DOM-first</dd></div>
+                  <div class="ais-metric"><dt>Ambiguity recovery</dt><dd>Vision</dd></div>
+                  <div class="ais-metric"><dt>Pause / resume gates</dt><dd>HITL</dd></div>
+                </dl>
+                <ul class="ais-stack" aria-label="Tech stack">
+                  <li>Python</li><li>Playwright</li><li>FastAPI</li><li>SQLite</li>
+                </ul>
+                <a class="ais-repo-link" href="https://github.com/NANIPRABHAS1302/hybrid-browser-agent" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span>View on GitHub<span class="ais-sr"> (hybrid-browser-agent, opens in a new tab)</span></span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <!-- 03 · rag-vs-ml-bench -->
+          <li>
+            <article class="ais-card" aria-labelledby="ais3-title">
+              <header class="ais-card-head">
+                <span class="ais-card-index">03</span>
+                <span class="ais-card-domain">Evaluation Benchmark</span>
+                <span class="ais-tests-chip">24 tests</span>
+              </header>
+              <figure class="ais-diagram">
+                <svg viewBox="0 0 400 220" width="400" height="220" role="img" aria-labelledby="ais3-svg-title ais3-svg-desc" focusable="false">
+                  <title id="ais3-svg-title">rag-vs-ml-bench architecture</title>
+                  <desc id="ais3-svg-desc">A labelled query set feeds two lanes: a RAG lane using ChromaDB retrieval and an LLM answer at 90.0 percent accuracy, and a classical ML lane using tabular features and LightGBM at 96.7 percent accuracy. An evaluation harness compares accuracy, p50 latency and cost per thousand queries, reporting 2.1 times faster p50 and 431 times lower cost, rendered in a Next.js 15 results UI.</desc>
+                  <defs>
+                    <marker id="ais3-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.5 L8.5 5 L0 8.5z" fill="#6e7681"/></marker>
+                  </defs>
+                  <rect class="ais-lane-box" x="92" y="14" width="206" height="70" rx="8"/>
+                  <text class="ais-lane" x="100" y="26">RAG LANE</text>
+                  <rect class="ais-lane-box" x="92" y="134" width="206" height="70" rx="8"/>
+                  <text class="ais-lane" x="100" y="146">ML LANE</text>
+                  <text class="ais-s ais-s--hot" x="351" y="36">2.1× faster p50</text>
+                  <text class="ais-s ais-s--hot" x="351" y="50">431× lower $/1k</text>
+                  <g class="ais-edges">
+                    <path class="ais-e" d="M78 106 H86 V54 H98" marker-end="url(#ais3-arw)"/>
+                    <path class="ais-f ais-f--warn" id="ais3-p1" d="M78 106 H86 V54 H98"/>
+                    <path class="ais-e" d="M78 122 H86 V174 H98" marker-end="url(#ais3-arw)"/>
+                    <path class="ais-f" id="ais3-p2" d="M78 122 H86 V174 H98"/>
+                    <path class="ais-e" d="M188 54 H200" marker-end="url(#ais3-arw)"/>
+                    <path class="ais-f ais-f--warn" id="ais3-p3" d="M188 54 H200"/>
+                    <path class="ais-e" d="M188 174 H200" marker-end="url(#ais3-arw)"/>
+                    <path class="ais-f" id="ais3-p4" d="M188 174 H200"/>
+                    <path class="ais-e" d="M290 54 H300 V100 H306" marker-end="url(#ais3-arw)"/>
+                    <path class="ais-f ais-f--warn" id="ais3-p5" d="M290 54 H300 V100 H306"/>
+                    <path class="ais-e" d="M290 174 H300 V118 H306" marker-end="url(#ais3-arw)"/>
+                    <path class="ais-f" id="ais3-p6" d="M290 174 H300 V118 H306"/>
+                    <path class="ais-e" d="M351 134 V162" marker-end="url(#ais3-arw)"/>
+                    <path class="ais-f ais-f--slow" id="ais3-p7" d="M351 134 V162"/>
+                    <text class="ais-el" x="356" y="151">report</text>
+                  </g>
+                  <g class="ais-nodes">
+                    <rect class="ais-n" x="8" y="94" width="70" height="40" rx="20"/>
+                    <text class="ais-t" x="43" y="111">Query set</text>
+                    <text class="ais-s" x="43" y="124">labelled</text>
+
+                    <path class="ais-n ais-n--data" d="M100 40 V68 A44 5 0 0 0 188 68 V40"/>
+                    <ellipse class="ais-n ais-n--data" cx="144" cy="40" rx="44" ry="5"/>
+                    <text class="ais-t" x="144" y="57">ChromaDB</text>
+                    <text class="ais-s" x="144" y="68">embed · retrieve</text>
+
+                    <rect class="ais-n" x="202" y="34" width="88" height="40" rx="9"/>
+                    <text class="ais-t" x="246" y="51">LLM answer</text>
+                    <text class="ais-s" x="246" y="64">RAG · 90.0%</text>
+
+                    <rect class="ais-n" x="100" y="154" width="88" height="40" rx="9"/>
+                    <text class="ais-t" x="144" y="171">Features</text>
+                    <text class="ais-s" x="144" y="184">tabular</text>
+
+                    <rect class="ais-n ais-n--core" x="202" y="154" width="88" height="40" rx="9"/>
+                    <rect class="ais-glow ais-glow--d1" x="202" y="154" width="88" height="40" rx="9"/>
+                    <text class="ais-t" x="246" y="171">LightGBM</text>
+                    <text class="ais-s ais-s--hot" x="246" y="184">96.7% acc</text>
+
+                    <rect class="ais-n ais-n--core" x="308" y="84" width="86" height="50" rx="9"/>
+                    <rect class="ais-glow ais-glow--d2" x="308" y="84" width="86" height="50" rx="9"/>
+                    <text class="ais-t" x="351" y="103">Eval harness</text>
+                    <text class="ais-s" x="351" y="115">acc · p50</text>
+                    <text class="ais-s" x="351" y="126">$ / 1k queries</text>
+
+                    <rect class="ais-n" x="308" y="164" width="86" height="36" rx="9"/>
+                    <text class="ais-t" x="351" y="180">Next.js 15</text>
+                    <text class="ais-s" x="351" y="192">results UI</text>
+                  </g>
+                  <g class="ais-packets" aria-hidden="true">
+                    <circle class="ais-packet ais-packet--warn" r="2.8"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.6s"><mpath href="#ais3-p1"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.2s"><mpath href="#ais3-p2"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.8"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.4s"><mpath href="#ais3-p3"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1.1s" repeatCount="indefinite" begin="-0.5s"><mpath href="#ais3-p4"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.8"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1s"><mpath href="#ais3-p5"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.7s"><mpath href="#ais3-p6"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.4"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-0.4s"><mpath href="#ais3-p7"/></animateMotion></circle>
+                  </g>
+                </svg>
+              </figure>
+              <div class="ais-card-body">
+                <h3 class="ais-card-title" id="ais3-title">rag-vs-ml-bench</h3>
+                <p class="ais-card-desc">Head-to-head evaluation harness pitting RAG against classical ML on the same labelled queries. LightGBM reached 96.7% accuracy vs. 90.0% for RAG, at a fraction of the latency and cost.</p>
+                <dl class="ais-metrics">
+                  <div class="ais-metric is-hero"><dt>LightGBM accuracy (RAG: 90.0%)</dt><dd>96.7%</dd></div>
+                  <div class="ais-metric"><dt>Faster p50 latency</dt><dd>2.1×</dd></div>
+                  <div class="ais-metric"><dt>Lower cost per 1k queries</dt><dd>431×</dd></div>
+                  <div class="ais-metric"><dt>Automated tests</dt><dd>24</dd></div>
+                </dl>
+                <ul class="ais-stack" aria-label="Tech stack">
+                  <li>Python</li><li>LightGBM</li><li>ChromaDB</li><li>Next.js 15</li>
+                </ul>
+                <a class="ais-repo-link" href="https://github.com/NANIPRABHAS1302/rag-vs-ml-bench" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span>View on GitHub<span class="ais-sr"> (rag-vs-ml-bench, opens in a new tab)</span></span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <!-- 04 · streamguard-mlops -->
+          <li class="ais-wide">
+            <article class="ais-card" aria-labelledby="ais4-title">
+              <header class="ais-card-head">
+                <span class="ais-card-index">04</span>
+                <span class="ais-card-domain">Real-Time MLOps</span>
+                <span class="ais-tests-chip">24 tests</span>
+              </header>
+              <figure class="ais-diagram">
+                <svg viewBox="0 0 400 220" width="400" height="220" role="img" aria-labelledby="ais4-svg-title ais4-svg-desc" focusable="false">
+                  <title id="ais4-svg-title">streamguard-mlops architecture</title>
+                  <desc id="ais4-svg-desc">A transaction stream is ingested by FastAPI over WebSockets and scored by LightGBM in 0.181 milliseconds. Transactions above the risk threshold raise a fraud alert with a 25 percentage point recall lift. A live PSI and KS drift monitor watches incoming features and can trigger retraining. Both feed a WebSocket live dashboard showing a 10.2 percent reduction in expected loss.</desc>
+                  <defs>
+                    <marker id="ais4-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.5 L8.5 5 L0 8.5z" fill="#6e7681"/></marker>
+                  </defs>
+                  <g class="ais-edges">
+                    <path class="ais-e" d="M76 60 H90" marker-end="url(#ais4-arw)"/>
+                    <path class="ais-f" id="ais4-p1" d="M76 60 H90"/>
+                    <path class="ais-e" d="M178 60 H192" marker-end="url(#ais4-arw)"/>
+                    <path class="ais-f" id="ais4-p2" d="M178 60 H192"/>
+                    <path class="ais-e" d="M284 60 H306" marker-end="url(#ais4-arw)"/>
+                    <path class="ais-f" id="ais4-p3" d="M284 60 H306"/>
+                    <path class="ais-e" d="M336 88 V116" marker-end="url(#ais4-arw)"/>
+                    <path class="ais-f" id="ais4-p4" d="M336 88 V116"/>
+                    <path class="ais-e" d="M135 82 V116" marker-end="url(#ais4-arw)"/>
+                    <path class="ais-f ais-f--warn" id="ais4-p5" d="M135 82 V116"/>
+                    <path class="ais-e" d="M202 136 H239 V84" marker-end="url(#ais4-arw)"/>
+                    <path class="ais-f ais-f--warn ais-f--slow" id="ais4-p6" d="M202 136 H239 V84"/>
+                    <path class="ais-e" d="M147 154 V176" marker-end="url(#ais4-arw)"/>
+                    <path class="ais-f ais-f--warn" id="ais4-p7" d="M147 154 V176"/>
+                    <path class="ais-e" d="M340 154 V176" marker-end="url(#ais4-arw)"/>
+                    <path class="ais-f" id="ais4-p8" d="M340 154 V176"/>
+                    <text class="ais-el" x="341" y="105">≥ τ</text>
+                    <text class="ais-el" x="140" y="103">features</text>
+                    <text class="ais-el" x="244" y="112">retrain</text>
+                  </g>
+                  <g class="ais-nodes">
+                    <rect class="ais-n" x="8" y="40" width="68" height="40" rx="20"/>
+                    <text class="ais-t" x="42" y="57">Tx stream</text>
+                    <text class="ais-s" x="42" y="70">events</text>
+
+                    <rect class="ais-n" x="92" y="38" width="86" height="44" rx="9"/>
+                    <text class="ais-t" x="135" y="57">FastAPI</text>
+                    <text class="ais-s" x="135" y="70">WS ingest</text>
+
+                    <rect class="ais-n ais-n--core" x="194" y="38" width="90" height="44" rx="9"/>
+                    <rect class="ais-glow" x="194" y="38" width="90" height="44" rx="9"/>
+                    <text class="ais-t" x="239" y="57">LightGBM</text>
+                    <text class="ais-s ais-s--hot" x="239" y="70">0.181 ms</text>
+
+                    <polygon class="ais-n ais-n--core" points="336,32 364,60 336,88 308,60"/>
+                    <polygon class="ais-glow ais-glow--d1" points="336,32 364,60 336,88 308,60"/>
+                    <text class="ais-t ais-t--mono" x="336" y="63">risk≥τ</text>
+
+                    <rect class="ais-n ais-n--deny" x="290" y="118" width="100" height="36" rx="9"/>
+                    <rect class="ais-glow ais-glow--d2" x="290" y="118" width="100" height="36" rx="9"/>
+                    <text class="ais-t" x="340" y="133">Fraud alert</text>
+                    <text class="ais-s ais-s--hot" x="340" y="146">+25 pp recall</text>
+
+                    <rect class="ais-n ais-n--warn" x="92" y="118" width="110" height="36" rx="9"/>
+                    <rect class="ais-glow ais-glow--d3" x="92" y="118" width="110" height="36" rx="9"/>
+                    <text class="ais-t" x="147" y="133">Drift monitor</text>
+                    <text class="ais-s" x="147" y="146">PSI · KS live</text>
+
+                    <rect class="ais-n" x="92" y="178" width="298" height="34" rx="9"/>
+                    <rect class="ais-glow ais-glow--d4" x="92" y="178" width="298" height="34" rx="9"/>
+                    <text class="ais-t" x="241" y="193">WebSocket live dashboard</text>
+                    <text class="ais-s ais-s--hot" x="241" y="205">−10.2% expected loss</text>
+                  </g>
+                  <g class="ais-packets" aria-hidden="true">
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="0.9s" repeatCount="indefinite" begin="-0.1s"><mpath href="#ais4-p1"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="0.9s" repeatCount="indefinite" begin="-0.4s"><mpath href="#ais4-p2"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1.1s" repeatCount="indefinite" begin="-0.6s"><mpath href="#ais4-p3"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.3s"><mpath href="#ais4-p4"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.8"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.9s"><mpath href="#ais4-p5"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.8"><animateMotion dur="3s" repeatCount="indefinite" begin="-1.2s"><mpath href="#ais4-p6"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.4"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.5s"><mpath href="#ais4-p7"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.4"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-1s"><mpath href="#ais4-p8"/></animateMotion></circle>
+                  </g>
+                </svg>
+              </figure>
+              <div class="ais-card-body">
+                <h3 class="ais-card-title" id="ais4-title">streamguard-mlops</h3>
+                <p class="ais-card-desc">Real-time fraud scoring pipeline streaming over WebSockets, with live PSI/KS drift detection on incoming features and retrain signalling back to the LightGBM scorer.</p>
+                <dl class="ais-metrics">
+                  <div class="ais-metric is-hero"><dt>Inference latency</dt><dd>0.181 ms</dd></div>
+                  <div class="ais-metric"><dt>Recall lift</dt><dd>+25 pp</dd></div>
+                  <div class="ais-metric"><dt>Expected loss</dt><dd>−10.2%</dd></div>
+                  <div class="ais-metric"><dt>Automated tests</dt><dd>24</dd></div>
+                </dl>
+                <ul class="ais-stack" aria-label="Tech stack">
+                  <li>Python</li><li>LightGBM</li><li>FastAPI</li><li>WebSockets</li>
+                </ul>
+                <a class="ais-repo-link" href="https://github.com/NANIPRABHAS1302/streamguard-mlops" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span>View on GitHub<span class="ais-sr"> (streamguard-mlops, opens in a new tab)</span></span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <!-- 05 · live-multimodal-coach -->
+          <li class="ais-wide">
+            <article class="ais-card" aria-labelledby="ais5-title">
+              <header class="ais-card-head">
+                <span class="ais-card-index">05</span>
+                <span class="ais-card-domain">Multimodal Realtime</span>
+                <span class="ais-tests-chip">26 tests</span>
+              </header>
+              <figure class="ais-diagram">
+                <svg viewBox="0 0 400 220" width="400" height="220" role="img" aria-labelledby="ais5-svg-title ais5-svg-desc" focusable="false">
+                  <title id="ais5-svg-title">live-multimodal-coach architecture</title>
+                  <desc id="ais5-svg-desc">Voice, code editor and whiteboard inputs stream into a Next.js 15 TypeScript studio, which holds a bidirectional WebSocket to a FastAPI coach engine. Feedback returns in under 250 milliseconds, while the engine emits live rubric telemetry and persists sessions in SQLite.</desc>
+                  <defs>
+                    <marker id="ais5-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.5 L8.5 5 L0 8.5z" fill="#6e7681"/></marker>
+                  </defs>
+                  <g class="ais-edges">
+                    <path class="ais-e" d="M84 37 H94 V100 H102" marker-end="url(#ais5-arw)"/>
+                    <path class="ais-f" id="ais5-p1" d="M84 37 H94 V100 H102"/>
+                    <path class="ais-e" d="M84 110 H102" marker-end="url(#ais5-arw)"/>
+                    <path class="ais-f" id="ais5-p2" d="M84 110 H102"/>
+                    <path class="ais-e" d="M84 183 H94 V120 H102" marker-end="url(#ais5-arw)"/>
+                    <path class="ais-f" id="ais5-p3" d="M84 183 H94 V120 H102"/>
+                    <path class="ais-e" d="M190 100 H226" marker-end="url(#ais5-arw)"/>
+                    <path class="ais-f" id="ais5-p4" d="M190 100 H226"/>
+                    <path class="ais-e" d="M228 122 H192" marker-end="url(#ais5-arw)"/>
+                    <path class="ais-f" id="ais5-p5" d="M228 122 H192"/>
+                    <path class="ais-e" d="M300 84 V42 H324" marker-end="url(#ais5-arw)"/>
+                    <path class="ais-f ais-f--ok" id="ais5-p6" d="M300 84 V42 H324"/>
+                    <path class="ais-e" d="M300 136 V176 H324" marker-end="url(#ais5-arw)"/>
+                    <path class="ais-f ais-f--warn ais-f--slow" id="ais5-p7" d="M300 136 V176 H324"/>
+                    <text class="ais-el" x="209" y="78" text-anchor="middle">bidirectional WS</text>
+                    <text class="ais-s ais-s--hot" x="209" y="148">&lt;250 ms</text>
+                    <text class="ais-el" x="295" y="64" text-anchor="end">rubric</text>
+                    <text class="ais-el" x="295" y="158" text-anchor="end">persist</text>
+                  </g>
+                  <g class="ais-nodes">
+                    <rect class="ais-n" x="8" y="20" width="76" height="34" rx="9"/>
+                    <text class="ais-t" x="46" y="35">Voice</text>
+                    <text class="ais-s" x="46" y="47">mic stream</text>
+
+                    <rect class="ais-n" x="8" y="93" width="76" height="34" rx="9"/>
+                    <text class="ais-t" x="46" y="108">Code</text>
+                    <text class="ais-s" x="46" y="120">editor diff</text>
+
+                    <rect class="ais-n" x="8" y="166" width="76" height="34" rx="9"/>
+                    <text class="ais-t" x="46" y="181">Whiteboard</text>
+                    <text class="ais-s" x="46" y="193">strokes</text>
+
+                    <rect class="ais-n ais-n--core" x="104" y="84" width="86" height="52" rx="9"/>
+                    <rect class="ais-glow" x="104" y="84" width="86" height="52" rx="9"/>
+                    <text class="ais-t" x="147" y="106">Next.js 15</text>
+                    <text class="ais-s" x="147" y="119">TypeScript studio</text>
+
+                    <rect class="ais-n ais-n--core" x="228" y="84" width="84" height="52" rx="9"/>
+                    <rect class="ais-glow ais-glow--d2" x="228" y="84" width="84" height="52" rx="9"/>
+                    <text class="ais-t" x="270" y="106">FastAPI WS</text>
+                    <text class="ais-s" x="270" y="119">coach engine</text>
+
+                    <rect class="ais-n ais-n--ok" x="326" y="22" width="68" height="40" rx="9"/>
+                    <rect class="ais-glow ais-glow--d3" x="326" y="22" width="68" height="40" rx="9"/>
+                    <text class="ais-t" x="360" y="39">Rubric</text>
+                    <text class="ais-s ais-s--ok" x="360" y="52">live score</text>
+
+                    <path class="ais-n ais-n--data" d="M326 164 V192 A34 5 0 0 0 394 192 V164"/>
+                    <ellipse class="ais-n ais-n--data" cx="360" cy="164" rx="34" ry="5"/>
+                    <text class="ais-t" x="360" y="182">SQLite</text>
+                    <text class="ais-s" x="360" y="193">sessions</text>
+                  </g>
+                  <g class="ais-packets" aria-hidden="true">
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-0.2s"><mpath href="#ais5-p1"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1s" repeatCount="indefinite" begin="-0.5s"><mpath href="#ais5-p2"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-1.1s"><mpath href="#ais5-p3"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="0.9s" repeatCount="indefinite" begin="-0.3s"><mpath href="#ais5-p4"/></animateMotion></circle>
+                    <circle class="ais-packet" r="2.8"><animateMotion dur="0.9s" repeatCount="indefinite" begin="-0.7s"><mpath href="#ais5-p5"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--ok" r="2.8"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.6s"><mpath href="#ais5-p6"/></animateMotion></circle>
+                    <circle class="ais-packet ais-packet--warn" r="2.4"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.3s"><mpath href="#ais5-p7"/></animateMotion></circle>
+                  </g>
+                </svg>
+              </figure>
+              <div class="ais-card-body">
+                <h3 class="ais-card-title" id="ais5-title">live-multimodal-coach</h3>
+                <p class="ais-card-desc">Coaching studio that streams voice, code, and whiteboard input over a bidirectional WebSocket, returning sub-250 ms feedback alongside live rubric telemetry.</p>
+                <dl class="ais-metrics">
+                  <div class="ais-metric is-hero"><dt>Feedback loop</dt><dd>&lt;250 ms</dd></div>
+                  <div class="ais-metric"><dt>Modalities: voice · code · whiteboard</dt><dd>3</dd></div>
+                  <div class="ais-metric"><dt>Rubric telemetry</dt><dd>Live</dd></div>
+                  <div class="ais-metric"><dt>Automated tests</dt><dd>26</dd></div>
+                </dl>
+                <ul class="ais-stack" aria-label="Tech stack">
+                  <li>Next.js 15</li><li>TypeScript</li><li>FastAPI WS</li><li>SQLite</li>
+                </ul>
+                <a class="ais-repo-link" href="https://github.com/NANIPRABHAS1302/live-multimodal-coach" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span>View on GitHub<span class="ais-sr"> (live-multimodal-coach, opens in a new tab)</span></span>
+                </a>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <div class="ais-legend" aria-label="Diagram legend">
+          <ul>
+            <li style="color:#ef4444"><span class="ais-swatch" aria-hidden="true"></span><span style="color:#c9d1d9">Core service</span></li>
+            <li style="color:#d29922"><span class="ais-swatch" aria-hidden="true"></span><span style="color:#c9d1d9">Data / fallback</span></li>
+            <li style="color:#3fb950"><span class="ais-swatch" aria-hidden="true"></span><span style="color:#c9d1d9">Approved output</span></li>
+            <li style="color:#8b949e"><span class="ais-swatch" aria-hidden="true"></span><span style="color:#c9d1d9">I/O boundary</span></li>
+          </ul>
+          <span>Animated dashes &amp; packets trace live request flow</span>
+        </div>
+      </div>
     </section>
 
     <!-- 6. Experience & Education Timeline -->
