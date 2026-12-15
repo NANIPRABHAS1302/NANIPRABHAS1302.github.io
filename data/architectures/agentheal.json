@@ -1,0 +1,85 @@
+{
+  "id": "agentheal",
+  "title": "AgentHeal — Self-Healing Reliability Layer for Tool-Calling LLM Agents",
+  "subtitle": "6 Deterministic Detectors · 5-Stage Recovery Cascade · AgentHeal-Bench v1 (90.91% Pass / 90.0% Recovery) · 49 Tests (95.4% Coverage)",
+  "lanes": [
+    { "id": "adapter", "title": "Agent & Adapters", "accent": "#38BDF8" },
+    { "id": "detect", "title": "Deterministic Detection", "accent": "#818CF8" },
+    { "id": "recover", "title": "Recovery Cascade", "accent": "#F59E0B" },
+    { "id": "observe", "title": "Observability & UI", "accent": "#10B981" }
+  ],
+  "nodes": [
+    {
+      "id": "adapters",
+      "lane": "adapter",
+      "layer": 0,
+      "type": "start",
+      "label": "Framework Adapters & @heal",
+      "tech": "Plain · OpenAI · LangGraph · Gemini",
+      "metric": "One-line @heal decorator",
+      "module": "src/agentheal/adapters/",
+      "description": "Intercepts tool invocations across plain Python callables, OpenAI Chat Completions, LangGraph ToolNode, and Google Gemini.",
+      "io": "Tool call request -> Wrapped invocation context",
+      "fallback": "Supports 100% offline mocks with zero external API keys"
+    },
+    {
+      "id": "detectors",
+      "lane": "detect",
+      "layer": 1,
+      "type": "decision",
+      "label": "6-Class DetectorSuite",
+      "tech": "Deterministic Rule Engine",
+      "metric": "0.335 ms mean latency",
+      "module": "src/agentheal/detectors.py",
+      "description": "Diagnoses wrong_tool, schema_violation, bad_args, timeout, empty_result, and loop faults deterministically.",
+      "io": "Tool outcome -> Healthy result or FailureDetection",
+      "fallback": "Prioritizes highest-severity fault class before cascade dispatch"
+    },
+    {
+      "id": "cascade",
+      "lane": "recover",
+      "layer": 2,
+      "type": "process",
+      "label": "5-Policy Recovery Cascade",
+      "tech": "RepairArgs · Retry · Fallback · Replan",
+      "metric": "90.0% recovery (108/120)",
+      "module": "src/agentheal/recovery.py",
+      "description": "Applies bounded argument repair, exponential retry backoff, fallback tool switching, replanning, or honest escalation.",
+      "io": "FailureDetection -> Healed call or EscalationError",
+      "fallback": "Escalates cleanly on 12/12 unrecoverable benchmark edge cases"
+    },
+    {
+      "id": "otel_store",
+      "lane": "observe",
+      "layer": 3,
+      "type": "data",
+      "label": "JSONL, SQLite & OTLP Exporter",
+      "tech": "SQLite · OpenTelemetry OTLP/JSON",
+      "metric": "W3C span compliance",
+      "module": "src/agentheal/tracing.py",
+      "description": "Records thread-safe JSONL spans, persists traces into SQLite, and exports W3C-compliant OpenTelemetry OTLP/JSON.",
+      "io": "Span events -> Replayable JSONL / SQLite / OTLP",
+      "fallback": "Graceful local file fallback when collector is offline"
+    },
+    {
+      "id": "dashboard",
+      "lane": "observe",
+      "layer": 3,
+      "type": "output",
+      "label": "FastAPI + React/Vite Dashboard",
+      "tech": "FastAPI · React · Vite · Typer CLI",
+      "metric": "49 tests · 95.4% cov",
+      "module": "dashboard/",
+      "description": "Visualizes dark-mode span timelines, failure heatmaps, and one-click seeded offline demo traces.",
+      "io": "SQLite spans -> Interactive timeline & heatmap UI",
+      "fallback": "CLI replay (`agentheal replay`) works headless in terminal"
+    }
+  ],
+  "edges": [
+    { "from": "adapters", "to": "detectors", "label": "Tool Invocation", "kind": "data" },
+    { "from": "detectors", "to": "cascade", "label": "FailureDetection", "kind": "alert" },
+    { "from": "cascade", "to": "adapters", "label": "Bounded Retry / Repair", "kind": "alert" },
+    { "from": "detectors", "to": "otel_store", "label": "Span Trace", "kind": "data" },
+    { "from": "otel_store", "to": "dashboard", "label": "Live Telemetry", "kind": "output" }
+  ]
+}

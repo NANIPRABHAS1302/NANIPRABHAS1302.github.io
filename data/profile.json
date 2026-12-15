@@ -91,6 +91,8 @@
       "venue": "2nd International Conference on AI and Robotics (AIR 2026) · Nazarbayev University, Astana · Springer LNNS",
       "date": "Accepted 15 April 2026 (Conference 8–9 May 2026)",
       "status": "Accepted",
+      "role": "Co-author",
+      "doiStatus": "DOI pending Springer publication",
       "coAuthors": [
         "Deekshith Narayan Mudragiri",
         "Shiju George",
@@ -99,7 +101,7 @@
         "Dodla Jaswanth Reddy"
       ],
       "evidenceRef": "data/evidence/air2026-sumo-results.json",
-      "summary": "Decentralized PPO-based Multi-Agent Reinforcement Learning framework with queue-based drift detection and self-healing recovery evaluated on a 5-intersection SUMO network across 3 independent runs."
+      "summary": "Decentralized PPO-based Multi-Agent Reinforcement Learning framework with queue-based drift detection and self-healing recovery evaluated on a 5-intersection SUMO network across 3 independent runs, achieving a 4.25% average queue reduction over fixed-time control."
     },
     {
       "slug": "sacscj-2026-waste-classification",
@@ -108,9 +110,11 @@
       "venue": "South Asian Conference on Sustainability & Climate Justice (SACSCJ 2026)",
       "date": "2026",
       "status": "Presented",
+      "role": "Presenter",
+      "doiStatus": "Conference presentation proceedings (2026)",
       "coAuthors": ["Pyadhindi Lakshmi Narasimha Reddy"],
       "evidenceRef": "data/evidence/waste-cnn-benchmark.json",
-      "summary": "Comparative evaluation of Baseline CNN, MobileNetV2, and EfficientNet-B0 on 2,527 TrashNet images with stratified 70:15:15 splits, class-weighted training, and Grad-CAM visual explainability."
+      "summary": "Comparative evaluation of Baseline CNN, MobileNetV2, and EfficientNet-B0 on 2,527 TrashNet images with stratified 70:15:15 splits, class-weighted training, and Grad-CAM visual explainability (79.90% test accuracy, 79.73% weighted F1)."
     }
   ],
   "honors": [

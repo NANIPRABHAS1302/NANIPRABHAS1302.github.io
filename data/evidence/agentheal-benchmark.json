@@ -1,0 +1,26 @@
+{
+  "project": "AgentHeal",
+  "repository": "https://github.com/NANIPRABHAS1302/agentheal",
+  "verified": true,
+  "benchmark": {
+    "name": "AgentHeal-Bench v1",
+    "seed": 42,
+    "totalTasks": 132,
+    "cleanTasks": 12,
+    "faultInjectedTasks": 120,
+    "unrecoverableTasks": 12,
+    "baselineTaskSuccessPct": 9.09,
+    "agentHealTaskSuccessPct": 90.91,
+    "faultRecoveryRatePct": 90.0,
+    "recoveredCount": 108,
+    "escalatedCount": 12,
+    "extraTokensPerRecovery": 19.7,
+    "extraCostUsdPerRecovery": 0.000059,
+    "meanLatencyMs": 0.335
+  },
+  "testing": {
+    "pytestPassed": 49,
+    "coveragePct": 95.4,
+    "linters": ["ruff", "mypy --strict"]
+  }
+}

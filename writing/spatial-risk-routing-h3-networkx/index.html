@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spatial Risk Routing with H3 Indexing &amp; NetworkX | Engineering Notes — Nani</title>
+  <meta name="description" content="How UrbanShield-AI models environmental safety across 1,397 Uber H3 Res-8 hexagons in 4 Indian cities with explicit data provenance and probabilistic P50/P90 NetworkX fleet routing." />
+  <link rel="canonical" href="https://naniprabhas1302.github.io/writing/spatial-risk-routing-h3-networkx/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Spatial Risk Routing with H3 Indexing &amp; NetworkX" />
+  <meta property="og:description" content="Grounded architecture note on Uber H3 Resolution 8, NetworkX weighted Dijkstra, per-factor provenance, and TTL-bounded Guardian Circle privacy." />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <style>
+    body { background: #0B0D12; color: #F8FAFC; }
+    .note-shell { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .note-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .note-article { background: #0D1117; border: 1px solid rgba(225, 29, 72, 0.32); border-radius: 16px; padding: 2rem; }
+    .note-kicker { font-family: "Fira Code", monospace; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #FB7185; }
+    .note-article h1 { margin: 0.45rem 0 0.65rem; font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.25; color: #FFFFFF; }
+    .note-meta { color: #94A3B8; font-size: 0.88rem; margin: 0 0 1.4rem; }
+    .note-article h2 { margin: 1.65rem 0 0.6rem; font-size: 1.05rem; font-family: "Fira Code", monospace; color: #FB7185; text-transform: uppercase; letter-spacing: 0.05em; }
+    .note-article p, .note-article li { color: #CBD5E1; font-size: 0.96rem; line-height: 1.72; }
+    .note-article ul { padding-left: 1.25rem; }
+    .note-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-family: "Fira Code", monospace; font-size: 0.82rem; }
+    .note-table th, .note-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #21262D; text-align: left; }
+    .note-table th { color: #FB7185; border-bottom-color: #30363D; }
+    .note-table td { color: #E2E8F0; }
+    .note-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.75rem; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#note-main">Skip to article</a>
+  <main id="note-main" class="note-shell">
+    <nav class="note-nav" aria-label="Breadcrumb">
+      <a href="../../index.html#writing" class="btn btn-outline btn-sm">&larr; Back to Engineering Notes</a>
+      <a href="../../projects/urbanshield-ai/" class="btn btn-secondary btn-sm">UrbanShield-AI Case Study</a>
+    </nav>
+
+    <article class="note-article">
+      <span class="note-kicker">Engineering Note 02 · Geospatial Systems &amp; Routing</span>
+      <h1>Spatial Risk Routing with H3 Indexing &amp; NetworkX</h1>
+      <p class="note-meta">Grounded in <a href="https://github.com/NANIPRABHAS1302/UrbanShield-AI" target="_blank" rel="noopener noreferrer" style="color:#FB7185;text-decoration:underline;">UrbanShield-AI</a> · By Pyadhindi Lakshmi Narasimha Reddy</p>
+
+      <h2>1. Why Uber H3 Resolution 8 Beats Municipal Ward Polygons</h2>
+      <p>Urban safety maps often collapse when expanded beyond one city because municipal ward boundaries vary wildly in area, shape, and shapefile availability. In <strong>UrbanShield-AI</strong>, indexing physical infrastructure onto <strong>Uber H3 Resolution 8</strong> (~0.74 km² equal-area hexagons) gives uniform spatial neighbors across cities using open Geofabrik OpenStreetMap extracts, WorldPop 1 km population rasters, and 30-minute cached Open-Meteo weather.</p>
+
+      <table class="note-table">
+        <thead>
+          <tr><th>Onboarded City</th><th>H3 Res-8 Cells</th><th>Police / Hospitals / Fire / Transit</th><th>Lighting Provenance</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bengaluru (IN-KA)</td><td>543</td><td>110 / 200 / 15 / 250</td><td>observed_osm_partial</td></tr>
+          <tr><td>Hyderabad (IN-TG)</td><td>435</td><td>62 / 200 / 6 / 250</td><td>unobserved (honestly tagged)</td></tr>
+          <tr><td>Kochi (IN-KL)</td><td>291</td><td>34 / 200 / 6 / 250</td><td>unobserved (honestly tagged)</td></tr>
+          <tr><td>Anantapur (IN-AP)</td><td>128</td><td>2 / 200 / 0 / 7</td><td>unobserved (honestly tagged)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. Honest Data Provenance Over Synthetic Crime Scores</h2>
+      <p>Every factor served by <code>GET /api/india/places/{slug}/grid</code> carries an explicit <code>source</code> (<code>observed</code> | <code>modelled</code> | <code>unobserved</code>) and <code>confidence</code> tag. When <code>data.opencity.in</code> returned HTTP 403 WAF responses during ETL, UrbanShield-AI did not scrape around it or fabricate streetlight counts—instead tagging missing feeds as <code>unobserved</code> and displaying onboarding CLI commands for un-indexed states across the 28 States + 8 UTs index.</p>
+
+      <h2>3. Probabilistic Fleet Routing &amp; Privacy-First Location TTL</h2>
+      <ul>
+        <li><strong>NetworkX Multi-Profile Edge Weighting:</strong> <code>backend/services/fleet_router.py</code> adjusts corridor edge weights across 5 profiles (<code>commuter</code>, <code>ambulance</code>, <code>school_bus</code>, <code>delivery_2w</code>, <code>patrol</code>) and enforces the tested invariant <code>eta_p90_min ≥ eta_p50_min</code> under time-of-day and weather variance.</li>
+        <li><strong>Slim Runtime vs. Heavy GIS ETL:</strong> Separating <code>requirements-etl.txt</code> (<code>osmium</code>, <code>rasterio</code>) from <code>requirements.txt</code> keeps the FastAPI + NetworkX Docker image small and all <strong>37 CI pytest tests</strong> running in <strong>1.26 seconds</strong>.</li>
+        <li><strong>Opt-In Guardian Circle TTL:</strong> Sharing circles require explicit <code>consent_granted=true</code> and auto-purge expired location pings on <code>1h</code> / <code>4h</code> / <code>8h</code> TTL windows.</li>
+      </ul>
+
+      <div class="note-links">
+        <a href="../../projects/urbanshield-ai/" class="btn btn-primary btn-sm">UrbanShield-AI Case Study</a>
+        <a href="https://github.com/NANIPRABHAS1302/UrbanShield-AI" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Inspect Source on GitHub ↗</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

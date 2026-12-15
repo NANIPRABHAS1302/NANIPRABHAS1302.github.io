@@ -333,7 +333,7 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
             <span class="research-period">${escapeHtml(paper.period)}</span>
           </div>
           <h3 class="research-title">${escapeHtml(paper.title)}</h3>
-          <p class="research-venue">${escapeHtml(paper.venue)}</p>
+          <p class="research-venue">${escapeHtml(paper.venue)}${paper.role ? ` · <strong>Role:</strong> ${escapeHtml(paper.role)}` : ""}${paper.doiStatus ? ` · <em>${escapeHtml(paper.doiStatus)}</em>` : ""}</p>
           <p class="research-summary">${escapeHtml(paper.summary)}</p>
           <ul class="research-points">
             ${paper.contributions.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
@@ -341,11 +341,18 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
           <div class="tag-row">
             ${paper.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
           </div>
-          ${
-            paper.paperPageUrl
-              ? `<div style="margin-top:0.5rem;"><a href="${escapeHtml(paper.paperPageUrl)}" class="btn btn-secondary btn-sm">Read Full Publication Page &rarr;</a></div>`
-              : ""
-          }
+          <div style="margin-top:0.65rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
+            ${
+              paper.paperPageUrl
+                ? `<a href="${escapeHtml(paper.paperPageUrl)}" class="btn btn-secondary btn-sm">Read Full Publication Page &rarr;</a>`
+                : ""
+            }
+            ${
+              paper.orcidUrl
+                ? `<a href="${escapeHtml(paper.orcidUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">ORCID Profile ↗</a>`
+                : ""
+            }
+          </div>
         </article>`
       )
       .join("");
@@ -531,7 +538,8 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
     const roles = DATA.profile.typingRoles;
     if (!target || !roles || !roles.length) return;
 
-    if (REDUCED_MOTION) {
+    const reduceMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    if (REDUCED_MOTION || (reduceMq && reduceMq.matches)) {
       target.textContent = roles[0];
       return;
     }
@@ -539,8 +547,13 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
     let roleIdx = 0;
     let charIdx = roles[0].length;
     let deleting = true;
+    let timerId = null;
 
     const tick = () => {
+      if ((reduceMq && reduceMq.matches) || document.body.classList.contains("recruiter-mode")) {
+        target.textContent = roles[0];
+        return;
+      }
       const currentRole = roles[roleIdx];
       if (deleting) {
         charIdx = Math.max(0, charIdx - 1);
@@ -548,24 +561,32 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
         if (charIdx === 0) {
           deleting = false;
           roleIdx = (roleIdx + 1) % roles.length;
-          setTimeout(tick, 320);
+          timerId = setTimeout(tick, 320);
           return;
         }
-        setTimeout(tick, 34);
+        timerId = setTimeout(tick, 34);
       } else {
         const nextRole = roles[roleIdx];
         charIdx = Math.min(nextRole.length, charIdx + 1);
         target.textContent = nextRole.slice(0, charIdx);
         if (charIdx === nextRole.length) {
           deleting = true;
-          setTimeout(tick, 1800);
+          timerId = setTimeout(tick, 1800);
           return;
         }
-        setTimeout(tick, 58);
+        timerId = setTimeout(tick, 58);
       }
     };
 
-    setTimeout(tick, 1800);
+    timerId = setTimeout(tick, 1800);
+    if (reduceMq && typeof reduceMq.addEventListener === "function") {
+      reduceMq.addEventListener("change", (ev) => {
+        if (ev.matches) {
+          clearTimeout(timerId);
+          target.textContent = roles[0];
+        }
+      });
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -634,19 +655,26 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
       rafId = requestAnimationFrame(draw);
     };
 
+    const reduceMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
     let offScreen = false;
     const syncPlayback = () => {
-      const shouldPause = document.hidden || offScreen;
+      const reduced = Boolean(reduceMq && reduceMq.matches) || document.body.classList.contains("recruiter-mode");
+      const shouldPause = document.hidden || offScreen || reduced;
       if (shouldPause && rafId) {
         cancelAnimationFrame(rafId);
         rafId = null;
+        if (reduced) ctx.clearRect(0, 0, width, height);
       } else if (!shouldPause && !rafId) {
         draw();
       }
     };
 
     resize();
-    draw();
+    syncPlayback();
+
+    if (reduceMq && typeof reduceMq.addEventListener === "function") {
+      reduceMq.addEventListener("change", syncPlayback);
+    }
 
     let resizeTimer = null;
     window.addEventListener("resize", () => {
@@ -1742,10 +1770,10 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
     if (!overlay || !input || !listEl) return;
 
     const commands = [
-      { label: "ATS-Friendly 1-Page Resume (Print / PDF)", category: "Resume", href: "resume/index.html" },
+      { label: "ATS-Friendly 1-Page Resume (Print / PDF)", category: "Resume", href: "resume.html" },
       { label: "TraceRecover Interactive Evidence Lab", category: "Lab", href: "labs/tracerecover/index.html" },
       ...DATA.projects.map((p) => ({
-        label: `${p.title} — 12-Section Case Study`,
+        label: `${p.title} — Engineering Case Study`,
         category: "Case Study",
         href: p.caseStudyUrl || `#projects`
       })),
@@ -1754,7 +1782,11 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
         category: "Research",
         href: r.paperPageUrl || "#research"
       })),
+      { label: "Note: Designing Self-Healing LLM Agents & Fault Recovery Observability", category: "Writing", href: "writing/self-healing-llm-agents/index.html" },
+      { label: "Note: Spatial Risk Routing with H3 Indexing & NetworkX", category: "Writing", href: "writing/spatial-risk-routing-h3-networkx/index.html" },
+      { label: "Note: Decentralized Multi-Agent RL for Resilient Traffic Signal Control", category: "Writing", href: "writing/decentralized-marl-traffic-signal-control/index.html" },
       { label: "Jump to Applied AI Systems & MLOps Suite (v1.0.0)", category: "Section", href: "#ai-suite" },
+      { label: "Jump to Engineering Notes & Technical Writing", category: "Section", href: "#writing" },
       { label: "Jump to GitHub Engineering Metrics", category: "Section", href: "#metrics" },
       { label: "Jump to Skills & Proficiencies", category: "Section", href: "#skills" },
       { label: "Jump to Contact Form", category: "Section", href: "#contact" },

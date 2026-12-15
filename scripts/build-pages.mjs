@@ -164,7 +164,7 @@ for (const pub of profile.publications) {
     <article class="res-card">
       <span class="res-badge">${esc(pub.status)} · ${esc(pub.date)}</span>
       <h1>${esc(pub.title)}</h1>
-      <p class="res-meta"><strong>Venue:</strong> ${esc(pub.venue)}<br/><strong>Authors:</strong> ${esc((pub.coAuthors || [profile.name]).join(", "))}<br/><strong>ORCID:</strong> <a href="${esc(profile.links.orcid)}" target="_blank" rel="noopener noreferrer" style="color:#FF6B6B;text-decoration:underline;">0009-0001-6721-2855</a></p>
+      <p class="res-meta"><strong>Venue:</strong> ${esc(pub.venue)}<br/><strong>Role:</strong> ${esc(pub.role || "Author")} · <strong>DOI Status:</strong> ${esc(pub.doiStatus || "Pending publication")}<br/><strong>Authors:</strong> ${esc((pub.coAuthors || [profile.name]).join(", "))}<br/><strong>ORCID:</strong> <a href="${esc(profile.links.orcid)}" target="_blank" rel="noopener noreferrer" style="color:#FF6B6B;text-decoration:underline;">0009-0001-6721-2855</a></p>
 
       <h2>Abstract &amp; Contribution</h2>
       <p>${esc(pub.summary)}</p>
@@ -205,7 +205,13 @@ const expHtml = profile.experience
   )
   .join("\n");
 
-const projAtsHtml = projects
+const flagshipOrder = ["tracerecover", "urbanshield-ai", "agentheal", "superr-selector-s2"];
+const orderedForResume = [
+  ...flagshipOrder.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean),
+  ...projects.filter((p) => !flagshipOrder.includes(p.slug))
+];
+
+const projAtsHtml = orderedForResume
   .slice(0, 4)
   .map((p) => {
     const disc = p.medicalDisclaimer ? " (Research prototype only; not a certified medical device.)" : "";
@@ -326,14 +332,25 @@ const resumeHtml = `<!DOCTYPE html>
 
 fs.mkdirSync(path.join(ROOT, "resume"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "resume/index.html"), resumeHtml, "utf8");
+const rootResumeHtml = resumeHtml
+  .replace('href="../index.html"', 'href="index.html"')
+  .replace(`${BASE_URL}/resume/`, `${BASE_URL}/resume.html`);
+fs.writeFileSync(path.join(ROOT, "resume.html"), rootResumeHtml, "utf8");
 
 /* 4. Update sitemap.xml */
+const writingSlugs = [
+  "self-healing-llm-agents",
+  "spatial-risk-routing-h3-networkx",
+  "decentralized-marl-traffic-signal-control"
+];
 const urls = [
   `${BASE_URL}/`,
   ...projects.map((p) => `${BASE_URL}/projects/${p.slug}/`),
   `${BASE_URL}/labs/tracerecover/`,
   ...profile.publications.map((pub) => `${BASE_URL}/research/${pub.slug}/`),
+  ...writingSlugs.map((slug) => `${BASE_URL}/writing/${slug}/`),
   `${BASE_URL}/resume/`,
+  `${BASE_URL}/resume.html`,
   `${BASE_URL}/privacy.html`
 ];
 

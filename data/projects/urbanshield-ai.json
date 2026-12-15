@@ -1,28 +1,29 @@
 {
   "slug": "urbanshield-ai",
   "title": "UrbanShield AI",
-  "tagline": "Bengaluru predictive urban safety & risk-aware safe-routing platform with explainable MCDA scoring.",
+  "tagline": "All-India environmental safety risk index & probabilistic safe-routing platform powered by Uber H3 (Res-8), NetworkX Dijkstra, FastAPI, and Leaflet with zero fabricated crime statistics.",
   "repoUrl": "https://github.com/NANIPRABHAS1302/UrbanShield-AI",
   "architecturePath": "data/architectures/urbanshield-ai.json",
   "categories": ["AI-ML", "Web", "Hackathons"],
-  "stack": ["Python", "FastAPI", "React", "SQLAlchemy", "SQLite", "NetworkX", "Leaflet.js", "JWT"],
+  "stack": ["Python", "FastAPI", "Uber H3", "NetworkX", "Leaflet.js", "SQLite", "Docker"],
   "medicalDisclaimer": false,
   "featured": true,
   "sections": {
-    "overview": "UrbanShield AI computes Safest, Balanced, and Fastest navigation routes across Bengaluru by combining multi-factor spatial risk layers into an explainable MCDA graph-routing engine.",
-    "problem": "Conventional routing apps optimize strictly for travel time, neglecting nighttime street lighting, crime history, crowd density, and emergency-service proximity.",
-    "constraints": "Routes must remain fast to compute over urban street graphs, explainable at segment granularity, and resilient to missing GPS or partial risk layers.",
-    "architectureSummary": "React + Leaflet.js client → FastAPI Gateway with JWT/Bcrypt auth → MCDA Spatial Risk Scorer + SQLite/SQLAlchemy → NetworkX Dijkstra Routing → GeoJSON Safe Path + High-Risk Crimson Alert branch.",
-    "dataContracts": "REST /route JSON requests return GeoJSON FeatureCollections containing polyline coordinates, composite MCDA risk scores, factor weights, and geofence warning flags.",
-    "keyDecisions": "Used transparent Multi-Criteria Decision Analysis weights instead of black-box edge weights so commuters can inspect why a route is safer.",
-    "failureModes": "Falls back to fastest connected path if a strict risk cap disconnects the graph, and queues offline alert banners if live telemetry drops.",
-    "testing": "Validated end-to-end routing, auth, geofencing, and risk scoring with 15/15 passing automated tests and a clean production frontend build.",
-    "security": "Implements Bcrypt password hashing, signed JWT authentication, parameterized SQLAlchemy queries, and strict FastAPI Pydantic schema validation.",
-    "performance": "Pre-indexed NetworkX adjacency weights keep multi-strategy Dijkstra queries responsive for interactive map selection.",
-    "results": "Delivered 3 route strategies (Safest, Balanced, Fastest), incident reporting, and route-deviation detection validated by 15/15 passing automated tests.",
-    "lessons": "Giving users transparent factor explanations builds far higher trust in safety-aware navigation than opaque numeric scores."
+    "overview": "UrbanShield AI (UrbanShield-National) computes six-zone environmental safety risk overlays across 1,397 real open-data Uber H3 Res-8 hexagons in Bengaluru, Hyderabad, Kochi, and Anantapur, paired with NetworkX safe routing, 5-profile P50/P90 fleet ETAs, and an opt-in Guardian Circle TTL service.",
+    "problem": "Standard navigation apps optimize strictly for travel time while civic safety demos often fabricate crime heatmaps instead of using auditable open infrastructure data with explicit uncertainty provenance.",
+    "constraints": "Must remain scientifically honest when municipal feeds are missing (tagging lighting as unobserved rather than inventing scores), serve interactive GeoJSON maps rapidly, and protect user location privacy with explicit TTL auto-purge.",
+    "architectureSummary": "Leaflet.js Dashboard -> FastAPI Gateway (33 REST endpoints) -> Six-Zone Environmental Risk Classifier (OSM + WorldPop + Open-Meteo 30m cache) -> Uber H3 Res-8 Spatial Grid (1,397 cells) & NetworkX 5-Profile Probabilistic Fleet Router -> Guardian Circle Consent/TTL & Live Telemetry.",
+    "dataContracts": "GET /api/india/places/{slug}/grid returns GeoJSON FeatureCollections where every risk factor carries explicit source (observed | modelled | unobserved) and confidence (high | medium | low); POST /api/routes/fleet-analyze enforces eta_p90_min >= eta_p50_min across all 5 profiles.",
+    "keyDecisions": "Selected Uber H3 Resolution 8 (~0.74 km² uniform hexagons) over inconsistent municipal ward shapefiles, separated offline geospatial ETL (requirements-etl.txt) from slim runtime dependencies (requirements.txt), and refused to scrape or fabricate WAF-blocked OpenCity streetlight feeds.",
+    "failureModes": "Non-onboarded Indian states/UTs display onboarding CLI commands instead of synthetic scores; Guardian Circle auto-purges expired pings (1h/4h/8h TTL); Open-Meteo weather falls back cleanly to local cached observations.",
+    "testing": "37/37 passing CI pytest tests in 1.26s covering H3 grid contracts, P90 >= P50 fleet routing invariants across all 5 vehicle profiles, Guardian Circle consent/TTL expiry, XML SVG validation, PNG asset verification, and slim Docker image builds.",
+    "security": "Zero hardcoded API keys, explicit consent_granted=true requirement for Guardian Circle enrollment, automatic TTL expiry/purge of location pings, and CORS origin controls in render.yaml.",
+    "performance": "In-process NetworkX corridor graphs and pre-indexed H3 Res-8 GeoJSON snapshots deliver sub-second city switching and fast slim Docker container startup without a heavy PostGIS/OSRM cluster.",
+    "results": "Onboarded 1,397 real H3 Res-8 cells across 4 Indian cities (Bengaluru 543, Hyderabad 435, Kochi 291, Anantapur 128), indexed 28 States + 8 UTs with ERSS 112 metadata, shipped 33 FastAPI endpoints, and achieved 37/37 passing CI tests.",
+    "lessons": "Trade-offs & What I'd Do Differently: In-process NetworkX graphs keep deployment lightweight but limit routing to city corridors rather than full-country turn-by-turn street graphs. For multi-region production scale, I would introduce PostGIS + pgRouting for national street networks while preserving the explicit observed/unobserved provenance contract."
   },
   "claims": [
-    { "id": "us-tests", "statement": "Validated end-to-end backend and routing implementation with 15/15 automated tests passing", "metric": "15/15 automated tests", "status": "verified", "evidence": "data/evidence/urbanshield-validation.json" }
+    { "id": "us-h3-cells", "statement": "Onboarded 1,397 real open-data Uber H3 Res-8 cells across Bengaluru (543), Hyderabad (435), Kochi (291), and Anantapur (128)", "metric": "1,397 H3 Res-8 cells", "status": "verified", "evidence": "data/evidence/urbanshield-validation.json" },
+    { "id": "us-tests", "statement": "Validated routing, Guardian Circle TTL, fleet P50/P90 invariants, and API schemas with 37/37 passing CI pytest tests (33 FastAPI endpoints)", "metric": "37/37 CI tests · 33 APIs", "status": "verified", "evidence": "data/evidence/urbanshield-validation.json" }
   ]
 }
