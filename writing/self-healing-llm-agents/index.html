@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Designing Self-Healing LLM Agents &amp; Fault Recovery Observability | Engineering Notes — Nani</title>
+  <meta name="description" content="Architectural lessons from building TraceRecover and AgentHeal: quarantining failed tool traces, deterministic 6-class fault recovery, NLI grounding, and 0% hallucination gating." />
+  <link rel="canonical" href="https://naniprabhas1302.github.io/writing/self-healing-llm-agents/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Designing Self-Healing LLM Agents &amp; Fault Recovery Observability" />
+  <meta property="og:description" content="Grounded engineering note from TraceRecover (100%/89%/79% success, 0% hallucination) and AgentHeal (90.91% pass, 0.335 ms recovery)." />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <style>
+    body { background: #0B0D12; color: #F8FAFC; }
+    .note-shell { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .note-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .note-article { background: #0D1117; border: 1px solid rgba(225, 29, 72, 0.32); border-radius: 16px; padding: 2rem; }
+    .note-kicker { font-family: "Fira Code", monospace; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #FB7185; }
+    .note-article h1 { margin: 0.45rem 0 0.65rem; font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.25; color: #FFFFFF; }
+    .note-meta { color: #94A3B8; font-size: 0.88rem; margin: 0 0 1.4rem; }
+    .note-article h2 { margin: 1.65rem 0 0.6rem; font-size: 1.05rem; font-family: "Fira Code", monospace; color: #FB7185; text-transform: uppercase; letter-spacing: 0.05em; }
+    .note-article p, .note-article li { color: #CBD5E1; font-size: 0.96rem; line-height: 1.72; }
+    .note-article ul { padding-left: 1.25rem; }
+    .note-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-family: "Fira Code", monospace; font-size: 0.82rem; }
+    .note-table th, .note-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #21262D; text-align: left; }
+    .note-table th { color: #FB7185; border-bottom-color: #30363D; }
+    .note-table td { color: #E2E8F0; }
+    .note-code { background: #0B0D12; border: 1px solid #262C36; border-radius: 10px; padding: 1rem; overflow-x: auto; font-family: "Fira Code", monospace; font-size: 0.8rem; color: #E2E8F0; }
+    .note-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.75rem; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#note-main">Skip to article</a>
+  <main id="note-main" class="note-shell">
+    <nav class="note-nav" aria-label="Breadcrumb">
+      <a href="../../index.html#writing" class="btn btn-outline btn-sm">&larr; Back to Engineering Notes</a>
+      <a href="../../projects/tracerecover/" class="btn btn-secondary btn-sm">TraceRecover Case Study</a>
+    </nav>
+
+    <article class="note-article">
+      <span class="note-kicker">Engineering Note 01 · LLM Reliability &amp; Observability</span>
+      <h1>Designing Self-Healing LLM Agents &amp; Fault Recovery Observability</h1>
+      <p class="note-meta">Grounded in <a href="https://github.com/NANIPRABHAS1302/TraceRecover" target="_blank" rel="noopener noreferrer" style="color:#FB7185;text-decoration:underline;">TraceRecover</a> &amp; <a href="https://github.com/NANIPRABHAS1302/agentheal" target="_blank" rel="noopener noreferrer" style="color:#FB7185;text-decoration:underline;">AgentHeal</a> · By Pyadhindi Lakshmi Narasimha Reddy</p>
+
+      <h2>1. Why Tool-Calling Agents Fail Silently</h2>
+      <p>In production agent loops, tool calls rarely fail cleanly. APIs time out, LLM decoders emit typoed JSON keys (<code>qurey</code> instead of <code>query</code>), search backends return empty arrays, and naive ReAct prompts hallucinate plausible answers from missing observations. Across 100 multi-hop tasks in our TraceRecover benchmark (<code>seed = 42</code>), a standard ReAct baseline dropped from <strong>86.0%</strong> success at 0% faults down to <strong>40.0%</strong> at 40% injected faults while hallucinating on <strong>57.6%</strong> of runs.</p>
+
+      <h2>2. Two Complementary Layers: Tool-Edge Middleware vs. Trace-Level Grounding</h2>
+      <p>Building both <strong>AgentHeal</strong> and <strong>TraceRecover</strong> clarified that reliable agents need two distinct defense layers rather than one giant retry prompt:</p>
+      <ul>
+        <li><strong>Fast Deterministic Tool-Edge Recovery (<code>agentheal</code>):</strong> Intercepts every invocation via <code>@heal</code>, classifies six fault modes (<code>wrong_tool</code>, <code>schema_violation</code>, <code>bad_args</code>, <code>timeout</code>, <code>empty_result</code>, <code>loop</code>), and executes a composable cascade (<code>RepairArgs → RetryBackoff → FallbackTool → Replan → Escalate</code>) at <strong>0.335 ms</strong> mean latency and <strong>19.70 extra tokens</strong> per recovery.</li>
+        <li><strong>Committed vs. Discarded Trace Provenance &amp; NLI Verification (<code>TraceRecover</code>):</strong> Separates trusted <code>committed</code> observations from <code>discarded</code> tool failures in JSONL logs, bounds recovery (<code>max_retries=1</code>, <code>max_total_attempts=4</code>), checks atomic factual claims with entity-scoped NLI, and gates outputs into <code>ANSWER</code>, <code>WARN</code>, or <code>ABSTAIN</code>.</li>
+      </ul>
+
+      <h2>3. Verified Benchmark Outcomes</h2>
+      <table class="note-table">
+        <thead>
+          <tr><th>System &amp; Suite</th><th>Baseline</th><th>Self-Healing Result</th><th>Key Reliability Signal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TraceRecover (0% / 20% / 40% faults, n=300)</td><td>86% / 58% / 40%</td><td>100% / 89% / 79%</td><td>0.0% hallucination (McNemar p = 1.03e-25)</td></tr>
+          <tr><td>TraceRecover Calibration (5-fold OOF)</td><td>Uncalibrated</td><td>99.4% strict selective acc</td><td>Brier 0.165 · 100% abstain recall</td></tr>
+          <tr><td>AgentHeal-Bench v1 (132 tasks, seed=42)</td><td>9.09% (12/132)</td><td>90.91% (120/132)</td><td>90.0% fault recovery (108/120) · 12/12 escalations</td></tr>
+        </tbody>
+      </table>
+
+      <h2>4. Observability Contract &amp; Trade-Offs</h2>
+      <p>Both systems write append-only JSONL traces backed by SQLite dashboards (and W3C OpenTelemetry OTLP/JSON export in <code>agentheal</code>) so every recovery decision is replayable offline. The core trade-off is deliberate conservatism: putting hard contradiction and missing-evidence gates ahead of calibrated thresholds eliminates hallucinations (<strong>0.0%</strong>) while accepting higher <code>ABSTAIN</code> rates under severe cascading faults.</p>
+
+      <pre class="note-code" tabindex="0" aria-label="Self-healing reliability pipeline summary">Plan → Execute (AST/schema validated) → Recover (bounded cascade)
+     → Quarantine discarded steps → Verify (entity-scoped NLI)
+     → Decide (ANSWER &lt; 0.15 | WARN 0.15–0.55 | ABSTAIN ≥ 0.55 or safety gate)</pre>
+
+      <div class="note-links">
+        <a href="../../projects/tracerecover/" class="btn btn-primary btn-sm">TraceRecover Case Study</a>
+        <a href="../../projects/agentheal/" class="btn btn-secondary btn-sm">AgentHeal Case Study</a>
+        <a href="../../labs/tracerecover/" class="btn btn-outline btn-sm">Open Interactive Trace Lab</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

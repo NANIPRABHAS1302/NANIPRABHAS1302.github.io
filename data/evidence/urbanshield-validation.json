@@ -3,9 +3,20 @@
   "repository": "https://github.com/NANIPRABHAS1302/UrbanShield-AI",
   "verified": true,
   "validation": {
-    "automatedTestsPassed": 15,
-    "automatedTestsTotal": 15,
-    "routeModes": ["Safest", "Balanced", "Fastest"],
-    "riskModel": "Explainable Multi-Criteria Decision Analysis (MCDA)"
+    "automatedTestsPassed": 37,
+    "automatedTestsTotal": 37,
+    "ciDurationSeconds": 1.26,
+    "apiEndpoints": 33,
+    "h3Resolution": 8,
+    "totalH3Cells": 1397,
+    "onboardedCities": {
+      "Bengaluru": 543,
+      "Hyderabad": 435,
+      "Kochi": 291,
+      "Anantapur": 128
+    },
+    "routeModes": ["safest", "balanced", "fastest", "women_mode"],
+    "fleetProfiles": ["commuter", "ambulance", "school_bus", "delivery_2w", "patrol"],
+    "riskModel": "Six-Zone Environmental Safety Risk Index with per-factor provenance (observed | modelled | unobserved)"
   }
 }

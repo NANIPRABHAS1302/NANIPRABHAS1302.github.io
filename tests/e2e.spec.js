@@ -1,14 +1,28 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Portfolio E2E Verification", () => {
-  test("home page loads, toggles theme, filters projects, opens modal & command palette", async ({ page }) => {
+  test("home page loads, toggles theme, filters projects, opens modal & command palette, meets CLS budget", async ({ page }) => {
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));
+
+    await page.addInitScript(() => {
+      window.__clsValue = 0;
+      if ("PerformanceObserver" in window) {
+        try {
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) {
+              if (!entry.hadRecentInput) window.__clsValue += entry.value;
+            }
+          }).observe({ type: "layout-shift", buffered: true });
+        } catch {}
+      }
+    });
 
     await page.goto("/");
     await expect(page.locator("#hero-name")).toContainText("Nani");
     await expect(page.locator("#oneui-weather-card")).toBeVisible();
     await expect(page.locator("#gh-sidebar")).toBeVisible();
+    await expect(page.locator("#writing")).toBeVisible();
 
     /* Theme toggle persists */
     const initialTheme = await page.locator("html").getAttribute("data-theme");
@@ -38,10 +52,32 @@ test.describe("Portfolio E2E Verification", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator("#cmd-palette")).not.toHaveClass(/is-open/);
 
+    /* Verify analytics hook stays disabled by default & CLS stays below 0.1 */
+    const analyticsCfg = await page.evaluate(() => window.PORTFOLIO_ANALYTICS_CONFIG);
+    expect(analyticsCfg.enabled).toBe(false);
+    const cls = await page.evaluate(() => window.__clsValue || 0);
+    expect(cls).toBeLessThanOrEqual(0.1);
+
     expect(errors).toEqual([]);
   });
 
-  test("case studies, medical disclaimers, TraceRecover lab, research & ATS resume render", async ({ page }) => {
+  test("case studies, writing notes, medical disclaimers, TraceRecover lab, research & ATS resumes render", async ({ page }) => {
+    await page.goto("/projects/tracerecover/");
+    await expect(page.locator("h1")).toContainText("TraceRecover");
+    await expect(page.locator("body")).toContainText("Trade-offs");
+
+    await page.goto("/projects/urbanshield-ai/");
+    await expect(page.locator("h1")).toContainText("UrbanShield AI");
+    await expect(page.locator("body")).toContainText("1,397");
+
+    await page.goto("/projects/agentheal/");
+    await expect(page.locator("h1")).toContainText("AgentHeal");
+    await expect(page.locator("body")).toContainText("90.91%");
+
+    await page.goto("/projects/superr-selector-s2/");
+    await expect(page.locator("h1")).toContainText("SupeRR Selector Season 2");
+    await expect(page.locator("body")).toContainText("193,988");
+
     await page.goto("/projects/glucotwin-ai/");
     await expect(page.locator(".medical-disclaimer")).toContainText("not a certified medical device");
 
@@ -53,8 +89,28 @@ test.describe("Portfolio E2E Verification", () => {
 
     await page.goto("/research/air-2026-marl-traffic-control/");
     await expect(page.locator("h1")).toContainText("Multi-Agent Reinforcement Learning");
+    await expect(page.locator("body")).toContainText("DOI pending Springer publication");
+
+    await page.goto("/writing/self-healing-llm-agents/");
+    await expect(page.locator("h1")).toContainText("Self-Healing LLM Agents");
+
+    await page.goto("/writing/spatial-risk-routing-h3-networkx/");
+    await expect(page.locator("h1")).toContainText("H3 Indexing");
+
+    await page.goto("/writing/decentralized-marl-traffic-signal-control/");
+    await expect(page.locator("h1")).toContainText("Decentralized Multi-Agent RL");
 
     await page.goto("/resume/");
     await expect(page.locator("h1")).toContainText("Pyadhindi Lakshmi Narasimha Reddy");
+
+    await page.goto("/resume.html");
+    await expect(page.locator("h1")).toContainText("Pyadhindi Lakshmi Narasimha Reddy");
+  });
+
+  test("prefers-reduced-motion cleanly disables decorative animations", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(page.locator("#hero-name")).toContainText("Nani");
+    await expect(page.locator("#typing-role")).toContainText("AI/ML");
   });
 });

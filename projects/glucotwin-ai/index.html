@@ -66,7 +66,7 @@
     </header>
 
     <section class="cs-grid" aria-label="Case study technical breakdown">
-      <article class="cs-card"><h2>01 · Overview</h2><p>GlucoTwin AI is an educational research prototype exploring 60-minute and 120-minute blood-glucose forecasting from Continuous Glucose Monitoring (CGM) streams using LightGBM and PyTorch.</p></article>
+      <article class="cs-card"><h2>01 · Approach &amp; Overview</h2><p>GlucoTwin AI is an educational research prototype exploring 60-minute and 120-minute blood-glucose forecasting from Continuous Glucose Monitoring (CGM) streams using LightGBM and PyTorch.</p></article>
       <article class="cs-card"><h2>02 · Problem Statement</h2><p>Noisy CGM streams and delayed glycemic dynamics make anticipating upcoming hypoglycemic (&lt;70 mg/dL) or hyperglycemic (&gt;180 mg/dL) excursions challenging.</p></article>
       <article class="cs-card"><h2>03 · System Constraints</h2><p>Must prevent temporal data leakage across patient splits, handle CGM sensor dropouts cleanly, and clearly frame all outputs as non-clinical research prototypes.</p></article>
       <article class="cs-card"><h2>04 · Architecture Summary</h2><p>Streamlit Digital Twin UI + Shanghai T2DM Ingestion (112,462 readings) → Rolling Glycemic Feature Store → LightGBM / PyTorch Multi-Horizon Engine → Forecast Curve + Hypo/Hyperglycemia Alert Trigger.</p></article>
@@ -84,7 +84,7 @@
       <article class="cs-card"><h2>09 · Security &amp; Privacy</h2><p>Processes anonymized public research cohorts locally without transmitting personal health information to third-party APIs.</p></article>
       <article class="cs-card"><h2>10 · Performance Characteristics</h2><p>LightGBM inference generates interactive 60-min and 120-min forecast curves in milliseconds inside Streamlit.</p></article>
       <article class="cs-card"><h2>11 · Verified Results</h2><p>Processed 112,462 Shanghai T2DM CGM readings into a working 60/120-minute interactive digital twin prototype. Formal cross-cohort RMSE/MAE publication benchmarks remain marked todo.</p></article>
-      <article class="cs-card"><h2>12 · Engineering Lessons</h2><p>Velocity and rolling-volatility features capture rapid post-prandial rises far more effectively than raw glucose lags alone.</p></article>
+      <article class="cs-card"><h2>12 · Trade-offs &amp; What I'd Do Differently</h2><p>Velocity and rolling-volatility features capture rapid post-prandial rises far more effectively than raw glucose lags alone.</p></article>
 
       <article class="cs-card is-wide">
         <h2>Evidence-Backed Claims Registry</h2>

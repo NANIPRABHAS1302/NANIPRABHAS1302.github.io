@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decentralized Multi-Agent RL for Resilient Traffic Signal Control | Engineering Notes — Nani</title>
+  <meta name="description" content="Key engineering insights from our accepted AIR 2026 (Springer LNNS) paper on decentralized PPO traffic signal control, queue drift detection, and efficiency-vs-resilience trade-offs in SUMO." />
+  <link rel="canonical" href="https://naniprabhas1302.github.io/writing/decentralized-marl-traffic-signal-control/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Decentralized Multi-Agent RL for Resilient Traffic Signal Control" />
+  <meta property="og:description" content="Grounded analysis of decentralized PPO MARL, queue-based drift detection, and 4.25% SUMO queue reduction from AIR 2026 (Springer LNNS)." />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <style>
+    body { background: #0B0D12; color: #F8FAFC; }
+    .note-shell { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .note-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .note-article { background: #0D1117; border: 1px solid rgba(225, 29, 72, 0.32); border-radius: 16px; padding: 2rem; }
+    .note-kicker { font-family: "Fira Code", monospace; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #FB7185; }
+    .note-article h1 { margin: 0.45rem 0 0.65rem; font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.25; color: #FFFFFF; }
+    .note-meta { color: #94A3B8; font-size: 0.88rem; margin: 0 0 1.4rem; }
+    .note-article h2 { margin: 1.65rem 0 0.6rem; font-size: 1.05rem; font-family: "Fira Code", monospace; color: #FB7185; text-transform: uppercase; letter-spacing: 0.05em; }
+    .note-article p, .note-article li { color: #CBD5E1; font-size: 0.96rem; line-height: 1.72; }
+    .note-article ul { padding-left: 1.25rem; }
+    .note-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-family: "Fira Code", monospace; font-size: 0.82rem; }
+    .note-table th, .note-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #21262D; text-align: left; }
+    .note-table th { color: #FB7185; border-bottom-color: #30363D; }
+    .note-table td { color: #E2E8F0; }
+    .note-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.75rem; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#note-main">Skip to article</a>
+  <main id="note-main" class="note-shell">
+    <nav class="note-nav" aria-label="Breadcrumb">
+      <a href="../../index.html#writing" class="btn btn-outline btn-sm">&larr; Back to Engineering Notes</a>
+      <a href="../../research/air-2026-marl-traffic-control/" class="btn btn-secondary btn-sm">AIR 2026 Publication Page</a>
+    </nav>
+
+    <article class="note-article">
+      <span class="note-kicker">Engineering Note 03 · Multi-Agent Reinforcement Learning (AIR 2026 · Springer LNNS)</span>
+      <h1>Decentralized Multi-Agent RL for Resilient Traffic Signal Control</h1>
+      <p class="note-meta">Grounded in accepted <strong>AIR 2026 (Springer LNNS)</strong> paper (DOI pending Springer publication) · <a href="https://orcid.org/0009-0001-6721-2855" target="_blank" rel="noopener noreferrer" style="color:#FB7185;text-decoration:underline;">ORCID 0009-0001-6721-2855</a></p>
+
+      <h2>1. The Centralized Scaling &amp; Non-Stationarity Problem</h2>
+      <p>Centralized reinforcement learning controllers struggle on real urban arterial corridors because the joint action space grows exponentially with the number of intersections and a single telemetry outage stalls network-wide control. In our accepted AIR 2026 study, each intersection operates as an independent <strong>decentralized Proximal Policy Optimization (PPO)</strong> agent observing local lane queues and signal phases inside a 5-intersection SUMO traffic simulation.</p>
+
+      <h2>2. Queue-Based Drift Detection &amp; Self-Healing Recovery</h2>
+      <p>Sudden demand surges or sensor anomalies induce policy distribution shift across neighboring intersections. Adding a lightweight queue-based drift detector monitors rolling queue variance and triggers bounded self-healing recovery adjustments when an intersection degrades—keeping the multi-agent network stable without central retraining pauses.</p>
+
+      <h2>3. Verified SUMO Benchmark (5-Intersection Network · 3 Independent Runs)</h2>
+      <table class="note-table">
+        <thead>
+          <tr><th>Controller</th><th>Avg Queue (Vehicles)</th><th>Queue Delta vs. Fixed-Time</th><th>Avg Waiting Time (s)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fixed-time baseline</td><td>36.09</td><td>—</td><td>5141.06</td></tr>
+          <tr><td>Decentralized PPO (no self-healing)</td><td>34.56</td><td>−4.25%</td><td>5084.30 (−1.10%)</td></tr>
+          <tr><td>Decentralized PPO + Self-Healing</td><td>34.85</td><td>−3.46%</td><td>5241.06 (+1.94%)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>4. Quantifying the Efficiency-vs-Resilience Trade-Off</h2>
+      <ul>
+        <li><strong>Nominal Efficiency vs. Recovery Margin:</strong> Standard decentralized PPO achieved the lowest nominal queue (<strong>34.56</strong> vehicles, <strong>−4.25%</strong> vs. fixed-time), while enabling self-healing recovery maintained a <strong>−3.46%</strong> queue gain at a modest <strong>+1.94%</strong> waiting-time overhead during corrective transitions.</li>
+        <li><strong>Takeaway for Production Control Systems:</strong> Just as in LLM agent reliability (<code>TraceRecover</code>), resilience layers carry a measurable nominal cost that must be explicitly benchmarked rather than assumed free.</li>
+      </ul>
+
+      <div class="note-links">
+        <a href="../../research/air-2026-marl-traffic-control/" class="btn btn-primary btn-sm">Full AIR 2026 Publication Page</a>
+        <a href="https://orcid.org/0009-0001-6721-2855" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Verify on ORCID ↗</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

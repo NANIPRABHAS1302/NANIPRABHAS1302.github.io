@@ -78,6 +78,7 @@
   <link rel="stylesheet" href="css/architecture.css" />
   <link rel="stylesheet" href="css/ai-suite.css" />
   <script src="js/data.js" defer></script>
+  <script src="js/analytics.js" defer></script>
   <script src="js/ai-suite.js" defer></script>
   <script type="module" src="js/main.js"></script>
 </head>
@@ -118,6 +119,7 @@
         <li><a href="#projects" class="nav-link">Projects</a></li>
         <li><a href="#experience" class="nav-link">Experience</a></li>
         <li><a href="#research" class="nav-link">Research</a></li>
+        <li><a href="#writing" class="nav-link">Writing</a></li>
         <li><a href="#certifications" class="nav-link">Credentials</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
@@ -202,11 +204,12 @@
         <li><a href="#ai-suite" class="drawer-link">AI Systems &amp; MLOps Suite</a></li>
         <li><a href="#experience" class="drawer-link">Experience &amp; Education</a></li>
         <li><a href="#research" class="drawer-link">Research &amp; Publications</a></li>
+        <li><a href="#writing" class="drawer-link">Technical Writing</a></li>
         <li><a href="#certifications" class="drawer-link">Certifications &amp; Awards</a></li>
         <li><a href="#contact" class="drawer-link">Contact</a></li>
       </ul>
       <div class="drawer-footer">
-        <a href="assets/resume.pdf" class="btn btn-primary btn-full" download>Download Resume</a>
+        <a href="resume.html" class="btn btn-primary btn-full">1-Page ATS Resume (Print / PDF)</a>
       </div>
     </aside>
   </div>
@@ -314,7 +317,7 @@
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a id="resume-download-btn" href="resume/index.html" class="btn btn-secondary">
+            <a id="resume-download-btn" href="resume.html" class="btn btn-secondary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                 <polyline points="14 2 14 8 20 8"></polyline>
@@ -491,7 +494,7 @@
         <div class="metrics-svg-card" id="gh-metrics-svg-card" aria-label="Live 3D GitHub Metrics SVG">
           <div class="metrics-panel-head">
             <h4>3D GitHub Metrics Overview</h4>
-            <span class="metrics-sub-tag">Auto-Refreshed Every 3h</span>
+            <span class="metrics-sub-tag">Auto-Refreshed Every 6h</span>
           </div>
           <div class="metrics-svg-frame">
             <img
@@ -1210,6 +1213,71 @@
       </div>
 
       <div id="research-grid" class="research-grid"></div>
+    </section>
+
+    <!-- 7.5 Technical Writing & Engineering Notes (static markup, zero CLS) -->
+    <section id="writing" class="section container reveal" aria-labelledby="writing-title">
+      <div class="section-header">
+        <span class="section-kicker">Technical Writing &amp; Engineering Notes</span>
+        <h2 class="section-title" id="writing-title">Architecture Notes from Production Builds</h2>
+        <p class="section-subtitle">Grounded technical write-ups covering measured benchmarks, data contracts, and architectural trade-offs from my actual repositories and accepted research.</p>
+      </div>
+
+      <div class="research-grid">
+        <article class="card research-card is-featured">
+          <div class="research-badge-row">
+            <span class="research-pill">LLM Reliability · Observability</span>
+            <span class="research-period">TraceRecover &amp; AgentHeal</span>
+          </div>
+          <h3 class="research-title">Designing Self-Healing LLM Agents &amp; Fault Recovery Observability</h3>
+          <p class="research-summary">How separating committed vs. discarded tool traces, deterministic 6-class fault recovery (0.335 ms overhead), and NLI abstention gating deliver 100%/89%/79% task success with 0.0% hallucination and 90.0% fault recovery.</p>
+          <div class="tag-row">
+            <span class="tag">TraceRecover</span>
+            <span class="tag">AgentHeal</span>
+            <span class="tag">OpenTelemetry</span>
+            <span class="tag">NLI Grounding</span>
+          </div>
+          <div style="margin-top:0.65rem;">
+            <a href="writing/self-healing-llm-agents/index.html" class="btn btn-secondary btn-sm">Read Engineering Note &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card research-card">
+          <div class="research-badge-row">
+            <span class="research-pill is-secondary">Geospatial · Routing</span>
+            <span class="research-period">UrbanShield-AI</span>
+          </div>
+          <h3 class="research-title">Spatial Risk Routing with H3 Indexing &amp; NetworkX</h3>
+          <p class="research-summary">Indexing 1,397 Uber H3 Res-8 hexagons across 4 Indian cities with explicit observed/modelled/unobserved factor provenance, 5-profile P50/P90 probabilistic fleet routing, and TTL-bounded Guardian Circle privacy.</p>
+          <div class="tag-row">
+            <span class="tag">Uber H3 Res-8</span>
+            <span class="tag">NetworkX</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Open Data</span>
+          </div>
+          <div style="margin-top:0.65rem;">
+            <a href="writing/spatial-risk-routing-h3-networkx/index.html" class="btn btn-secondary btn-sm">Read Engineering Note &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card research-card">
+          <div class="research-badge-row">
+            <span class="research-pill is-secondary">MARL · AIR 2026</span>
+            <span class="research-period">Springer LNNS</span>
+          </div>
+          <h3 class="research-title">Decentralized Multi-Agent RL for Resilient Traffic Signal Control</h3>
+          <p class="research-summary">Quantifying the efficiency-vs-resilience trade-off of queue-based drift detection and self-healing PPO control on a 5-intersection SUMO network (4.25% nominal queue reduction vs. 3.46% with self-healing).</p>
+          <div class="tag-row">
+            <span class="tag">Decentralized PPO</span>
+            <span class="tag">SUMO</span>
+            <span class="tag">Drift Detection</span>
+            <span class="tag">AIR 2026</span>
+          </div>
+          <div style="margin-top:0.65rem;">
+            <a href="writing/decentralized-marl-traffic-signal-control/index.html" class="btn btn-secondary btn-sm">Read Engineering Note &rarr;</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- 8. Certifications, Hackathons & Achievements -->

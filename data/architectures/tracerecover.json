@@ -1,7 +1,7 @@
 {
   "id": "tracerecover",
   "title": "TraceRecover — Self-Healing LLM Agent Reliability Architecture",
-  "subtitle": "FastAPI Dashboard · Gemini 503 Failover · 4-bit QLoRA Recovery (Qwen2.5-7B-Instruct) · 219 Passing Tests · 0% Hallucination",
+  "subtitle": "FastAPI Dashboard · Gemini 503 Failover · 4-bit QLoRA Recovery (Qwen2.5-7B-Instruct) · 217 Passing CI Tests · 0% Hallucination",
   "lanes": [
     { "id": "client", "title": "Client & Planning", "accent": "#38BDF8" },
     { "id": "execution", "title": "Execution & Faults", "accent": "#818CF8" },
@@ -68,9 +68,9 @@
       "type": "decision",
       "label": "Deterministic Verifier",
       "tech": "verifier.py",
-      "metric": "219 passing tests",
+      "metric": "217 passing CI tests",
       "module": "verifier.py",
-      "description": "Validates every candidate answer and recovered tool output against execution trace evidence (backed by 219 passing unit/integration tests).",
+      "description": "Validates every candidate answer and recovered tool output against execution trace evidence (backed by 217 passing CI tests, 4 skipped).",
       "io": "Recovered Plan / Trace -> Verified Verdict",
       "fallback": "Rejects ungrounded claims and routes immediately to crimson abstain branch"
     },

@@ -1,0 +1,30 @@
+{
+  "slug": "agentheal",
+  "title": "AgentHeal",
+  "tagline": "Framework-agnostic, 100% offline self-healing reliability layer for tool-calling LLM agents achieving 90.91% task pass and 90.0% fault recovery on AgentHeal-Bench v1.",
+  "repoUrl": "https://github.com/NANIPRABHAS1302/agentheal",
+  "architecturePath": "data/architectures/agentheal.json",
+  "categories": ["AI-ML", "Web"],
+  "stack": ["Python", "FastAPI", "React", "Vite", "SQLite", "OpenTelemetry", "Typer", "Mypy Strict"],
+  "medicalDisclaimer": false,
+  "featured": true,
+  "sections": {
+    "overview": "AgentHeal intercepts every tool call via a composable @heal decorator or framework adapter (Plain, OpenAI, LangGraph, Gemini), diagnoses six failure classes deterministically, and executes a bounded recovery cascade with W3C OpenTelemetry tracing.",
+    "problem": "Production tool-calling LLM agents silently fail or burn tokens in infinite retry loops when encountering hallucinated tool names, typoed JSON keys, out-of-range arguments, API timeouts, or empty search payloads.",
+    "constraints": "Must operate 100% offline with sub-millisecond deterministic overhead, strict static typing (mypy --strict), and honest escalation when faults are genuinely unrecoverable.",
+    "architectureSummary": "Framework Adapters & @heal -> 6-Class DetectorSuite (wrong_tool, schema_violation, bad_args, timeout, empty_result, loop) -> 5-Policy Recovery Cascade (RepairArgs -> RetryBackoff -> FallbackTool -> Replan -> Escalate) -> JSONL / SQLite / OTLP Exporter -> FastAPI + React/Vite Dark-Mode Dashboard.",
+    "dataContracts": "Every intercepted invocation writes structured JSONL span records with run_id, span_id, failure_class, policy_applied, token/cost delta, and latency_ms, persisted to SqliteTraceStore and exportable as OTLP/JSON.",
+    "keyDecisions": "Chose rule-first deterministic detection and fuzzy parameter repair before LLM replanning, keeping overhead to 0.335 ms mean latency and 19.70 extra tokens ($0.000059) per recovery instead of expensive LLM-as-a-judge loops.",
+    "failureModes": "Explicitly tests 12 intentionally unrecoverable tasks across all 6 failure classes to prove the Escalate policy halts cleanly (12/12 honest escalations) rather than hallucinating or looping indefinitely.",
+    "testing": "49 passing pytest tests across Python 3.10, 3.11, and 3.12 with 95.4% test coverage (85% CI floor), ruff lint/format checks, mypy --strict across 41 files, and clean TypeScript/Vite dashboard builds.",
+    "security": "No external API keys required by default (.env.example provided), zero shell execution inside argument repair, and strict Pydantic/schema validation across FastAPI dashboard endpoints.",
+    "performance": "Mean recovery latency of 0.335 ms across 132 benchmark tasks (+0.332 ms vs baseline) with only +2,128 total tokens (+$0.006384 USD) to recover 108 injected tool failures.",
+    "results": "On AgentHeal-Bench v1 (132 tasks, seed=42), AgentHeal lifted task success from 9.09% (12/132) to 90.91% (120/132, +81.82 pp) with 90.00% fault recovery (108/120), 100% clean-control retention (12/12), and 49/49 passing tests at 95.4% coverage.",
+    "lessons": "Trade-offs & What I'd Do Differently: Deterministic argument repair solves syntactic/schema mismatches cheaply, but semantically wrong arguments (valid schema, wrong entity) still require claim-level grounding (as in TraceRecover). Next iteration would introduce async-native @aheal middleware and direct MCP server interception from day one."
+  },
+  "claims": [
+    { "id": "ah-bench-pass", "statement": "AgentHeal-Bench v1 task success rate of 90.91% (120/132) vs 9.09% baseline (+81.82 pp)", "metric": "90.91% pass (+81.82 pp)", "status": "verified", "evidence": "data/evidence/agentheal-benchmark.json" },
+    { "id": "ah-recovery", "statement": "90.00% fault recovery rate (108/120) with 12/12 honest escalations at 0.335 ms mean latency", "metric": "90.0% recovery · 0.335 ms", "status": "verified", "evidence": "data/evidence/agentheal-benchmark.json" },
+    { "id": "ah-coverage", "statement": "49 passing pytest tests at 95.4% coverage with ruff and strict mypy across Python 3.10-3.12", "metric": "49 tests · 95.4% cov", "status": "verified", "evidence": "data/evidence/agentheal-benchmark.json" }
+  ]
+}

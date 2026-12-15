@@ -66,7 +66,7 @@
     </header>
 
     <section class="cs-grid" aria-label="Case study technical breakdown">
-      <article class="cs-card"><h2>01 · Overview</h2><p>An explainable AI engineering prototype designed to prioritize preventive biomedical equipment maintenance via risk scoring, anomaly detection, and auditable technician approval workflows.</p></article>
+      <article class="cs-card"><h2>01 · Approach &amp; Overview</h2><p>An explainable AI engineering prototype designed to prioritize preventive biomedical equipment maintenance via risk scoring, anomaly detection, and auditable technician approval workflows.</p></article>
       <article class="cs-card"><h2>02 · Problem Statement</h2><p>Unscheduled biomedical hardware failures disrupt hospital readiness, while opaque black-box alerts create alert fatigue among maintenance engineers.</p></article>
       <article class="cs-card"><h2>03 · System Constraints</h2><p>Must surface transparent per-feature risk drivers (SHAP), separate novel sensor drift (Isolation Forest) from known failure modes, and keep humans in the approval loop.</p></article>
       <article class="cs-card"><h2>04 · Architecture Summary</h2><p>Sensor Telemetry → Preprocessing → ML Risk Model + Isolation Forest → SHAP Explainability → Flask REST API → Live Audit &amp; Approval Dashboard.</p></article>
@@ -84,7 +84,7 @@
       <article class="cs-card"><h2>09 · Security &amp; Privacy</h2><p>Input validation on Flask endpoints, strict HTML escaping in the JS dashboard, and auditable human-approval logging.</p></article>
       <article class="cs-card"><h2>10 · Performance Characteristics</h2><p>Lightweight Scikit-learn inference enables responsive real-time dashboard polling.</p></article>
       <article class="cs-card"><h2>11 · Verified Results</h2><p>Delivered working end-to-end risk prediction, Isolation Forest anomaly flags, SHAP explanations, and browser audit tickets (prototype begun Aug 20, 2026; clinical validation not claimed).</p></article>
-      <article class="cs-card"><h2>12 · Engineering Lessons</h2><p>Pairing anomaly detection with SHAP explanations turns maintenance alerts into actionable engineering triage rather than guesswork.</p></article>
+      <article class="cs-card"><h2>12 · Trade-offs &amp; What I'd Do Differently</h2><p>Pairing anomaly detection with SHAP explanations turns maintenance alerts into actionable engineering triage rather than guesswork.</p></article>
 
       <article class="cs-card is-wide">
         <h2>Evidence-Backed Claims Registry</h2>

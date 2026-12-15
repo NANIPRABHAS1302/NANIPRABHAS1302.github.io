@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://naniprabhas1302.github.io/projects/agentheal/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://naniprabhas1302.github.io/projects/glucotwin-ai/</loc>
     <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
@@ -51,7 +56,27 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://naniprabhas1302.github.io/writing/self-healing-llm-agents/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/writing/spatial-risk-routing-h3-networkx/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/writing/decentralized-marl-traffic-signal-control/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://naniprabhas1302.github.io/resume/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://naniprabhas1302.github.io/resume.html</loc>
     <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
   </url>

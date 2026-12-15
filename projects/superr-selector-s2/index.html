@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SupeRR Selector Season 2 — Engineering Case Study | Nani</title>
-  <meta name="description" content="Bayesian pressure-impact cricket analytics engine evaluating 193,988 validated IPL &amp; Men's T20I deliveries." />
+  <meta name="description" content="Hierarchical Empirical Bayes cricket reliability &amp; IPL 2027 auction valuation engine evaluating 193,988 validated IPL &amp; Men's T20I deliveries across 819 matches." />
   <link rel="canonical" href="https://naniprabhas1302.github.io/projects/superr-selector-s2/" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="SupeRR Selector Season 2 — Engineering Case Study" />
-  <meta property="og:description" content="Bayesian pressure-impact cricket analytics engine evaluating 193,988 validated IPL &amp; Men's T20I deliveries." />
+  <meta property="og:description" content="Hierarchical Empirical Bayes cricket reliability &amp; IPL 2027 auction valuation engine evaluating 193,988 validated IPL &amp; Men's T20I deliveries across 819 matches." />
   <meta property="og:url" content="https://naniprabhas1302.github.io/projects/superr-selector-s2/" />
   <meta property="og:image" content="https://naniprabhas1302.github.io/assets/banner.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23DC2626'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='system-ui,sans-serif' font-size='26' font-weight='800'%3ENR%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../../css/style.css" />
   <link rel="stylesheet" href="../../css/architecture.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SupeRR Selector Season 2","description":"Bayesian pressure-impact cricket analytics engine evaluating 193,988 validated IPL & Men's T20I deliveries.","codeRepository":"https://github.com/NANIPRABHAS1302/superr-selector-s2","programmingLanguage":["Python","Pandas","NumPy","SciPy"],"author":{"@type":"Person","name":"Pyadhindi Lakshmi Narasimha Reddy","sameAs":"https://orcid.org/0009-0001-6721-2855"},"url":"https://naniprabhas1302.github.io/projects/superr-selector-s2/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SupeRR Selector Season 2","description":"Hierarchical Empirical Bayes cricket reliability & IPL 2027 auction valuation engine evaluating 193,988 validated IPL & Men's T20I deliveries across 819 matches.","codeRepository":"https://github.com/NANIPRABHAS1302/superr-selector-s2","programmingLanguage":["Python","Pandas","NumPy","SciPy"],"author":{"@type":"Person","name":"Pyadhindi Lakshmi Narasimha Reddy","sameAs":"https://orcid.org/0009-0001-6721-2855"},"url":"https://naniprabhas1302.github.io/projects/superr-selector-s2/"}</script>
   <style>
     body { background: #0B0B0E; color: #F8FAFC; }
     .cs-shell { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
@@ -57,8 +57,8 @@
     <header class="cs-hero">
       <span class="cs-kicker">12-Section Engineering Case Study</span>
       <h1>SupeRR Selector Season 2</h1>
-      <p class="cs-tagline">Bayesian pressure-impact cricket analytics engine evaluating 193,988 validated IPL &amp; Men's T20I deliveries.</p>
-      <div class="cs-stack"><span class="cs-pill">Python</span><span class="cs-pill">Pandas</span><span class="cs-pill">NumPy</span><span class="cs-pill">SciPy</span><span class="cs-pill">Scikit-learn</span><span class="cs-pill">Bayesian Modeling</span><span class="cs-pill">Streamlit</span><span class="cs-pill">Plotly</span></div>
+      <p class="cs-tagline">Hierarchical Empirical Bayes cricket reliability &amp; IPL 2027 auction valuation engine evaluating 193,988 validated IPL &amp; Men's T20I deliveries across 819 matches.</p>
+      <div class="cs-stack"><span class="cs-pill">Python</span><span class="cs-pill">Pandas</span><span class="cs-pill">NumPy</span><span class="cs-pill">SciPy</span><span class="cs-pill">Scikit-learn</span><span class="cs-pill">Empirical Bayes</span><span class="cs-pill">Streamlit</span><span class="cs-pill">Plotly</span></div>
       <div class="cs-actions">
         <a href="https://github.com/NANIPRABHAS1302/superr-selector-s2" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Inspect Source Code</a>
         
@@ -66,10 +66,10 @@
     </header>
 
     <section class="cs-grid" aria-label="Case study technical breakdown">
-      <article class="cs-card"><h2>01 · Overview</h2><p>SupeRR Selector Season 2 quantifies situational clutch performance across IPL and Men's T20I cricket using a continuous ball-by-ball Pressure Index and empirical Bayes shrinkage.</p></article>
-      <article class="cs-card"><h2>02 · Problem Statement</h2><p>Raw batting averages and strike rates ignore chase leverage, remaining wickets, and phase-specific pressure, over-crediting low-leverage stat padding.</p></article>
-      <article class="cs-card"><h2>03 · System Constraints</h2><p>Must clean inconsistent raw ball-by-ball feeds across 883 matches and stabilize small-sample players without distorting elite high-leverage specialists.</p></article>
-      <article class="cs-card"><h2>04 · Architecture Summary</h2><p>Six-stage analytics pipeline: Raw IPL/T20I Ingestion (237,170 records) → Validation (193,988 deliveries / 819 matches) → Bayesian Pressure Model → Empirical Bayes Shrinkage → Continuous Pressure Index → Streamlit &amp; Plotly Dashboard.</p></article>
+      <article class="cs-card"><h2>01 · Approach &amp; Overview</h2><p>SupeRR Selector Season 2 quantifies situational clutch reliability across 824 batters and 596 bowlers using a continuous ball-by-ball Pressure Index (PI in [0, 1]), 5-fold out-of-fold expected baselines, and DerSimonian-Laird Empirical Bayes shrinkage.</p></article>
+      <article class="cs-card"><h2>02 · Problem Statement</h2><p>Conventional franchise auction averages treat garbage-time runs and death-over rescues equally, ignore venue scoring bias, and overpay for hot small-sample streaks without quantifying posterior uncertainty.</p></article>
+      <article class="cs-card"><h2>03 · System Constraints</h2><p>Must filter 237,170 raw relational CSV records (883 matches) into a clean, SHA-256 audited official corpus without leaking target baselines, while keeping the 7-page Streamlit War Room runnable on a clean clone without redistributing proprietary raw CSVs.</p></article>
+      <article class="cs-card"><h2>04 · Architecture Summary</h2><p>9-Stage Modular Pipeline: 6-CSV Data Audit &amp; Cleaning (193,988 official deliveries / 819 matches) -&gt; Match-State &amp; Venue-Par Shrinkage -&gt; Continuous Pressure Engine (PI &gt;= 0.65 HP slice) -&gt; 5-Fold OOF Expected Runs/Dismissals &amp; Contextual RAA -&gt; DerSimonian-Laird Empirical Bayes Scorer -&gt; 2D Auction Tiering (202 Bat / 184 Bowl Spec-2) -&gt; 7-Page Streamlit War Room.</p></article>
 
       <article class="cs-card is-wide">
         <h2>Interactive Architecture Flow</h2>
@@ -77,18 +77,18 @@
         <div id="case-study-arch-diagram" data-arch-src="../../data/architectures/superr-selector-s2.json"></div>
       </article>
 
-      <article class="cs-card"><h2>05 · Data Contracts</h2><p>Normalized delivery-level Parquet/CSV schema tracking match_id, innings, over, ball, wickets_in_hand, required_run_rate, leverage_index, and posterior impact score.</p></article>
-      <article class="cs-card"><h2>06 · Key Design Decisions</h2><p>Selected empirical Bayes shrinkage over hard minimum-ball cutoffs so emerging players retain calibrated uncertainty intervals.</p></article>
-      <article class="cs-card"><h2>07 · Failure Modes &amp; Recovery</h2><p>Detects incomplete overs, abandoned rain-affected chases, and missing target totals during validation before pressure scoring.</p></article>
-      <article class="cs-card"><h2>08 · Testing &amp; Validation</h2><p>Schema integrity assertions verify zero NaN pressure indices and monotonic leverage behavior across death-over chases.</p></article>
-      <article class="cs-card"><h2>09 · Security &amp; Privacy</h2><p>Static read-only analytics dataset with zero external credential dependencies in the Streamlit UI.</p></article>
-      <article class="cs-card"><h2>10 · Performance Characteristics</h2><p>Vectorized NumPy and Pandas computations score all 193,988 validated deliveries in seconds.</p></article>
-      <article class="cs-card"><h2>11 · Verified Results</h2><p>Validated 193,988 deliveries across 819 matches (from 237,170 raw records / 883 matches), powering clutch rankings related to Rank #46 in IPL Crunch '26.</p></article>
-      <article class="cs-card"><h2>12 · Engineering Lessons</h2><p>Separating match-state leverage from outcome variance exposes undervalued middle-order finishers invisible in traditional leaderboards.</p></article>
+      <article class="cs-card"><h2>05 · Data Contracts</h2><p>Normalized delivery-level tables and precomputed outputs/ CSV/JSON schemas tracking posterior mean, posterior SE, 95% credible interval, conservative lower bound L_i = theta_hat - 1.96 * SE, reliability R_i, and Spec-2 tier assignment.</p></article>
+      <article class="cs-card"><h2>06 · Key Design Decisions</h2><p>Ranked players by conservative 95% lower bound L_i under Normal-Normal Empirical Bayes shrinkage (tau^2_bat = 0.002760, tau^2_bowl = 0.002764) rather than raw high-pressure averages or hard last-5-overs cutoffs, protecting auction budgets from small-sample noise.</p></article>
+      <article class="cs-card"><h2>07 · Failure Modes &amp; Recovery</h2><p>Explicitly isolates DLS rain-revised targets, Super Overs, and developmental matches in match_exclusion_log.csv, and enforces monotonicity audits under rising Required Run Rate.</p></article>
+      <article class="cs-card"><h2>08 · Testing &amp; Validation</h2><p>115 total automated pytest audits across 16 test suites (54 clean-clone mathematical, shrinkage, and dashboard consistency checks passing in GitHub Actions CI in 3.03s; 61 full-data audits verified locally).</p></article>
+      <article class="cs-card"><h2>09 · Security &amp; Privacy</h2><p>Proprietary raw competition CSVs are gitignored; zero external API credentials required in the Dockerized Streamlit dashboard.</p></article>
+      <article class="cs-card"><h2>10 · Performance Characteristics</h2><p>Vectorized NumPy/Pandas transformations and precomputed outputs/ JSON/CSV artifacts load the 7-page interactive Streamlit War Room in seconds.</p></article>
+      <article class="cs-card"><h2>11 · Verified Results</h2><p>Validated 193,988 IPL &amp; Men's T20I deliveries across 819 matches (2022-2026), qualifying 202 batters (#1 Tim David: +0.1594, L_i +0.0960) and 184 bowlers (#1 Jasprit Bumrah: +0.1040, L_i +0.0543), verified by 115 pytest audits (54 clean-clone CI).</p></article>
+      <article class="cs-card"><h2>12 · Trade-offs &amp; What I'd Do Differently</h2><p>Trade-offs &amp; What I'd Do Differently: Conservative lower-bound shrinkage prevents overpaying for small-sample breakout seasons at the cost of under-ranking uncapped rookies under 60 HP balls. Next iteration would add exponential seasonal recency decay, fielding impact, and an integer linear programming (ILP) squad-purse optimizer inside the War Room.</p></article>
 
       <article class="cs-card is-wide">
         <h2>Evidence-Backed Claims Registry</h2>
-        <ul class="claims-list"><li class="claim-row"><span>Validated 193,988 IPL &amp; T20I deliveries across 819 matches (from 237,170 raw records / 883 matches) <a href="../../data/evidence/superr-selector-metrics.json" style="color:#FF6B6B;text-decoration:underline;font-family:'Fira Code',monospace;font-size:0.74rem;">evidence JSON</a></span><span class="claim-badge is-verified">VERIFIED · 193,988 deliveries / 819 matches</span></li><li class="claim-row"><span>Related competitive milestone: Rank #46 in IPL Crunch '26 analyzing 289,673+ records <a href="../../data/evidence/superr-selector-metrics.json" style="color:#FF6B6B;text-decoration:underline;font-family:'Fira Code',monospace;font-size:0.74rem;">evidence JSON</a></span><span class="claim-badge is-verified">VERIFIED · Rank #46</span></li></ul>
+        <ul class="claims-list"><li class="claim-row"><span>Validated 193,988 IPL &amp; T20I deliveries across 819 matches (from 237,170 raw records / 883 matches) with 115 pytest audits (54 clean-clone CI) <a href="../../data/evidence/superr-selector-metrics.json" style="color:#FF6B6B;text-decoration:underline;font-family:'Fira Code',monospace;font-size:0.74rem;">evidence JSON</a></span><span class="claim-badge is-verified">VERIFIED · 193,988 deliveries · 115 audits</span></li><li class="claim-row"><span>Related competitive milestone: Rank #46 in IPL Crunch '26 analyzing 289,673+ records <a href="../../data/evidence/superr-selector-metrics.json" style="color:#FF6B6B;text-decoration:underline;font-family:'Fira Code',monospace;font-size:0.74rem;">evidence JSON</a></span><span class="claim-badge is-verified">VERIFIED · Rank #46</span></li></ul>
       </article>
     </section>
   </main>

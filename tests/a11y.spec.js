@@ -4,10 +4,18 @@ import AxeBuilder from "@axe-core/playwright";
 const ROUTES = [
   "/",
   "/projects/tracerecover/",
+  "/projects/urbanshield-ai/",
+  "/projects/agentheal/",
+  "/projects/superr-selector-s2/",
   "/projects/glucotwin-ai/",
   "/labs/tracerecover/",
   "/research/air-2026-marl-traffic-control/",
-  "/resume/"
+  "/research/sacscj-2026-waste-classification/",
+  "/writing/self-healing-llm-agents/",
+  "/writing/spatial-risk-routing-h3-networkx/",
+  "/writing/decentralized-marl-traffic-signal-control/",
+  "/resume/",
+  "/resume.html"
 ];
 
 const VIEWPORTS = [
