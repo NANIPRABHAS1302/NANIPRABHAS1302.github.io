@@ -347,6 +347,7 @@ const urls = [
   `${BASE_URL}/`,
   ...projects.map((p) => `${BASE_URL}/projects/${p.slug}/`),
   `${BASE_URL}/labs/tracerecover/`,
+  `${BASE_URL}/skyline/`,
   ...profile.publications.map((pub) => `${BASE_URL}/research/${pub.slug}/`),
   ...writingSlugs.map((slug) => `${BASE_URL}/writing/${slug}/`),
   `${BASE_URL}/resume/`,

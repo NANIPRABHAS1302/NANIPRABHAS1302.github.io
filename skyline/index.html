@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Contribution Skyline — Nani (NANIPRABHAS1302)</title>
+  <meta name="description" content="Interactive 3D Obsidian and Crimson GitHub contribution skyline for Pyadhindi Lakshmi Narasimha Reddy (NANIPRABHAS1302). Hover dates, click any day to inspect public repositories, commits, PRs, and issues, and filter by month or project." />
+  <link rel="canonical" href="https://naniprabhas1302.github.io/skyline/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Interactive Contribution Skyline — NANIPRABHAS1302" />
+  <meta property="og:description" content="Explore 365 days of public GitHub commits, PRs, and issues across an interactive Obsidian & Crimson 3D skyline." />
+  <meta property="og:url" content="https://naniprabhas1302.github.io/skyline/" />
+  <meta property="og:image" content="https://naniprabhas1302.github.io/assets/banner.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E11D48'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='system-ui,sans-serif' font-size='26' font-weight='800'%3ENR%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="skyline.css" />
+  <script src="skyline.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#skyline-main">Skip to interactive skyline</a>
+
+  <header class="sky-topbar">
+    <nav class="sky-nav" aria-label="Skyline navigation">
+      <a href="../index.html" class="sky-brand">
+        <span class="sky-badge" aria-hidden="true">NR</span>
+        <span>&larr; Back to Portfolio</span>
+      </a>
+      <div class="sky-nav-links">
+        <a href="../index.html#projects" class="sky-link">Projects</a>
+        <a href="../resume.html" class="sky-link">ATS Resume</a>
+        <a href="https://github.com/NANIPRABHAS1302" target="_blank" rel="noopener noreferrer" class="sky-btn-primary">GitHub Profile &#8599;</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="skyline-main" class="sky-shell">
+    <!-- Hero Header -->
+    <section class="sky-hero" aria-labelledby="sky-page-title">
+      <div class="sky-hero-copy">
+        <div class="sky-kicker-row">
+          <span class="sky-live-dot" aria-hidden="true"></span>
+          <span class="sky-kicker">INTERACTIVE 365-DAY PUBLIC ACTIVITY</span>
+          <span id="sky-source-badge" class="sky-source-pill">Syncing live data...</span>
+        </div>
+        <h1 id="sky-page-title">Contribution Skyline Explorer</h1>
+        <p class="sky-subtitle">
+          Hover or focus any prism to inspect daily volume. Click or press <kbd>Enter</kbd> on any active day to open its public repository breakdown (commits, PRs, and issues). Use arrow keys to step across days.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filter Controls -->
+    <section class="sky-controls" aria-label="Skyline filters and view mode">
+      <div class="sky-filter-group">
+        <label for="skyline-month-filter" class="sky-label">Month</label>
+        <select id="skyline-month-filter" class="sky-select" aria-label="Filter skyline by month">
+          <option value="all">All Months (365d)</option>
+        </select>
+      </div>
+
+      <div class="sky-filter-group sky-filter-repo">
+        <label for="skyline-repo-filter" class="sky-label">Public Repository</label>
+        <select id="skyline-repo-filter" class="sky-select" aria-label="Filter skyline by repository">
+          <option value="all">All Public Repositories</option>
+        </select>
+      </div>
+
+      <div class="sky-filter-group sky-view-group">
+        <span class="sky-label" id="view-mode-label">View Mode</span>
+        <div class="sky-segmented" role="group" aria-labelledby="view-mode-label">
+          <button type="button" id="view-isometric-btn" class="sky-seg-btn is-active" aria-pressed="true">3D Isometric</button>
+          <button type="button" id="view-bar-btn" class="sky-seg-btn" aria-pressed="false">Bar Timeline</button>
+        </div>
+      </div>
+
+      <button type="button" id="skyline-reset-btn" class="sky-reset-btn" hidden>Reset Filters</button>
+    </section>
+
+    <!-- Live Filtered KPI Strip -->
+    <section class="sky-kpi-grid" aria-label="Filtered activity totals">
+      <div class="sky-kpi-card is-accent">
+        <span class="sky-kpi-label">Public Contributions</span>
+        <strong id="kpi-total" class="sky-kpi-value">--</strong>
+      </div>
+      <div class="sky-kpi-card">
+        <span class="sky-kpi-label">Active Days</span>
+        <strong id="kpi-active-days" class="sky-kpi-value">--</strong>
+      </div>
+      <div class="sky-kpi-card">
+        <span class="sky-kpi-label">Commits · PRs · Issues</span>
+        <strong id="kpi-breakdown" class="sky-kpi-value">--</strong>
+      </div>
+      <div class="sky-kpi-card">
+        <span class="sky-kpi-label">Peak Active Day</span>
+        <strong id="kpi-peak" class="sky-kpi-value">--</strong>
+      </div>
+    </section>
+
+    <!-- Interactive Skyline Stage (fixed aspect ratio for zero CLS) -->
+    <section class="sky-stage-card" aria-label="Interactive contribution skyline visualization">
+      <div class="sky-stage-head">
+        <span id="sky-stage-summary" class="sky-stage-meta">Loading 365-day calendar...</span>
+        <div class="sky-legend" aria-label="Contribution intensity scale">
+          <span>0</span>
+          <span class="sky-swatch t0" aria-hidden="true"></span>
+          <span class="sky-swatch t1" aria-hidden="true"></span>
+          <span class="sky-swatch t2" aria-hidden="true"></span>
+          <span class="sky-swatch t3" aria-hidden="true"></span>
+          <span class="sky-swatch t4" aria-hidden="true"></span>
+          <span>Peak</span>
+        </div>
+      </div>
+
+      <div id="skyline-stage" class="sky-stage">
+        <div id="skyline-tooltip" class="sky-tooltip" role="tooltip" hidden></div>
+        <svg id="skyline-svg" class="sky-svg" viewBox="0 0 960 430" width="960" height="430" role="group" aria-label="Interactive 52-week contribution skyline"></svg>
+      </div>
+
+      <div class="sky-stage-foot">
+        <span class="sky-hint">Keyboard: <kbd>Tab</kbd> focus · <kbd>&#8592;</kbd><kbd>&#8594;</kbd><kbd>&#8593;</kbd><kbd>&#8595;</kbd> navigate days · <kbd>Enter</kbd> inspect repos · <kbd>Esc</kbd> close drawer</span>
+        <span id="sky-updated-at" class="sky-updated">Synced daily at 06:00 IST</span>
+      </div>
+    </section>
+
+    <!-- Quick Inspect Strip: Top Active Days in Current Filter -->
+    <section class="sky-recent-card" aria-labelledby="recent-days-title">
+      <div class="sky-recent-head">
+        <h2 id="recent-days-title">Active Days in Current View</h2>
+        <span id="recent-days-count" class="sky-stage-meta">Click any day chip to open repository breakdown</span>
+      </div>
+      <div id="sky-active-chips" class="sky-chips" role="group" aria-label="Active contribution days"></div>
+    </section>
+  </main>
+
+  <!-- Accessible Slide-Over Day Detail Drawer (0 CLS) -->
+  <div id="day-drawer-backdrop" class="sky-backdrop" hidden></div>
+  <aside
+    id="day-drawer"
+    class="sky-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-date-title"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="sky-drawer-header">
+      <div>
+        <span class="sky-kicker">PUBLIC DAY BREAKDOWN</span>
+        <h2 id="drawer-date-title" class="sky-drawer-title">Select a Day</h2>
+      </div>
+      <button type="button" id="drawer-close-btn" class="sky-close-btn" aria-label="Close day detail drawer">
+        &#10005;
+      </button>
+    </div>
+
+    <div class="sky-drawer-totals" id="drawer-totals"></div>
+
+    <div class="sky-drawer-body">
+      <h3 class="sky-drawer-sub">Public Repositories Touched</h3>
+      <ul id="drawer-repo-list" class="sky-repo-list"></ul>
+    </div>
+
+    <div class="sky-drawer-footer">
+      <span class="sky-privacy-note">Public repositories only · Private repos are strictly excluded.</span>
+    </div>
+  </aside>
+
+  <div id="sky-live-status" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>

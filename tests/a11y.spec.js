@@ -9,6 +9,7 @@ const ROUTES = [
   "/projects/superr-selector-s2/",
   "/projects/glucotwin-ai/",
   "/labs/tracerecover/",
+  "/skyline/",
   "/research/air-2026-marl-traffic-control/",
   "/research/sacscj-2026-waste-classification/",
   "/writing/self-healing-llm-agents/",
