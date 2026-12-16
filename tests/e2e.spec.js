@@ -113,4 +113,81 @@ test.describe("Portfolio E2E Verification", () => {
     await expect(page.locator("#hero-name")).toContainText("Nani");
     await expect(page.locator("#typing-role")).toContainText("AI/ML");
   });
+
+  test("interactive contribution skyline supports hover tooltip, day detail drawer, keyboard nav, and filters", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+
+    await page.addInitScript(() => {
+      window.__clsValue = 0;
+      if ("PerformanceObserver" in window) {
+        try {
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) {
+              if (!entry.hadRecentInput) window.__clsValue += entry.value;
+            }
+          }).observe({ type: "layout-shift", buffered: true });
+        } catch {}
+      }
+    });
+
+    await page.goto("/skyline/");
+    await expect(page.locator("#sky-page-title")).toContainText("Contribution Skyline Explorer");
+    await expect(page.locator("#kpi-total")).not.toHaveText("--");
+
+    const initialTotal = await page.locator("#kpi-total").innerText();
+    const activePrisms = page.locator('#skyline-svg .sky-prism[tabindex="0"]');
+    const activeCount = await activePrisms.count();
+    expect(activeCount).toBeGreaterThan(0);
+
+    /* Hover / focus active prism reveals tooltip with date & contribution count */
+    const firstActive = activePrisms.first();
+    await firstActive.focus();
+    await expect(page.locator("#skyline-tooltip")).toBeVisible();
+    await expect(page.locator("#skyline-tooltip")).toContainText("public contribution");
+
+    /* Keyboard Enter opens day detail drawer with public GitHub repo links & counts */
+    await firstActive.press("Enter");
+    await expect(page.locator("#day-drawer")).toBeVisible();
+    await expect(page.locator("#drawer-repo-list .sky-repo-item").first()).toBeVisible();
+    await expect(page.locator("#drawer-repo-list .sky-repo-link").first()).toHaveAttribute("href", /^https:\/\/github\.com\//);
+    await expect(page.locator("#drawer-repo-list")).toContainText("Commits");
+
+    /* Escape closes drawer */
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#day-drawer")).toBeHidden();
+
+    /* Click on an active day chip opens drawer */
+    await page.locator("#sky-active-chips .sky-chip").first().click();
+    await expect(page.locator("#day-drawer")).toBeVisible();
+    await page.click("#drawer-close-btn");
+    await expect(page.locator("#day-drawer")).toBeHidden();
+
+    /* Filter by repository dynamically updates totals and shows Reset button */
+    const repoOptions = await page.locator("#skyline-repo-filter option").all();
+    expect(repoOptions.length).toBeGreaterThan(1);
+    const secondRepoVal = await repoOptions[1].getAttribute("value");
+    await page.selectOption("#skyline-repo-filter", secondRepoVal);
+    await expect(page.locator("#skyline-reset-btn")).toBeVisible();
+    await expect(page.locator("#sky-stage-summary")).toContainText(secondRepoVal);
+
+    /* Filter by month */
+    const monthOptions = await page.locator("#skyline-month-filter option").all();
+    expect(monthOptions.length).toBeGreaterThan(1);
+    const firstMonthVal = await monthOptions[1].getAttribute("value");
+    await page.selectOption("#skyline-month-filter", firstMonthVal);
+
+    /* Reset restores original totals */
+    await page.click("#skyline-reset-btn");
+    await expect(page.locator("#skyline-reset-btn")).toBeHidden();
+    await expect(page.locator("#kpi-total")).toHaveText(initialTotal);
+
+    /* Switch to Bar Timeline view */
+    await page.click("#view-bar-btn");
+    await expect(page.locator("#bar-columns")).toBeVisible();
+
+    const cls = await page.evaluate(() => window.__clsValue || 0);
+    expect(cls).toBeLessThanOrEqual(0.1);
+    expect(errors).toEqual([]);
+  });
 });

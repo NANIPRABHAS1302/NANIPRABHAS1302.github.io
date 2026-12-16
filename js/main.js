@@ -1771,6 +1771,7 @@ const FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and 
 
     const commands = [
       { label: "ATS-Friendly 1-Page Resume (Print / PDF)", category: "Resume", href: "resume.html" },
+      { label: "Interactive 3D Contribution Skyline", category: "Lab", href: "skyline/index.html" },
       { label: "TraceRecover Interactive Evidence Lab", category: "Lab", href: "labs/tracerecover/index.html" },
       ...DATA.projects.map((p) => ({
         label: `${p.title} — Engineering Case Study`,
